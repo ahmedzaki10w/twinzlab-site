@@ -199,3 +199,13 @@ section.lab{border-top:1px solid var(--line2)}
 .prose .sources .src-meta{margin:0;color:var(--dim);font-size:14px}
 .notes-signup{padding:0 0 32px}
 .notes-signup .tz-signup{margin-left:auto;margin-right:auto}
+/* body.artpage sets --nav-offset, so a value on html never reaches the sub-bar.
+   WebKit also ignores a change to sticky `top` until the next scroll, which left
+   the bar 76px down on iPhone after the header hid. Slide with transform instead. */
+html.nav-is-hidden .artpage{--nav-offset:0px}
+html.nav-is-hidden .subbar{top:0;transform:none}
+html.nav-is-hidden .toc>.railbox,
+html.nav-is-hidden .toc>ol{top:calc(var(--sbh) + 56px);transform:none}
+@media (max-width:700px){
+  html.nav-is-hidden .js .toc{top:var(--sbh)}
+}

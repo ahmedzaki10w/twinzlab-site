@@ -18,10 +18,24 @@
   var THRESHOLD = 6;
   var OPEN_SETTLE = reduce ? 160 : 1850;
   var CLOSE_MS = reduce ? 160 : 360;
+  function applySticky(hide) {
+    var header = hide ? 0 : (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 0);
+    var sbh = parseFloat(getComputedStyle(document.body).getPropertyValue("--sbh")) || 0;
+    document.querySelectorAll(".subbar").forEach(function (el) { el.style.top = header + "px"; });
+    document.querySelectorAll(".toc > .railbox, .toc > ol").forEach(function (el) { el.style.top = (header + sbh + 56) + "px"; });
+    if (window.matchMedia("(max-width:700px)").matches) {
+      document.querySelectorAll(".toc").forEach(function (el) { el.style.top = (header + sbh) + "px"; });
+    }
+  }
+  var stickyTimer = 0;
   function setNavHidden(hide) {
     if (isOpen) hide = false;
     if (nav) nav.classList.toggle("is-hidden", !!hide);
     document.documentElement.classList.toggle("nav-is-hidden", !!hide);
+    /* WebKit ignores a sticky top change made inside a scroll event until the
+       next scroll. Apply it on a later turn so the sub-bar moves immediately. */
+    clearTimeout(stickyTimer);
+    stickyTimer = setTimeout(function () { applySticky(hide); }, 0);
   }
   function onScroll() {
     var y = window.scrollY || 0;
