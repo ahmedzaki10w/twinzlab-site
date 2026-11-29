@@ -30,7 +30,9 @@ if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add(
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px'});
 els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},4000)});</script>
 <!-- tz-lab-articles --><script type="application/json" id="tz-lab-articles">[{"title":"If Anyone Can Build Anything, Who Still Pays for Software?","slug":"ai-free-software-future-of-saas","date":"2026-10-11","excerpt":"AI is helping people rebuild big paid software for free, and open models are doing the same to the AI labs. Will SaaS, or AI itself, become worthless? We dig into the evidence.","category":"Opinion","tags":["From the Lab","Opinion","AI","Open Source","SaaS","Future of Software","Open-Weight Models"],"card":"/assets/lab/ai-free-software-future-of-saas/card.jpg","url":"/lab/ai-free-software-future-of-saas/","reading":"9 min read"},{"title":"The Bug That Makes You Laugh: What a Theory of Jokes Says About Building AI","slug":"the-bug-that-makes-you-laugh","date":"2026-09-27","excerpt":"A joke is a glitch in your mental model, and a useful lens on building with AI.","category":"Experiments","tags":[],"card":"/assets/lab/the-bug-that-makes-you-laugh/card.jpg","url":"/lab/the-bug-that-makes-you-laugh/","reading":"7 min read"}]</script><!-- /tz-lab-articles -->
-<link rel="stylesheet" href="/assets/v2/site.css"><style>
+<link rel="stylesheet" href="/assets/v2/fonts/jetbrains.css">
+<link rel="stylesheet" href="/assets/v2/site.css">
+<link rel="stylesheet" href="/assets/v2/how-we-build.css"><style>
 .belief{padding:120px 0 160px}
 .studio{padding:160px 0}
 .scells{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:72px}
@@ -62,7 +64,7 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 .t-matrix i{display:block;border-radius:1px;background:var(--matrix-base);animation:t-matrix-pulse var(--matrix-cycle) ease-in-out infinite;animation-delay:calc(var(--d,0)*1ms)}
 .t-matrix i.is-still{background:var(--matrix-active);animation:none;opacity:.5}
 @keyframes t-matrix-pulse{0%,45%,100%{background-color:var(--matrix-base)}15%{background-color:var(--matrix-active)}}
-@media (prefers-reduced-motion:reduce){.t-matrix i{animation:none!important}.steps li:first-child .t-matrix i{background:var(--matrix-active)}}
+@media (prefers-reduced-motion:reduce){.t-matrix i{animation:none!important}}
 .prow{display:grid;grid-template-columns:7fr 5fr;gap:96px;align-items:center}
 .prow.flip{grid-template-columns:5fr 7fr;margin-top:160px}
 .prow.flip .ptext{padding-left:64px}
@@ -75,12 +77,6 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 .tag::after{content:'';position:absolute;left:-3px;top:calc(50% - 3px);width:7px;height:7px;border-radius:50%;background:#17100B}
 .make{padding:200px 0;background:var(--surface2)}
 .make .w{color:#fff}
-.track{position:relative;max-width:1120px;margin:0 auto}
-.rail{position:absolute;left:0;right:0;top:12px;height:1px;background:linear-gradient(90deg,var(--peach),rgba(255,255,255,.18))}
-.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:40px;position:relative}
-.dot{display:block;width:13px;height:13px;border-radius:50%;background:var(--bg);border:1px solid var(--peach);margin-bottom:32px}
-.steps li:first-child .dot{background:var(--peach)}
-.steps .body{margin-top:10px;max-width:26ch}
 .lab-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:64px}
 .agrid{display:grid;grid-template-columns:7fr 4fr;gap:64px;align-items:start}
 .agrid .sm{margin-top:160px}
@@ -90,14 +86,12 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
  .belief,.make{padding:112px 0}
  .prow,.prow.flip{grid-template-columns:1fr;gap:28px}.prow.flip{margin-top:96px}.prow.flip .ptext{order:2;padding-left:0}
  .pvis{height:440px}.tag{display:none}.pn{font-size:32px}
- .steps{grid-template-columns:1fr;gap:36px;padding-left:32px}.rail{left:6px;right:auto;top:0;bottom:0;width:1px;height:auto;background:linear-gradient(var(--peach),rgba(255,255,255,.18))}
- .js .rail.draw{transform:scaleY(0);transform-origin:top}.js .in .rail.draw{transform:none}
- .steps .t-matrix{position:absolute;left:-38px;top:0;margin:0}.dot{position:absolute;left:-32px;top:4px;margin:0}.annot{margin-right:0}.steps li{position:relative}.steps li h3{margin-top:-4px}
  .lab-head{flex-direction:column;align-items:flex-start;gap:16px}.agrid{grid-template-columns:1fr;gap:56px}.agrid .sm{margin-top:0}
 }</style>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav"><nav class="pill" aria-label="Main"><a href="/" class="on" aria-current="page">Home</a><a href="/about/">About</a><a href="/lab/">Lab</a></nav><a class="logo" href="/" aria-label="TwinzLab home"><img src="/assets/v2/logo.svg" alt="" width="158" height="158"></a><div class="right"><a href="/contact/">Build with us</a><a class="nav-cta" href="/contact/#contact-form">Contact</a></div><button class="burger" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu">Menu</button><div class="sheet" id="nav-sheet" hidden><a href="/" aria-current="page">Home</a><a href="/about/">About</a><a href="/lab/">Lab</a><a href="/contact/">Build with us</a><a class="nav-cta" href="/contact/#contact-form">Contact</a></div></header><main id="main">
+<header class="nav"><nav class="pill" aria-label="Main"><a href="/" class="on" aria-current="page">Home</a><a href="/about/">About</a><a href="/lab/">Lab</a></nav><a class="logo" href="/" aria-label="TwinzLab home"><img src="/assets/v2/logo.svg" alt="" width="158" height="158"></a><div class="right"><a href="/contact/">Build with us</a><a class="nav-cta" href="/contact/#contact-form">Contact</a></div><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu"><span class="menu-icon" aria-hidden="true"><span class="bar bar-1"></span><span class="bar bar-2"></span></span></button></header>
+<div class="sheet" id="nav-sheet" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true" inert><nav class="sheet-nav" aria-label="Main"><a class="nav-link" href="/" aria-current="page" style="--i:0"><span class="nav-link-mask"><span class="nav-link-txt">Home</span></span></a><a class="nav-link" href="/about/" style="--i:1"><span class="nav-link-mask"><span class="nav-link-txt">About</span></span></a><a class="nav-link" href="/lab/" style="--i:2"><span class="nav-link-mask"><span class="nav-link-txt">Lab</span></span></a><a class="nav-link" href="/contact/" style="--i:3"><span class="nav-link-mask"><span class="nav-link-txt">Contact</span></span></a></nav><div class="sheet-meta"><p class="sheet-loc">Based in Wrocław,<br>working worldwide.</p><a class="email-us" href="mailto:hello@twinzlab.online">Email us</a></div><hr class="sheet-rule"><div class="sheet-foot"><p class="legal">©2026 TwinzLab. Built by two minds.</p><ul class="socials"><li><a href="https://www.linkedin.com/company/twinzlab" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="https://www.instagram.com/twinz_lab/" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="https://x.com/TwinzLab" target="_blank" rel="noopener noreferrer">X</a></li><li><a href="https://www.tiktok.com/@twinzlab" target="_blank" rel="noopener noreferrer">TikTok</a></li></ul></div></div><main id="main">
 <section class="hero hfield" data-enter><div class="herobg"><canvas id="hero-cv" role="img" aria-label="Still dunes drawn in dots rolling to a far horizon, fine sand blowing off their crests, with a narrow doorway of warm light standing among them"></canvas><img class="cv-fallback" src="/assets/v2/img/hero-field.webp" alt=""></div><div class="wrap">
  <h1><span data-reveal>Dream big, reach far.</span><span class="sub" data-reveal data-reveal-delay="150">TwinzLab is a studio building apps that make things better.</span></h1>
  <div class="acts e3"><a class="btn p" href="/contact/">Get in touch</a><a class="btn s" href="/about/">Our story</a></div>
@@ -125,11 +119,30 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
  <p class="c" style="margin-top:56px"><a class="tl" href="/contact/">Start a conversation</a></p>
 </div></section>
 
-<section class="process"><div class="wrap">
- <div class="sec-head c"><h2 data-reveal>How we build <span class="sub">The same four steps for our own apps and the ones we take on with others.</span></h2></div>
- <div class="track rv"><div class="rail draw"></div>
-  <ol class="steps"><li><span class="t-matrix" data-variant="scan" aria-hidden="true"></span><h3>Discover</h3><p class="body">We start from a real problem, ours or one you bring to us.</p></li><li><span class="t-matrix" data-variant="twinkle" aria-hidden="true"></span><h3>Design</h3><p class="body">We shape the product until it is clear and simple to use.</p></li><li><span class="t-matrix" data-variant="orbit" aria-hidden="true"></span><h3>Develop</h3><p class="body">We build, try it, and refine what we learn.</p></li><li><span class="t-matrix" data-variant="pulse" aria-hidden="true"></span><h3>Launch</h3><p class="body">We ship, then keep the door open for what should come next.</p></li></ol></div>
-</div></section>
+<section class="process" id="how-we-build">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-reveal>How we build <span class="sub">The same four steps for our own apps and the ones we take on with others.</span></h2>
+    </div>
+    <div class="hwb-stage" id="stage">
+      <div class="graph" id="graph" aria-label="How we build, interactive process map">
+        <svg id="gsvg" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div id="glabels"></div>
+      </div>
+      <div class="media" id="media" aria-hidden="true"></div>
+      <div class="panel-col">
+        <button class="chip" id="ichip" type="button" hidden aria-label="Back to index">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="ttl">Index</span>
+          <span class="back" aria-hidden="true"></span>
+        </button>
+        <aside class="card" id="panel" aria-label="Process details">
+          <div class="card-body" id="pbody"></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="soonb" id="coming-soon"><div class="wrap"><div class="sgrid">
  <div class="frame svis rv"><img src="/assets/v2/img/soon-dots.png" alt=""></div>
@@ -153,4 +166,4 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 <div><h4>Social</h4><ul><li><a href="https://www.linkedin.com/company/twinzlab" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="https://www.instagram.com/twinz_lab/" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="https://x.com/TwinzLab" target="_blank" rel="noopener noreferrer">X (Twitter)</a></li><li><a href="https://www.tiktok.com/@twinzlab" target="_blank" rel="noopener noreferrer">TikTok</a></li></ul></div>
 <div><h4>Pages</h4><ul><li><a href="/about/">About</a></li><li><a href="/lab/">Lab</a></li><li><a href="/contact/">Contact</a></li></ul></div></div>
 <div class="wordbox"><p class="word" aria-hidden="true">TWINZLAB</p><canvas class="wordfx" aria-hidden="true"></canvas></div><div class="legal small"><span>©2026 TwinzLab. Built by two minds.</span></div></div></footer><script src="/assets/v2/site.js" defer></script>
-<script src="/assets/v2/wordfx.js" defer></script><script src="/assets/v2/tzlib.js" defer></script><script src="/assets/v2/hero-field.js" defer></script><script src="/assets/v2/who-flow.js" defer></script><script src="/assets/v2/cta-dots.js" defer></script><script src="/assets/v2/text-reveal.js" defer></script><script src="/assets/v2/studio-icons.js" defer></script></body></html>
+<script src="/assets/v2/wordfx.js" defer></script><script src="/assets/v2/tzlib.js" defer></script><script src="/assets/v2/hero-field.js" defer></script><script src="/assets/v2/who-flow.js" defer></script><script src="/assets/v2/cta-dots.js" defer></script><script src="/assets/v2/text-reveal.js" defer></script><script src="/assets/v2/studio-icons.js" defer></script><script src="/assets/v2/how-we-build.js" defer></script></body></html>
