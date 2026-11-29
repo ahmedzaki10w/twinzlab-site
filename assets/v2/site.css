@@ -1,5 +1,6 @@
 @import url(fonts/local.css);
-:root{--bg:#17100B;--surface:#231D17;--surface2:#1d1712;--ink:#fff;--mute:#d9d9d9;--dim:#A39A92;--sub:#9A8F86;--line:rgba(255,255,255,.14);--peach:#EAAB78;--ease-out:cubic-bezier(0.23,1,0.32,1);--w:80px}
+@import url(fonts/jetbrains.css);
+:root{--bg:#17100B;--surface:#231D17;--surface2:#1d1712;--ink:#fff;--mute:#d9d9d9;--dim:#A39A92;--sub:#9A8F86;--line:rgba(255,255,255,.14);--peach:#EAAB78;--cream:#EFE6DC;--ease-out:cubic-bezier(0.23,1,0.32,1);--w:80px;--header-h:100px;--nav-hide:300ms;--nav-offset:var(--header-h);--open:650ms;--close:360ms}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg)}
 body{background:var(--bg);color:var(--ink);font:400 16px/1.5 'Inter',sans-serif;width:100%;overflow-x:hidden}
@@ -11,7 +12,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .narrow{max-width:880px;margin:0 auto;padding:0 var(--w)}
 .c{text-align:center}.c .lead,.c .body{margin-left:auto;margin-right:auto}
 /* nav: existing */
-.nav{position:relative;height:100px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--w);max-width:1440px;margin:0 auto;z-index:3}
+.nav{position:sticky;top:0;z-index:30;height:var(--header-h);display:flex;align-items:center;justify-content:space-between;width:100%;max-width:none;margin:0;padding:0 max(var(--w),calc((100% - 1440px) / 2 + var(--w)));background:#17100B;transition:transform var(--nav-hide) var(--ease-out);will-change:transform}
+.nav.is-hidden{transform:translateY(-100%);pointer-events:none}
+html.nav-is-hidden{--nav-offset:0px}
 .pill{display:flex;gap:4px;padding:5px;border-radius:6px;background:rgba(51,43,37,.6)}
 .pill a{font:400 15px 'Inter Tight';padding:8px 14px;border-radius:4px;transition:background-color 200ms ease}
 .pill a.on{background:rgba(255,255,255,.18)}
@@ -21,7 +24,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 /* nav Contact uses the primary CTA style */
 .nav-cta{display:inline-flex;align-items:center;justify-content:center;height:35px;padding:0 14px;border-radius:4px;font:400 16px/19.2px "Inter Tight",sans-serif;color:#18110B;background:linear-gradient(180deg,rgba(233,171,120,0) 0%,#E9AB78 41%,#C1D9FF 100%) 0 100%/100% 29.4% no-repeat #ccc;transition:transform 160ms var(--ease-out),background-size 320ms var(--ease-out),background-color 240ms ease,box-shadow 320ms var(--ease-out)}
 .nav-cta:active{transform:scale(.97)}
-.burger{display:none}
+.menu-toggle{display:none}
 /* type */
 h1{font:400 76px/1.04 'Inter Tight';letter-spacing:-.035em;text-wrap:balance}
 h1 .sub{display:block;font:400 21px/1.5 'Inter';letter-spacing:0;color:var(--mute);margin-top:22px;text-wrap:pretty}
@@ -112,9 +115,9 @@ footer{padding:72px 0 40px;border-top:1px solid var(--line)}
 }
 /* mobile */
 @media (max-width:700px){
- :root{--w:20px}
+ :root{--w:20px;--header-h:76px}
  .nav{height:76px}.pill,.right{display:none}.logo{left:20px;top:16px;transform:none}
- .burger{display:block;margin-left:auto;height:44px;padding:0 16px;border-radius:6px;background:rgba(51,43,37,.6);border:0;color:#fff;font:400 14px 'Inter Tight'}
+ .menu-toggle{display:inline-flex}
  h1{font-size:44px}h1 .sub{font-size:18px;margin-top:16px}h2{font-size:34px}h3{font-size:21px}.statement{font-size:28px}
  section{padding:96px 0}.sec-head{margin-bottom:48px}
  .hero{padding-top:56px}.hero .acts{margin-top:28px}.acts .btn{flex:1;text-align:center;height:44px}
@@ -154,13 +157,58 @@ a.card.pr{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding-top:24px;b
 img.cv-fallback[hidden],.close .ctabg img.cv-fallback[hidden]{display:none}
 #coming-soon,#contact-form{scroll-margin-top:24px}
 /* mobile menu: the bar hides the pills; the button opens this sheet */
-.sheet{display:none;position:absolute;z-index:6;left:20px;right:20px;top:68px;flex-direction:column;gap:4px;padding:8px;border-radius:12px;background:#231D17;box-shadow:0 24px 60px rgba(0,0,0,.4)}
-.sheet.is-open{display:flex}
-.sheet a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:4px;font:400 16px/1 "Inter Tight",sans-serif;color:#fff}
-.sheet a[aria-current="page"]{background:rgba(255,255,255,.18)}
-.sheet .nav-cta{margin-top:4px}
-@media (min-width:701px){.sheet{display:none!important}}
-body.nav-open{overflow:hidden}
+/* Mobile menu. Toggle is the existing rounded-square chip; two bars morph into a minus. */
+.menu-toggle{position:relative;z-index:31;margin-left:auto;flex:none;width:44px;height:44px;border:0;border-radius:6px;background:rgba(51,43,37,.6);cursor:pointer;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;transition:transform 160ms var(--ease-out),background-color 240ms ease}
+.menu-toggle:active{transform:scale(.97)}
+.menu-icon{position:relative;width:16px;height:16px;display:block}
+.menu-toggle .bar{position:absolute;left:0;width:16px;height:2px;background:#fff;border-radius:1px;transition:transform 340ms var(--ease-out);transform-origin:center}
+.menu-toggle .bar-1{top:4px}
+.menu-toggle .bar-2{top:10px}
+.menu-toggle[aria-expanded="true"] .bar-1{transform:translateY(3px)}
+.menu-toggle[aria-expanded="true"] .bar-2{transform:translateY(-3px)}
+.sheet{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;background:#17100B;color:var(--cream);padding:var(--header-h) var(--w) max(28px,env(safe-area-inset-bottom));visibility:hidden;pointer-events:none;clip-path:inset(0 0 100% 0);transition:clip-path var(--open) var(--ease-out),visibility 0s var(--open);border-radius:0;box-shadow:none}
+.sheet.is-open{visibility:visible;pointer-events:auto;clip-path:inset(0);transition:clip-path var(--open) var(--ease-out),visibility 0s 0s}
+.sheet.is-closing{visibility:visible;pointer-events:none;clip-path:inset(0 0 100% 0);transition:clip-path var(--close) var(--ease-out),visibility 0s var(--close)}
+.sheet-nav{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding-top:36px}
+.nav-link{display:block;font:400 48px/1.12 "Inter Tight",sans-serif;letter-spacing:-.03em;color:var(--cream);padding:2px 0;min-height:0;border-radius:0;transition:color 240ms ease,transform 240ms var(--ease-out)}
+.nav-link-mask{display:block;overflow:hidden}
+.nav-link-txt{display:inline-block;transform:translateY(110%);color:transparent;background-image:linear-gradient(90deg,var(--cream) 0%,var(--cream) 30%,var(--peach) 40%,transparent 50%,transparent 100%);background-size:350% 100%;background-repeat:no-repeat;background-position:100% 0;-webkit-background-clip:text;background-clip:text}
+.sheet.is-open .nav-link-txt{animation:line-rise 800ms var(--ease-out) calc(260ms + var(--i) * 90ms) both,line-wipe 860ms var(--ease-out) calc(260ms + var(--i) * 90ms) both}
+.sheet.is-open.is-settled .nav-link-txt,.nav-link.is-wiped .nav-link-txt{animation:none;transform:none;color:inherit;background:none;-webkit-background-clip:unset;background-clip:unset}
+.sheet.is-closing .nav-link-txt{animation:none;color:inherit;background:none;-webkit-background-clip:unset;background-clip:unset;opacity:0;transform:translateY(10px);transition:opacity 180ms ease,transform 180ms var(--ease-out)}
+@keyframes line-rise{from{transform:translateY(110%)}to{transform:translateY(0)}}
+@keyframes line-wipe{from{background-position:100% 0}to{background-position:0 0}}
+@media (hover:hover) and (pointer:fine){.sheet.is-open.is-settled .nav-link:hover{color:var(--peach);transform:translateX(8px);background:none}}
+.nav-link:active{color:var(--peach);transform:translateX(4px)}
+.sheet-meta{margin-top:auto;padding-top:48px;opacity:0;transform:translateY(12px)}
+.sheet.is-open .sheet-meta{transition:opacity 500ms var(--ease-out) 720ms,transform 500ms var(--ease-out) 720ms;opacity:1;transform:none}
+.sheet.is-open.is-settled .sheet-meta{transition:opacity 240ms ease,transform 240ms var(--ease-out)}
+.sheet.is-closing .sheet-meta{transition:opacity 180ms ease,transform 180ms ease;opacity:0;transform:translateY(8px)}
+.sheet-loc{font:400 14px/1.55 'Inter',sans-serif;color:var(--dim);max-width:28ch}
+.email-us{display:inline-block;margin-top:22px;font:400 16px/1.2 "Inter Tight",sans-serif;color:var(--cream);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;min-height:0;padding:0;transition:color 200ms ease}
+@media (hover:hover) and (pointer:fine){.email-us:hover{color:var(--peach)}}
+.sheet-rule{display:block;border:0;height:1px;background:rgba(239,230,220,.14);margin:28px 0 20px;width:100%;opacity:0}
+.sheet.is-open .sheet-rule{transition:opacity 400ms ease 860ms;opacity:1}
+.sheet.is-closing .sheet-rule{transition:opacity 160ms ease;opacity:0}
+.sheet-foot{display:flex;flex-direction:column;align-items:flex-start;gap:12px;opacity:0;transform:translateY(8px)}
+.sheet.is-open .sheet-foot{transition:opacity 500ms var(--ease-out) 900ms,transform 500ms var(--ease-out) 900ms;opacity:1;transform:none}
+.sheet.is-open.is-settled .sheet-foot{transition:opacity 240ms ease,transform 240ms var(--ease-out)}
+.sheet.is-closing .sheet-foot{transition:opacity 160ms ease,transform 160ms ease;opacity:0;transform:translateY(8px)}
+.sheet .legal{display:block;font:400 12px/1.45 "JetBrains Mono",ui-monospace,monospace;color:var(--dim);margin:0}
+.sheet .socials{list-style:none;display:flex;flex-wrap:wrap;gap:16px;margin:0;padding:0}
+.sheet .socials a{font:400 12px/1.4 "JetBrains Mono",ui-monospace,monospace;color:var(--dim);min-height:0;padding:0;background:none;display:inline;transition:color 200ms ease}
+@media (hover:hover) and (pointer:fine){.sheet .socials a:hover{color:var(--peach);background:none}}
+body.nav-open{overflow:hidden;touch-action:none}
+@media (prefers-reduced-motion:reduce){
+ .nav{transition:none}
+ .menu-toggle,.menu-toggle .bar{transition:none}
+ .sheet,.sheet.is-open,.sheet.is-closing{transition:opacity 160ms ease,visibility 0s;clip-path:none}
+ .sheet{opacity:0}
+ .sheet.is-open{opacity:1}
+ .sheet.is-closing{opacity:0}
+ .sheet.is-open .nav-link-txt,.sheet.is-closing .nav-link-txt,.sheet.is-open .sheet-meta,.sheet.is-open .sheet-foot,.sheet.is-open .sheet-rule,.sheet.is-closing .sheet-meta,.sheet.is-closing .sheet-foot,.sheet.is-closing .sheet-rule{animation:none!important;transition:none!important;transform:none!important;opacity:1;color:inherit;background:none}
+ .sheet.is-closing .nav-link-txt,.sheet.is-closing .sheet-meta,.sheet.is-closing .sheet-foot,.sheet.is-closing .sheet-rule{opacity:0}
+}
 /* contact form states, and the Lab Notes button, on the same primary face */
 .form-fields{display:flex;flex-direction:column;align-items:stretch}
 .cform input[type=text],.cform input[type=email],.cform textarea{width:100%}
