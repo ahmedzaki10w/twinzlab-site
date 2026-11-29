@@ -10,41 +10,13 @@ var heads=links.map(function(a){return document.getElementById(a.dataset.for)});
 var prose=document.querySelector('.prose'),bar=document.querySelector('.sb-progress');
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var cur=-1,tick=false;
-var cells=[],shown=-1,barP=0,barTarget=0,barLoop=0;
-var PX=4,GAP=2,LEAD='#F6C9A4',ON='#EAAB78',OFF='rgba(234,171,120,.16)';
-function snap(px){var dpr=window.devicePixelRatio||1;return Math.round(px*dpr)/dpr}
+var barP=0,barTarget=0,barLoop=0;
 function layoutBar(){
   if(!bar)return;
-  var dpr=window.devicePixelRatio||1;
-  var size=Math.max(1/dpr,Math.round(PX*dpr)/dpr);
-  var gap=Math.max(1/dpr,Math.round(GAP*dpr)/dpr);
-  var width=bar.clientWidth;
-  var pitch=size+gap;
-  var n=Math.max(1,Math.floor((width+gap)/pitch));
-  var used=n*size+(n-1)*gap;
-  var offset=snap((width-used)/2);
-  if(cells.length!==n){
-    bar.textContent='';
-    cells=[];
-    for(var i=0;i<n;i++){var el=document.createElement('i');bar.appendChild(el);cells.push(el)}
-    shown=-1;
-  }
-  bar.style.height=size+'px';
-  for(var j=0;j<n;j++){
-    cells[j].style.width=size+'px';
-    cells[j].style.height=size+'px';
-    cells[j].style.left=snap(offset+j*pitch)+'px';
-  }
+  if(window.PixelBar){window.PixelBar.mount(bar);window.PixelBar.resize()}
 }
 function paintBar(p){
-  var n=cells.length;
-  if(!n)return;
-  var filled=p>=1?n:Math.max(0,Math.min(n,Math.floor(p*n+1e-6)));
-  if(filled===shown)return;
-  shown=filled;
-  for(var i=0;i<n;i++){
-    cells[i].style.background=i<filled-1?ON:(i===filled-1?LEAD:OFF);
-  }
+  if(window.PixelBar)window.PixelBar.setProgress(p);
 }
 function stepBar(){
   barLoop=0;
@@ -66,7 +38,7 @@ function update(){tick=false;
   }
 }
 addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(update)}},{passive:true});
-addEventListener('resize',function(){layoutBar();shown=-1;update()});
+addEventListener('resize',function(){layoutBar();update()});
 layoutBar();update();
 
 /* ---------- rail ---------- */

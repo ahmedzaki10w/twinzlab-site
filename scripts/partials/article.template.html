@@ -13,6 +13,7 @@ addEventListener("DOMContentLoaded",function(){var els=document.querySelectorAll
 if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -12% 0px"});
 els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(function(e){e.classList.add("in")})},4000)});</script>
+<link rel="stylesheet" href="../../assets/v2/fonts/jetbrains.css">
 <link rel="stylesheet" href="../../assets/v2/site.css">
 <link rel="stylesheet" href="../../assets/v2/article-layout.css">
 <script src="../../signup.js" defer></script>
@@ -20,6 +21,7 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 <script src="../../assets/v2/wordfx.js" defer></script>
 <script src="../../assets/v2/tzlib.js" defer></script>
 <script src="../../assets/v2/cta-dots.js" defer></script>
+<script src="../../assets/v2/pixel-bar.js" defer></script>
 <script src="../../assets/v2/article-layout.js" defer></script>
 <script src="../../assets/v2/text-reveal.js" defer></script>
 </head>
@@ -30,7 +32,7 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 <div class="subbar" id="subbar"><div class="wrap subbar-in"><a class="sb-home" href="../../lab/">From the Lab</a>
  <nav class="sb-links" aria-label="Lab"><a href="../../lab/" class="on">Notes</a><a href="#lab-notes">Lab Notes</a><a href="../../contact/">Contact</a></nav>
  <button class="sb-toggle" type="button" aria-expanded="false" aria-controls="sb-drop">Contents <svg class="pxi" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><rect x="8" y="2" width="2" height="2"/><rect x="10" y="4" width="2" height="2"/><rect x="0" y="6" width="2" height="2"/><rect x="2" y="6" width="2" height="2"/><rect x="4" y="6" width="2" height="2"/><rect x="6" y="6" width="2" height="2"/><rect x="8" y="6" width="2" height="2"/><rect x="10" y="6" width="2" height="2"/><rect x="12" y="6" width="2" height="2"/><rect x="10" y="8" width="2" height="2"/><rect x="8" y="10" width="2" height="2"/></svg></button></div>
- <div class="sb-progress" aria-hidden="true"></div></div>
+ <div class="sb-progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div></div>
 
   {{ARTICLE}}
 
@@ -40,6 +42,6 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 <div><p class="lead">For ideas, challenges, partnerships, or a hello.</p><p style="margin-top:10px"><a class="mail" href="mailto:hello@twinzlab.online" style="font:400 22px 'Inter Tight'">hello@twinzlab.online</a></p></div>
 <div><h4>Social</h4><ul><li><a href="https://www.linkedin.com/company/twinzlab" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="https://www.instagram.com/twinz_lab/" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="https://x.com/TwinzLab" target="_blank" rel="noopener noreferrer">X (Twitter)</a></li><li><a href="https://www.tiktok.com/@twinzlab" target="_blank" rel="noopener noreferrer">TikTok</a></li></ul></div>
 <div><h4>Pages</h4><ul><li><a href="../../about/">About</a></li><li><a href="../../lab/">Lab</a></li><li><a href="../../contact/">Contact</a></li></ul></div></div>
-<div class="wordbox"><p class="word" aria-hidden="true">TWINZLAB</p><canvas class="wordfx" aria-hidden="true"></canvas></div><div class="legal small"><span>©2026 TwinzLab. Built by two minds.</span></div></div></footer>
+<div class="wordbox"><p class="word" aria-hidden="true">TWINZLAB</p><canvas class="wordfx" aria-hidden="true"></canvas></div><div class="legal small"><span>©2026 TwinzLab. Built by two minds.</span><span>Icons by <a href="https://streamlinehq.com">Streamline</a></span></div></div></footer>
 </body>
 </html>
