@@ -35,6 +35,9 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 .studio{padding:160px 0}
 .scells{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:72px}
 .sc{border-top:1px solid var(--line);padding-top:20px}.sc h3{font-size:24px;margin:28px 0 12px;letter-spacing:-.01em}
+.sicon{display:block;width:56px;height:56px;margin:0 0 18px;overflow:visible}
+.sicon circle{fill:#EFE6DC}.sicon circle.accent{fill:#EAAB78}
+.studio .sc .meta{margin-top:0}
 .soonb{padding:160px 0;background:var(--surface2)}
 .sgrid{display:grid;grid-template-columns:6fr 5fr;gap:80px;align-items:center}
 .svis{aspect-ratio:1000/640;background:var(--bg)}
@@ -115,9 +118,9 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 <section class="studio"><div class="wrap">
  <div class="sec-head c"><h2 data-reveal>A studio, open both ways <span class="sub">We build our own apps, and we build with others.</span></h2></div>
  <div class="scells">
-  <div class="sc rv"><p class="meta">01</p><h3>Our own apps</h3><p class="body">Products we start from a real problem and ship ourselves.</p></div>
-  <div class="sc rv d1"><p class="meta">02</p><h3>Collaborations and challenges</h3><p class="body">Bring an idea or a hard problem, and we work on it with you.</p></div>
-  <div class="sc rv"><p class="meta">03</p><h3>Investment</h3><p class="body">An investment conversation is welcome too.</p></div>
+  <div class="sc rv"><svg class="sicon" id="icon-arrow" viewBox="0 0 56 56" width="56" height="56" role="img" aria-label="A right-pointing arrow of cream dots"></svg><p class="meta">01</p><h3>Our own apps</h3><p class="body">Products we start from a real problem and ship ourselves.</p></div>
+  <div class="sc rv d1"><svg class="sicon" id="icon-chevrons" viewBox="0 0 56 56" width="56" height="56" role="img" aria-label="Two chevrons of cream dots opening both ways"></svg><p class="meta">02</p><h3>Collaborations and challenges</h3><p class="body">Bring an idea or a hard problem, and we work on it with you.</p></div>
+  <div class="sc rv"><svg class="sicon" id="icon-bars" viewBox="0 0 56 56" width="56" height="56" role="img" aria-label="A three-bar chart of cream dots"></svg><p class="meta">03</p><h3>Investment</h3><p class="body">An investment conversation is welcome too.</p></div>
  </div>
  <p class="c" style="margin-top:56px"><a class="tl" href="/contact/">Start a conversation</a></p>
 </div></section>
@@ -149,5 +152,5 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 <div><p class="lead">For ideas, challenges, partnerships, or a hello.</p><p style="margin-top:10px"><a class="mail" href="mailto:hello@twinzlab.online" style="font:400 22px 'Inter Tight'">hello@twinzlab.online</a></p></div>
 <div><h4>Social</h4><ul><li><a href="https://www.linkedin.com/company/twinzlab" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="https://www.instagram.com/twinz_lab/" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="https://x.com/TwinzLab" target="_blank" rel="noopener noreferrer">X (Twitter)</a></li><li><a href="https://www.tiktok.com/@twinzlab" target="_blank" rel="noopener noreferrer">TikTok</a></li></ul></div>
 <div><h4>Pages</h4><ul><li><a href="/about/">About</a></li><li><a href="/lab/">Lab</a></li><li><a href="/contact/">Contact</a></li></ul></div></div>
-<div class="wordbox"><p class="word" aria-hidden="true">TWINZLAB</p><canvas class="wordfx" aria-hidden="true"></canvas></div><div class="legal small"><span>©2026 TwinzLab. Built by two minds.</span></div></div></footer><script src="/assets/v2/site.js" defer></script>
-<script src="/assets/v2/wordfx.js" defer></script><script src="/assets/v2/tzlib.js" defer></script><script src="/assets/v2/hero-field.js" defer></script><script src="/assets/v2/who-flow.js" defer></script><script src="/assets/v2/cta-dots.js" defer></script><script src="/assets/v2/text-reveal.js" defer></script></body></html>
+<div class="wordbox"><p class="word" aria-hidden="true">TWINZLAB</p><canvas class="wordfx" aria-hidden="true"></canvas></div><div class="legal small"><span>©2026 TwinzLab. Built by two minds.</span><span>Icons by <a href="https://streamlinehq.com">Streamline</a></span></div></div></footer><script src="/assets/v2/site.js" defer></script>
+<script src="/assets/v2/wordfx.js" defer></script><script src="/assets/v2/tzlib.js" defer></script><script src="/assets/v2/hero-field.js" defer></script><script src="/assets/v2/who-flow.js" defer></script><script src="/assets/v2/cta-dots.js" defer></script><script src="/assets/v2/text-reveal.js" defer></script><script src="/assets/v2/studio-icons.js" defer></script></body></html>
