@@ -1,4 +1,5 @@
-/* How we build — option F. Dark TwinzLab palette, mixed-angle tree, card + collage. */
+/* How we build — option F, restyled to the Figma "new enhancment" frame (258:12705):
+   Feather-line glyphs, Inter Tight labels, gradient hub hexagon, two 294px photo slots. */
 (function () {
   "use strict";
 
@@ -6,6 +7,7 @@
   var CREAM = "#EFE6DC";
   var PEACH = "#EAAB78";
   var MUTED = "rgba(239,230,220,.55)";
+  var WHITE = "#FFFFFF";
 
   var STEPS = ["discover", "design", "develop", "launch"];
   var NEXT_OF = { discover: "design", design: "develop", develop: "launch", launch: "discover" };
@@ -19,29 +21,29 @@
   };
 
   var NODES = {
-    hub:        { id: "hub",        label: "How we build",     sub: "THE PROCESS", shape: "pentagon", kind: "hub" },
-    discover:   { id: "discover",   label: "Discover",         sub: "STEP 01",     shape: "hex", kind: "step", n: 1 },
-    design:     { id: "design",     label: "Design",           sub: "STEP 02",     shape: "hex", kind: "step", n: 2 },
-    develop:    { id: "develop",    label: "Develop",          sub: "STEP 03",     shape: "hex", kind: "step", n: 3 },
-    launch:     { id: "launch",     label: "Launch",           sub: "STEP 04",     shape: "hex", kind: "step", n: 4 },
-    problem:    { id: "problem",    label: "Real problem",     sub: "PROBLEM",    shape: "square", kind: "part", parent: "discover" },
-    research:   { id: "research",   label: "Research",         sub: "RESEARCH",   shape: "square", kind: "part", parent: "discover" },
-    fit:        { id: "fit",        label: "Fit",              sub: "FIT",        shape: "square", kind: "part", parent: "discover" },
-    flows:      { id: "flows",      label: "Flows",            sub: "FLOWS",      shape: "square", kind: "part", parent: "design" },
-    prototype:  { id: "prototype",  label: "Prototype",        sub: "PROTOTYPE",  shape: "square", kind: "part", parent: "design" },
-    look:       { id: "look",       label: "Look & feel",      sub: "LOOK",       shape: "square", kind: "part", parent: "design" },
-    build:      { id: "build",      label: "Build",            sub: "BUILD",      shape: "triangle", kind: "part", parent: "develop" },
-    test:       { id: "test",       label: "Test",             sub: "TEST",       shape: "triangle", kind: "part", parent: "develop" },
-    refine:     { id: "refine",     label: "Refine",           sub: "REFINE",     shape: "triangle", kind: "part", parent: "develop" },
-    ship:       { id: "ship",       label: "Ship",             sub: "SHIP",       shape: "circle", kind: "part", parent: "launch" },
-    learn:      { id: "learn",      label: "Learn",            sub: "LEARN",      shape: "circle", kind: "part", parent: "launch" },
-    next:       { id: "next",       label: "What's next",      sub: "NEXT",       shape: "circle", kind: "part", parent: "launch", dashed: true },
-    ahmed:      { id: "ahmed",      label: "Ahmed Zaki",       sub: "FOUNDER",    shape: "dot", kind: "person" },
-    elmodather: { id: "elmodather", label: "Elmodather Zaki",  sub: "FOUNDER",    shape: "dot", kind: "person" },
-    agents:     { id: "agents",     label: "TwinzLab agents",  sub: "AI TEAM",    shape: "dots", kind: "person", dashed: true },
-    ownapps:    { id: "ownapps",    label: "Own apps",         sub: "OWN",        shape: "solid", kind: "link" },
-    partners:   { id: "partners",   label: "With partners",    sub: "PARTNERS",   shape: "triangle", kind: "link", dashed: true },
-    converse:   { id: "converse",   label: "Start a conversation", sub: "CONTACT", shape: "triangle", kind: "link", dashed: true }
+    hub:        { id: "hub",        label: "How we build",     sub: "The process", shape: "hub", kind: "hub" },
+    discover:   { id: "discover",   label: "Discover",         sub: "Step 01",     shape: "hex", kind: "step", n: 1 },
+    design:     { id: "design",     label: "Design",           sub: "Step 02",     shape: "hex", kind: "step", n: 2 },
+    develop:    { id: "develop",    label: "Develop",          sub: "Step 03",     shape: "hex", kind: "step", n: 3 },
+    launch:     { id: "launch",     label: "Launch",           sub: "Step 04",     shape: "hex", kind: "step", n: 4 },
+    problem:    { id: "problem",    label: "Real problem",     sub: "Problem",    shape: "square", kind: "part", parent: "discover" },
+    research:   { id: "research",   label: "Research",         sub: "Research",   shape: "square", kind: "part", parent: "discover" },
+    fit:        { id: "fit",        label: "Fit",              sub: "Fit",        shape: "square", kind: "part", parent: "discover" },
+    flows:      { id: "flows",      label: "Flows",            sub: "Flows",      shape: "square", kind: "part", parent: "design" },
+    prototype:  { id: "prototype",  label: "Prototype",        sub: "Prototype",  shape: "square", kind: "part", parent: "design" },
+    look:       { id: "look",       label: "Look & feel",      sub: "Look",       shape: "square", kind: "part", parent: "design" },
+    build:      { id: "build",      label: "Build",            sub: "Build",      shape: "triangle", kind: "part", parent: "develop" },
+    test:       { id: "test",       label: "Test",             sub: "Test",       shape: "triangle", kind: "part", parent: "develop" },
+    refine:     { id: "refine",     label: "Refine",           sub: "Refine",     shape: "triangle", kind: "part", parent: "develop" },
+    ship:       { id: "ship",       label: "Ship",             sub: "Ship",       shape: "circle", kind: "part", parent: "launch" },
+    learn:      { id: "learn",      label: "Learn",            sub: "Learn",      shape: "circle", kind: "part", parent: "launch" },
+    next:       { id: "next",       label: "What's next",      sub: "Next",       shape: "circle", kind: "part", parent: "launch", dashed: true },
+    ahmed:      { id: "ahmed",      label: "Ahmed Zaki",       sub: "Founder",    shape: "ring", kind: "person" },
+    elmodather: { id: "elmodather", label: "Elmodather Zaki",  sub: "Founder",    shape: "ring", kind: "person" },
+    agents:     { id: "agents",     label: "TwinzLab agents",  sub: "AI team",    shape: "bot", kind: "person", dashed: true },
+    ownapps:    { id: "ownapps",    label: "Own apps",         sub: "Own",        shape: "rsq", kind: "link" },
+    partners:   { id: "partners",   label: "With partners",    sub: "Partners",   shape: "globe", kind: "link", dashed: true },
+    converse:   { id: "converse",   label: "Start a conversation", sub: "Contact", shape: "triangle", kind: "link", dashed: true }
   };
 
   /* Copy — same as option E. */
@@ -52,10 +54,10 @@
     partners: "Some of the work is our own. Some of it we take on with others. The process does not change from one to the other.",
     converse: "Bring an idea, a challenge, or a partnership. An investment conversation is welcome too.",
     step: {
-      discover: { meta: "STEP 01 · DISCOVER", body: "We start from a real problem, ours or one you bring to us. We stay with it long enough to see what is actually going on, and whether it is a fit." },
-      design:   { meta: "STEP 02 · DESIGN",   body: "We shape the product until it is clear and simple to use. We work on the path, try it in a prototype, and keep the look honest." },
-      develop:  { meta: "STEP 03 · DEVELOP",  body: "We build, try it, and refine what we learn. The loop is short on purpose: make a version, see what fails, go again." },
-      launch:   { meta: "STEP 04 · LAUNCH",   body: "We ship, then keep the door open for what should come next. Shipping is a step, not the moment the work stops." }
+      discover: { meta: "Step 01 · Discover", body: "We start from a real problem, ours or one you bring to us. We stay with it long enough to see what is actually going on, and whether it is a fit." },
+      design:   { meta: "Step 02 · Design",   body: "We shape the product until it is clear and simple to use. We work on the path, try it in a prototype, and keep the look honest." },
+      develop:  { meta: "Step 03 · Develop",  body: "We build, try it, and refine what we learn. The loop is short on purpose: make a version, see what fails, go again." },
+      launch:   { meta: "Step 04 · Launch",   body: "We ship, then keep the door open for what should come next. Shipping is a step, not the moment the work stops." }
     },
     lists: {
       discover: [["problem","Real problem","Ours, or one you bring to us."],["research","Research","We look closely before we decide."],["fit","Fit","We are honest about whether to go on."]],
@@ -78,53 +80,52 @@
       next: "We keep the door open. The next problem might be an improvement, a new piece, or something we have not seen yet."
     },
     partMeta: {
-      problem:"DISCOVER · 01", research:"DISCOVER · 02", fit:"DISCOVER · 03",
-      flows:"DESIGN · 01", prototype:"DESIGN · 02", look:"DESIGN · 03",
-      build:"DEVELOP · 01", test:"DEVELOP · 02", refine:"DEVELOP · 03",
-      ship:"LAUNCH · 01", learn:"LAUNCH · 02", next:"LAUNCH · 03"
+      problem:"Discover · 01", research:"Discover · 02", fit:"Discover · 03",
+      flows:"Design · 01", prototype:"Design · 02", look:"Design · 03",
+      build:"Develop · 01", test:"Develop · 02", refine:"Develop · 03",
+      ship:"Launch · 01", learn:"Launch · 02", next:"Launch · 03"
     },
     people: {
       ahmed: "TwinzLab was founded by twin brothers Ahmed Zaki and Elmodather Zaki. We build our own apps and welcome people who want to build with us.",
       elmodather: "TwinzLab was founded by twin brothers Ahmed Zaki and Elmodather Zaki. We build our own apps and welcome people who want to build with us.",
       agents: "TwinzLab agents help the founders with the work — our own apps, and the ones we take on with others."
     },
-    peopleMeta: { ahmed: "FOUNDER", elmodather: "FOUNDER", agents: "AI TEAM" }
+    peopleMeta: { ahmed: "Founder", elmodather: "Founder", agents: "AI team" }
   };
 
-  var IMAGES = {
-    /* Generated stills in the style of Ahmed's four references. Most points 1 image; Discover and Design 2; never more than 2. */
-    discover: [
-      { src: "/assets/v2/img/how-we-build/discover-portal.webp", x: "2%", y: "-8%", w: 280, h: 200 },
-      { src: "/assets/v2/img/how-we-build/discover-well.webp", x: "8%", y: "42%", w: 220, h: 300 }
-    ],
-    design: [
-      { src: "/assets/v2/img/how-we-build/design-shell.webp", x: "18%", y: "-10%", w: 280, h: 200 },
-      { src: "/assets/v2/img/how-we-build/design-disc.webp", x: "0%", y: "48%", w: 300, h: 210 }
-    ],
-    develop: [
-      { src: "/assets/v2/img/how-we-build/develop-assembly.webp", x: "8%", y: "8%", w: 320, h: 240 }
-    ],
-    launch: [
-      { src: "/assets/v2/img/how-we-build/launch-rise.webp", x: "10%", y: "0%", w: 240, h: 320 }
-    ],
-    ahmed: [
-      { src: "/assets/v2/img/how-we-build/ahmed-monolith.webp", x: "10%", y: "4%", w: 260, h: 300 }
-    ],
-    elmodather: [
-      { src: "/assets/v2/img/how-we-build/elmodather-ridge.webp", x: "6%", y: "8%", w: 320, h: 220 }
-    ],
-    agents: [
-      { src: "/assets/v2/img/how-we-build/agents-field.webp", x: "8%", y: "8%", w: 300, h: 220 }
-    ],
-    ownapps: [
-      { src: "/assets/v2/img/how-we-build/ownapps-piece.webp", x: "8%", y: "6%", w: 320, h: 230 }
-    ],
-    partners: [
-      { src: "/assets/v2/img/how-we-build/partners-pair.webp", x: "8%", y: "6%", w: 300, h: 220 }
-    ],
-    converse: [
-      { src: "/assets/v2/img/how-we-build/converse-path.webp", x: "12%", y: "10%", w: 280, h: 200 }
-    ]
+  /* Two photo slots, as drawn in Figma 258:12705 (294×294, 8px radius).
+     Slot A = top slot (Figma "Frame 2"), slot B = lower slot (Figma "Frame 1").
+     Index shows the two dune photos from the Figma frame; every other point shows two of
+     the existing 12 How we build stills. Points that only had one still are paired with a
+     related one (see README). Parts use their step's pair. */
+  var IMG = "/assets/v2/img/how-we-build/";
+  var SLOTS = {
+    hub:        [IMG + "index-dune-top.webp",    IMG + "index-dune-bottom.webp"],
+    discover:   [IMG + "discover-portal.webp",   IMG + "discover-well.webp"],
+    design:     [IMG + "design-shell.webp",      IMG + "design-disc.webp"],
+    develop:    [IMG + "develop-assembly.webp",  IMG + "ownapps-piece.webp"],
+    launch:     [IMG + "launch-rise.webp",       IMG + "converse-path.webp"],
+    ahmed:      [IMG + "ahmed-monolith.webp",    IMG + "elmodather-ridge.webp"],
+    elmodather: [IMG + "elmodather-ridge.webp",  IMG + "ahmed-monolith.webp"],
+    agents:     [IMG + "agents-field.webp",      IMG + "develop-assembly.webp"],
+    ownapps:    [IMG + "ownapps-piece.webp",     IMG + "launch-rise.webp"],
+    partners:   [IMG + "partners-pair.webp",     IMG + "converse-path.webp"],
+    converse:   [IMG + "converse-path.webp",     IMG + "partners-pair.webp"]
+  };
+
+  /* Desktop Index map, in Figma pixels inside the 681×640 map frame (node centres). */
+  var FIG_W = 681, FIG_H = 640;
+  var HUB_PX = {
+    hub:        [341, 356],
+    ownapps:    [341, 188],
+    partners:   [585, 210],
+    discover:   [195, 334],
+    design:     [504, 319],
+    develop:    [495, 495],
+    launch:     [224, 511],
+    ahmed:      [165, 188],
+    elmodather: [258, 110],
+    agents:     [81, 262]
   };
 
   /* Layouts in a 1000×640 space. Hub map ~ref footprint: comfortable, not cramped, not edge-to-edge. */
@@ -141,17 +142,18 @@
     agents:     [180, 250, "bottom"]
   };
 
+  /* Mobile Index: the Figma composition (681 x 640), stretched to fill the narrow graph. */
   var MOBILE_HUB_POS = {
-    hub:        [500, 385, "bottom"],
-    ownapps:    [520, 170, "bottom"],
-    partners:   [820, 95,  "bottom"],
-    discover:   [260, 365, "bottom"],
-    design:     [760, 330, "bottom"],
-    develop:    [740, 550, "bottom"],
-    launch:     [330, 565, "bottom"],
-    ahmed:      [240, 235, "bottom"],
-    elmodather: [400, 70,  "bottom"],
-    agents:     [145, 315, "bottom"]
+    hub:        [515, 384, "bottom"],
+    ownapps:    [515, 129, "bottom"],
+    partners:   [960, 162, "bottom"],
+    discover:   [248, 351, "bottom"],
+    design:     [812, 328, "bottom"],
+    develop:    [796, 596, "bottom"],
+    launch:     [301, 620, "bottom"],
+    ahmed:      [193, 129, "bottom"],
+    elmodather: [363, 10, "bottom"],
+    agents:     [40, 241, "bottom"]
   };
 
   function stepPos(stepId) {
@@ -186,12 +188,12 @@
   var ENTRANCE_L2 = 980;
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var mediaKey = null;
+  var slotKey = null;
   var mobile = false;
   var graph = document.getElementById("graph");
   var svg = document.getElementById("gsvg");
   var labelsEl = document.getElementById("glabels");
-  var mediaEl = document.getElementById("media");
+  var slotEls = [document.getElementById("slotA"), document.getElementById("slotB")];
   var pbody = document.getElementById("pbody");
   var ichip = document.getElementById("ichip");
   var NW = 1000, NH = 640, W = 800, H = 640;
@@ -211,18 +213,30 @@
   function sy(y) { var p = graphPad(); return p + y * (H - 2 * p) / NH; }
 
   function radiusOf(id, focused) {
+    /* Visual outline radius of each Figma glyph (20px frames, hub 24px). */
     var n = NODES[id];
-    var k = mobile ? 0.86 : 1;
-    if (n.shape === "pentagon") return 12 * k;
-    if (n.shape === "hex") return (focused ? 12 : 9.5) * k;
+    var k = mobile ? 0.9 : 1;
+    if (n.shape === "hub") return 10 * k;
+    if (n.shape === "hex") return (focused ? 10 : 8.4) * k;
+    if (n.shape === "ring") return 8 * k;
+    if (n.shape === "bot") return 8 * k;
+    if (n.shape === "rsq") return 8 * k;
+    if (n.shape === "globe") return 9.1 * k;
     if (n.shape === "solid" || n.shape === "dot") return 6.5 * k;
-    if (n.shape === "dots") return 9 * k;
-    return 6 * k;
+    return 7 * k;
+  }
+  /* Half the glyph frame: labels sit 6px under the 20px (hub 24px) icon frame, as in Figma. */
+  function halfOf(id, focused) {
+    var n = NODES[id];
+    var k = mobile ? 0.9 : 1;
+    if (n.shape === "hub" || (n.shape === "hex" && focused)) return 12 * k;
+    return 10 * k;
   }
 
   function measureLabel(node) {
-    var maxW = mobile ? 92 : 116;
-    measureCtx.font = "400 12px 'Inter Tight',sans-serif";
+    var maxW = mobile ? 100 : 120;
+    var fs = mobile ? 13 : 14;
+    measureCtx.font = "400 " + fs + "px 'Inter Tight',sans-serif";
     var words = node.label.split(" "), lines = [], line = "";
     words.forEach(function (w) {
       var t = line ? line + " " + w : w;
@@ -232,7 +246,7 @@
     if (line) lines.push(line);
     var w = 0;
     lines.forEach(function (l) { w = Math.max(w, measureCtx.measureText(l).width); });
-    measureCtx.font = "400 8.5px 'JetBrains Mono',monospace";
+    measureCtx.font = "400 " + (mobile ? 11 : 12) + "px 'Inter Tight',sans-serif";
     w = Math.max(w, measureCtx.measureText(node.sub).width);
     return { lines: lines, w: Math.ceil(w + 4), h: lines.length * 15 + (node.sub ? 13 : 0) };
   }
@@ -248,8 +262,15 @@
   }
 
   function currentLayout(viewId) {
-    var src = viewId === "hub" ? (mobile ? MOBILE_HUB_POS : HUB_POS) : stepPos(viewId);
     var out = {};
+    if (viewId === "hub" && !mobile) {
+      Object.keys(HUB_PX).forEach(function (id) {
+        var p = HUB_PX[id];
+        out[id] = { x: p[0] * W / FIG_W, y: p[1] * H / FIG_H, side: "bottom", m: measureLabel(NODES[id]) };
+      });
+      return out;
+    }
+    var src = viewId === "hub" ? MOBILE_HUB_POS : stepPos(viewId);
     Object.keys(src).forEach(function (id) {
       var p = src[id];
       out[id] = { x: sx(p[0]), y: sy(p[1]), side: "bottom", m: measureLabel(NODES[id]) };
@@ -338,9 +359,25 @@
     return clean;
   }
 
+  /* Polyline with the Figma 16px corner radius on every bend. */
+  var CORNER = 16;
   function pointsToD(pts) {
     var d = "M" + pts[0][0].toFixed(1) + "," + pts[0][1].toFixed(1);
-    for (var i = 1; i < pts.length; i++) d += " L" + pts[i][0].toFixed(1) + "," + pts[i][1].toFixed(1);
+    for (var i = 1; i < pts.length; i++) {
+      var p = pts[i];
+      if (i < pts.length - 1) {
+        var a = pts[i - 1], c = pts[i + 1];
+        var l1 = Math.hypot(p[0] - a[0], p[1] - a[1]), l2 = Math.hypot(c[0] - p[0], c[1] - p[1]);
+        var r = Math.min(CORNER, l1 / 2, l2 / 2);
+        if (r > 0.5 && l1 > 0 && l2 > 0) {
+          var s1 = [p[0] - (p[0] - a[0]) / l1 * r, p[1] - (p[1] - a[1]) / l1 * r];
+          var s2 = [p[0] + (c[0] - p[0]) / l2 * r, p[1] + (c[1] - p[1]) / l2 * r];
+          d += " L" + s1[0].toFixed(1) + "," + s1[1].toFixed(1) + " Q" + p[0].toFixed(1) + "," + p[1].toFixed(1) + " " + s2[0].toFixed(1) + "," + s2[1].toFixed(1);
+          continue;
+        }
+      }
+      d += " L" + p[0].toFixed(1) + "," + p[1].toFixed(1);
+    }
     return d;
   }
 
@@ -453,7 +490,9 @@
     var focus = isHexFocus(id);
     var r = radiusOf(id, focus);
     var shape = n.shape;
-    if (shape === "solid" || shape === "dot") return r;
+    if (shape === "solid" || shape === "dot" || shape === "ring" || shape === "bot" || shape === "globe") return r;
+    if (shape === "hub") return rayPoly(hexVerts(r), ux, uy, 0.75);
+    if (shape === "rsq") return rayRect(r, r, ux, uy, 0);
     if (shape === "circle") return r + SHAPE_SW / 2;
     if (shape === "pentagon") return rayPoly(pentVerts(r), ux, uy, 0);
     if (shape === "hex") return rayPoly(hexVerts(r), ux, uy, SHAPE_SW / 2);
@@ -598,7 +637,7 @@
 
   function keepInView(b) {
     if (!b) return;
-    var r = radiusOf(b.id, b.id === view);
+    var r = halfOf(b.id, isHexFocus(b.id));
     var m = b.m || measureLabel(NODES[b.id]);
     var box = labelBox(b.x, b.y, b.side || "bottom", m, r);
     var inset = 8;
@@ -665,11 +704,11 @@
       var line = el("path", {
         d: pointsToD(pts),
         fill: "none",
-        stroke: CREAM,
+        stroke: WHITE,
         "stroke-width": "1.25",
         "stroke-linecap": "butt",
         "stroke-linejoin": "round",
-        "stroke-dasharray": faded ? "3.5 3.2" : "none",
+        "stroke-dasharray": faded ? "3.5 6" : "none",
         opacity: ((faded ? 0.32 : 0.55) * op).toFixed(3)
       });
       gLines.appendChild(line);
@@ -716,8 +755,86 @@
     return pts.join(" ");
   }
 
+  /* Figma glyph paths (exported from 258:12705), drawn in their own 20/24px frames. */
+  var HEX20 = "M17.5 13.33V6.67C17.5 6.37 17.42 6.09 17.28 5.83C17.13 5.58 16.92 5.37 16.67 5.22L10.83 1.89C10.58 1.75 10.29 1.67 10 1.67C9.71 1.67 9.42 1.75 9.17 1.89L3.33 5.22C3.08 5.37 2.87 5.58 2.72 5.83C2.58 6.09 2.5 6.37 2.5 6.67V13.33C2.5 13.63 2.58 13.91 2.72 14.17C2.87 14.42 3.08 14.63 3.33 14.78L9.17 18.11C9.42 18.25 9.71 18.33 10 18.33C10.29 18.33 10.58 18.25 10.83 18.11L16.67 14.78C16.92 14.63 17.13 14.42 17.28 14.17C17.42 13.91 17.5 13.63 17.5 13.33Z";
+  var HEX24 = "M21 16V8C21 7.65 20.91 7.3 20.73 7C20.56 6.7 20.3 6.45 20 6.27L13 2.27C12.7 2.09 12.35 2 12 2C11.65 2 11.3 2.09 11 2.27L4 6.27C3.7 6.45 3.44 6.7 3.27 7C3.09 7.3 3 7.65 3 8V16C3 16.35 3.09 16.7 3.27 17C3.44 17.3 3.7 17.55 4 17.73L11 21.73C11.3 21.91 11.65 22 12 22C12.35 22 12.7 21.91 13 21.73L20 17.73C20.3 17.55 20.56 17.3 20.73 17C20.91 16.7 21 16.35 21 16Z";
+  var GLOBE20 = ["M18.33 10C18.33 14.6 14.6 18.33 10 18.33C5.4 18.33 1.67 14.6 1.67 10C1.67 5.4 5.4 1.67 10 1.67C14.6 1.67 18.33 5.4 18.33 10Z", "M1.67 10H18.33", "M10 1.67C12.08 3.95 13.27 6.91 13.33 10C13.27 13.09 12.08 16.05 10 18.33C7.92 16.05 6.73 13.09 6.67 10C6.73 6.91 7.92 3.95 10 1.67Z"];
+  var gradSeq = 0;
+  function frameG(parent, x, y, size, k) {
+    var s = k || 1;
+    var g = el("g", { transform: "translate(" + (x - size * s / 2).toFixed(2) + "," + (y - size * s / 2).toFixed(2) + ") scale(" + s + ")" });
+    parent.appendChild(g);
+    return g;
+  }
+  /* Hub hexagon: peach fill + stroke, each with the Figma #D9D9D9 → #EAAB78 → #C1DAFF gradient on top. */
+  function hubGlyph(parent, x, y, k) {
+    var id = "hwbg" + (++gradSeq);
+    var g = frameG(parent, x, y, 24, k);
+    var defs = el("defs", {});
+    [["a", "13.3", "2", "13.3", "22"], ["b", "12", "22", "12", "2"]].forEach(function (d) {
+      var lg = el("linearGradient", { id: id + d[0], x1: d[1], y1: d[2], x2: d[3], y2: d[4], gradientUnits: "userSpaceOnUse" });
+      [["0.706429", "#D9D9D9"], ["0.826923", "#EAAB78"], ["1", "#C1DAFF"]].forEach(function (st) {
+        lg.appendChild(el("stop", { offset: st[0], "stop-color": st[1] }));
+      });
+      defs.appendChild(lg);
+    });
+    g.appendChild(defs);
+    g.appendChild(el("path", { d: HEX24, fill: PEACH }));
+    g.appendChild(el("path", { d: HEX24, fill: "url(#" + id + "a)" }));
+    g.appendChild(el("path", { d: HEX24, fill: "none", stroke: PEACH, "stroke-width": "1.5", "stroke-linecap": "round", "stroke-linejoin": "round" }));
+    g.appendChild(el("path", { d: HEX24, fill: "none", stroke: "url(#" + id + "b)", "stroke-width": "1.5", "stroke-linecap": "round", "stroke-linejoin": "round" }));
+  }
+
   function drawShape(g, n, x, y, r, on, focus, num) {
-    var sw = 1.2;
+    var sw = 1.5;
+    var k = mobile ? 0.9 : 1;
+    var ink = on && n.kind !== "hub" ? PEACH : WHITE;
+    if (n.shape === "hub" || (n.shape === "hex" && focus)) {
+      hubGlyph(g, x, y, k);
+      return;
+    }
+    if (n.shape === "hex") {
+      var hg = frameG(g, x, y, 20, k);
+      hg.appendChild(el("path", { d: HEX20, fill: BG, stroke: ink, "stroke-width": String(sw), "stroke-linecap": "round", "stroke-linejoin": "round" }));
+      if (num != null) {
+        var t = el("text", { x: "10", y: "13.64", "text-anchor": "middle", fill: ink, "font-family": "Inter Tight, sans-serif", "font-weight": "500", "font-size": "10" });
+        t.textContent = String(num);
+        hg.appendChild(t);
+      }
+      return;
+    }
+    if (n.shape === "ring") {
+      var rg = frameG(g, x, y, 20, k);
+      rg.appendChild(el("circle", { cx: "10", cy: "10", r: "7.25", fill: on ? PEACH : BG, stroke: ink, "stroke-width": String(sw) }));
+      return;
+    }
+    if (n.shape === "rsq") {
+      var qg = frameG(g, x, y, 20, k);
+      qg.appendChild(el("rect", { x: "2.75", y: "2.75", width: "14.5", height: "14.5", rx: "3.6", fill: on ? PEACH : BG, stroke: ink, "stroke-width": String(sw) }));
+      return;
+    }
+    if (n.shape === "globe") {
+      var gg = frameG(g, x, y, 20, k);
+      gg.appendChild(el("circle", { cx: "10", cy: "10", r: "8.3", fill: BG }));
+      GLOBE20.forEach(function (d) {
+        gg.appendChild(el("path", { d: d, fill: "none", stroke: ink, "stroke-width": String(sw), "stroke-linecap": "round", "stroke-linejoin": "round" }));
+      });
+      return;
+    }
+    if (n.shape === "bot") {
+      /* TwinzLab agents: circle with two eyes (Figma "Frame 4"). */
+      var bg = frameG(g, x, y, 20, k);
+      bg.appendChild(el("circle", { cx: "10", cy: "10", r: "7.5", fill: BG, stroke: ink, "stroke-width": "1" }));
+      bg.appendChild(el("rect", { x: "5.9", y: "5.2", width: "2.58", height: "4.91", rx: "1.29", fill: ink }));
+      bg.appendChild(el("rect", { x: "11.52", y: "5.2", width: "2.58", height: "4.91", rx: "1.29", fill: ink }));
+      return;
+    }
+    legacyShape(g, n, x, y, r, on, ink);
+  }
+
+  function legacyShape(g, n, x, y, r, on, CREAM) {
+    /* Step-view part shapes (not drawn in Figma): same 1.5 line weight, white ink. */
+    var sw = 1.5, focus = false;
     if (n.shape === "pentagon") {
       g.appendChild(el("polygon", { points: pentPoints(x, y, r), fill: PEACH, stroke: "none" }));
       return;
@@ -811,7 +928,7 @@
       eln.querySelector(".ls").textContent = showSub ? n.sub : "";
       eln.classList.toggle("is-dim", b.op < 0.8 && selected !== id && hoverId !== id);
       eln.classList.toggle("is-strike", !!n.struck);
-      var box = labelBox(b.x, b.y, b.side, b.m, radiusOf(id, id === view));
+      var box = labelBox(b.x, b.y, b.side, b.m, halfOf(id, isHexFocus(id)));
       eln.style.left = box.x + "px";
       eln.style.top = box.y + "px";
       eln.style.width = box.w + "px";
@@ -838,7 +955,7 @@
         graph.appendChild(hit);
         hitEls[id] = hit;
       }
-      var r = Math.max(16, radiusOf(id, id === view) + 9);
+      var r = Math.max(18, radiusOf(id, isHexFocus(id)) + 10);
       hit.style.display = "block";
       hit.style.left = b.x + "px";
       hit.style.top = b.y + "px";
@@ -848,52 +965,58 @@
     });
   }
 
-  /* ---------- images behind the card ---------- */
-  function showMedia(id) {
-    var key = id;
-    if (NODES[id] && NODES[id].kind === "part") key = NODES[id].parent;
-    var set = IMAGES[key];
-    if (set) set = set.slice(0, 2);
-    if (!set || (view === "hub" && id === "hub")) {
-      hideMedia();
-      return;
-    }
-    /* Keep the collage if we just moved to a sibling that shares it. */
-    if (mediaKey === key && mediaEl.children.length) return;
-    mediaKey = key;
-    mediaEl.innerHTML = "";
-    set.forEach(function (s, i) {
-      var d = document.createElement("div");
-      d.className = "shot";
-      d.style.left = s.x; d.style.top = s.y;
-      d.style.width = s.w + "px"; d.style.height = s.h + "px";
-      d.style.transitionDelay = (reduce ? 0 : 0.30 + i * 0.12) + "s";
-      var img = document.createElement("img");
-      img.src = s.src; img.alt = ""; img.loading = "lazy"; img.decoding = "async";
-      d.appendChild(img);
-      if (s.visit) {
-        var a = document.createElement("a");
-        a.className = "visit"; a.href = s.visit; a.textContent = "Visit ↗";
-        d.appendChild(a);
-      }
-      mediaEl.appendChild(d);
-    });
-    requestAnimationFrame(function () { mediaEl.classList.add("is-on"); });
+  /* ---------- two photo slots beside the card ---------- */
+  function slotKeyFor(id) {
+    if (!NODES[id] || id === "hub") return "hub";
+    if (NODES[id].kind === "part") return NODES[id].parent;
+    return SLOTS[id] ? id : "hub";
   }
-
-  function hideMedia() {
-    mediaEl.classList.remove("is-on");
-    mediaKey = null;
+  /* Each slot reveals its new photo by expanding from the corner that faces the card. */
+  function setSlots(id) {
+    var key = slotKeyFor(id);
+    if (key === slotKey) return;
+    slotKey = key;
+    var pair = SLOTS[key];
+    slotEls.forEach(function (slot, i) {
+      if (!slot) return;
+      var layer = document.createElement("div");
+      layer.className = "slot-layer";
+      var img = document.createElement("img");
+      img.src = pair[i]; img.alt = ""; img.decoding = "async";
+      layer.appendChild(img);
+      slot.appendChild(layer);
+      var olds = Array.prototype.slice.call(slot.querySelectorAll(".slot-layer")).filter(function (l) { return l !== layer; });
+      if (reduce) {
+        layer.classList.add("is-in");
+        olds.forEach(function (o) { o.remove(); });
+        return;
+      }
+      void layer.offsetWidth;
+      window.setTimeout(function () {
+        requestAnimationFrame(function () { layer.classList.add("is-in"); });
+      }, i * 90);
+      window.setTimeout(function () { olds.forEach(function (o) { if (o.parentNode) o.remove(); }); }, 900 + i * 90);
+    });
   }
 
   /* ---------- panel ---------- */
+  /* Feather line icons, 20px, 1.5 stroke — the Streamline "Feather Line" set used in Figma. */
+  var FEATHER = {
+    book: '<path d="M1.67 2.5h5a3.33 3.33 0 0 1 3.33 3.33V17.5A2.5 2.5 0 0 0 7.5 15H1.67z"/><path d="M18.33 2.5h-5A3.33 3.33 0 0 0 10 5.83V17.5a2.5 2.5 0 0 1 2.5-2.5h5.83z"/>',
+    flag: '<path d="M3.33 12.5s.84-.83 3.34-.83 4.16 1.66 6.66 1.66 3.34-.83 3.34-.83v-10s-.84.83-3.34.83-4.16-1.66-6.66-1.66-3.34.83-3.34.83z"/><path d="M3.33 18.33V12.5"/>',
+    user: '<path d="M16.67 17.5v-1.67a3.33 3.33 0 0 0-3.34-3.33H6.67a3.33 3.33 0 0 0-3.34 3.33v1.67"/><circle cx="10" cy="5.83" r="3.33"/>',
+    globe: '<circle cx="10" cy="10" r="8.33"/><path d="M1.67 10h16.66"/><path d="M10 1.67A12.75 12.75 0 0 1 13.33 10 12.75 12.75 0 0 1 10 18.33 12.75 12.75 0 0 1 6.67 10 12.75 12.75 0 0 1 10 1.67z"/>',
+    pr: '<circle cx="15" cy="15" r="2.5"/><circle cx="5" cy="5" r="2.5"/><path d="M10.83 5h2.5A1.67 1.67 0 0 1 15 6.67v5.83"/><path d="M5 7.5v10"/>',
+    list: '<path d="M6.67 5h10.83M6.67 10h10.83M6.67 15h10.83M2.5 5h.01M2.5 10h.01M2.5 15h.01"/>',
+    square: '<rect x="2.5" y="2.5" width="15" height="15" rx="1.67"/>',
+    target: '<circle cx="10" cy="10" r="8.33"/><circle cx="10" cy="10" r="5"/><circle cx="10" cy="10" r="1.67"/>',
+    chat: '<path d="M17.5 9.58a6.98 6.98 0 0 1-.75 3.17 7.08 7.08 0 0 1-6.33 3.92 6.98 6.98 0 0 1-3.17-.75L2.5 17.5l1.58-4.75a6.98 6.98 0 0 1-.75-3.17 7.08 7.08 0 0 1 3.92-6.33 6.98 6.98 0 0 1 3.17-.75h.41a7.06 7.06 0 0 1 6.67 6.67z"/>',
+    left: '<path d="M15.83 10H4.17M10 15.83 4.17 10 10 4.17"/>',
+    x: '<path d="M15 5 5 15M5 5l10 10"/>'
+  };
   function ico(kind) {
-    if (kind === "tri") return '<svg viewBox="0 0 11 11"><polygon points="5.5,1 10,10 1,10" fill="currentColor"/></svg>';
-    if (kind === "sq")  return '<svg viewBox="0 0 11 11"><rect x="1.6" y="1.6" width="7.8" height="7.8" fill="currentColor"/></svg>';
-    if (kind === "cir") return '<svg viewBox="0 0 11 11"><circle cx="5.5" cy="5.5" r="3.8" fill="currentColor"/></svg>';
-    if (kind === "list") return '<svg viewBox="0 0 11 11"><rect x="1" y="2.2" width="9" height="1.1" fill="currentColor"/><rect x="1" y="5" width="9" height="1.1" fill="currentColor"/><rect x="1" y="7.8" width="9" height="1.1" fill="currentColor"/></svg>';
-    if (kind === "arr") return '<svg viewBox="0 0 11 11"><path d="M2 9 L9 2 M9 2 L5 2 M9 2 L9 6" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>';
-    return '<svg viewBox="0 0 11 11"><circle cx="3" cy="5.5" r="1.3" fill="currentColor"/><circle cx="8" cy="5.5" r="1.3" fill="currentColor"/><path d="M4.3 5.5 H6.7" stroke="currentColor" stroke-width="1.1"/></svg>';
+    var map = { tri: "flag", sq: "square", cir: "user", link: "pr", list: "list", book: "book", globe: "globe", target: "target", chat: "chat", left: "left", x: "x", flag: "flag", user: "user" };
+    return '<svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + FEATHER[map[kind] || kind] + "</svg>";
   }
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
@@ -902,12 +1025,11 @@
   }
   function acc(id, title, open, inner, opts) {
     opts = opts || {};
-    var icon = opts.icon ? '<span class="acc-ico" aria-hidden="true">' + ico(opts.icon) + "</span>" : "";
-    var dot = opts.accent ? '<span class="acc-dot accent" aria-hidden="true"></span>' : (opts.icon ? "" : '<span class="acc-dot plain" aria-hidden="true"></span>');
-    var tog = opts.x ? '<span class="acc-x" aria-hidden="true">×</span>' : '<span class="acc-plus" aria-hidden="true"></span>';
+    var icon = '<span class="acc-ico" aria-hidden="true">' + ico(opts.icon || "book") + "</span>";
+    var tog = opts.x ? '<span class="acc-x" aria-hidden="true">' + ico("x") + "</span>" : '<span class="acc-plus" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path class="h" d="M4.17 10h11.66"/><path class="v" d="M10 4.17v11.66"/></svg></span>';
     return '<div class="acc' + (open ? " open" : "") + '" data-acc="' + id + '">' +
       '<button class="acc-btn" type="button" aria-expanded="' + (open ? "true" : "false") + '" data-acc-btn="' + id + '">' +
-      dot + icon + '<span class="acc-title">' + esc(title) + "</span>" + tog + "</button>" +
+      icon + '<span class="acc-title">' + esc(title) + "</span>" + tog + "</button>" +
       '<div class="acc-body"><div class="acc-inner"><div class="acc-content">' + inner + "</div></div></div></div>";
   }
 
@@ -937,17 +1059,17 @@
 
     if (isHub) {
       if (!["index","steps","people","partners","conn"].includes(openAcc)) openAcc = "index";
-      html += acc("index", "Index", openAcc === "index", "<p>" + esc(COPY.hubIntro) + "</p>", { accent: true });
+      html += acc("index", "Index", openAcc === "index", "<p>" + esc(COPY.hubIntro) + "</p>", { icon: "book" });
       var stepsList = STEPS.map(function (sid) {
         var line = COPY.step[sid].body.split(". ")[0] + ".";
         return '<li><button type="button" data-go="' + sid + '"><span class="pl-name">0' + NODES[sid].n + " / " + esc(NODES[sid].label) + '</span><span class="pl-note">' + esc(line) + "</span></button></li>";
       }).join("");
-      html += acc("steps", "Steps", openAcc === "steps", "<p>" + esc(COPY.stepsLead) + "</p><ul class='plist'>" + stepsList + "</ul>", { icon: "tri" });
+      html += acc("steps", "Steps", openAcc === "steps", "<p>" + esc(COPY.stepsLead) + "</p><ul class='plist'>" + stepsList + "</ul>", { icon: "flag" });
       var peopleList = PEOPLE.map(function (pid) {
-        return '<li><button type="button" data-go="' + pid + '"><span class="pl-name">' + esc(NODES[pid].label) + '</span><span class="pl-note">' + esc(NODES[pid].sub === "FOUNDER" ? "Founder" : "AI team") + "</span></button></li>";
+        return '<li><button type="button" data-go="' + pid + '"><span class="pl-name">' + esc(NODES[pid].label) + '</span><span class="pl-note">' + esc(NODES[pid].sub) + "</span></button></li>";
       }).join("");
-      html += acc("people", "People", openAcc === "people", "<p>" + esc(COPY.peopleLead) + "</p><ul class='plist'>" + peopleList + "</ul>", { icon: "cir" });
-      html += acc("partners", "Partners", openAcc === "partners", "<p>" + esc(COPY.partners) + "</p>", { icon: "sq" });
+      html += acc("people", "People", openAcc === "people", "<p>" + esc(COPY.peopleLead) + "</p><ul class='plist'>" + peopleList + "</ul>", { icon: "user" });
+      html += acc("partners", "Partners", openAcc === "partners", "<p>" + esc(COPY.partners) + "</p>", { icon: "globe" });
       html += acc("conn", "Connections", openAcc === "conn",
         '<div class="conn">' +
         '<button type="button" data-go="ownapps"><span class="k">Own</span>Own apps</button>' +
@@ -964,7 +1086,7 @@
       html += acc("person", ptitle, openAcc === "person",
         '<div class="ptitle">' + esc(NODES[personId].label) + "</div>" +
         '<div class="pmeta">' + esc(COPY.peopleMeta[personId]) + "</div>" +
-        "<p>" + esc(COPY.people[personId]) + "</p>", { icon: "cir", x: true });
+        "<p>" + esc(COPY.people[personId]) + "</p>", { icon: "user", x: true });
       html += acc("conn", "Connections", openAcc === "conn", pconn, { icon: "link" });
     } else if (linkId) {
       if (!["link","conn"].includes(openAcc)) openAcc = "link";
@@ -973,14 +1095,14 @@
       html += acc("link", NODES[linkId].sub, openAcc === "link",
         '<div class="ptitle">' + esc(NODES[linkId].label) + "</div>" +
         '<div class="pmeta">' + esc(NODES[linkId].sub) + "</div>" +
-        "<p>" + esc(body) + "</p>" + extra, { icon: linkId === "ownapps" ? "sq" : "tri", x: true });
+        "<p>" + esc(body) + "</p>" + extra, { icon: linkId === "ownapps" ? "sq" : (linkId === "partners" ? "globe" : "chat"), x: true });
       html += acc("conn", "Connections", openAcc === "conn", '<div class="conn"><button type="button" data-go="hub"><span class="k">Index</span>How we build</button></div>', { icon: "link" });
     } else if (partId) {
       if (!["part","what","conn"].includes(openAcc)) openAcc = "part";
       html += acc("part", "Part", openAcc === "part",
         '<div class="ptitle">' + esc(NODES[partId].label) + "</div>" +
         '<div class="pmeta">' + esc(COPY.partMeta[partId]) + "</div>" +
-        "<p>" + esc(COPY.parts[partId]) + "</p>", { icon: "sq", x: true });
+        "<p>" + esc(COPY.parts[partId]) + "</p>", { icon: "target", x: true });
       html += acc("what", "What we do", openAcc === "what", listParts(stepId), { icon: "list" });
       html += acc("conn", "Connections", openAcc === "conn", connectionsHTML(stepId), { icon: "link" });
     } else {
@@ -1041,8 +1163,7 @@
       else openAcc = "step";
     }
     renderPanel(true);
-    if (view === "hub" && id === "hub") hideMedia();
-    else showMedia(id);
+    setSlots(id);
     paint();
   }
 
@@ -1054,7 +1175,6 @@
       applyTargets("hub", true, false);
       Object.keys(bodies).forEach(function (id) { if (bodies[id].visible) bodies[id].op = 1; });
     }
-    hideMedia();
     renderPanel(false);
     paint();
   }
@@ -1155,6 +1275,7 @@
   function startLive() {
     if (ioStarted) return;
     ioStarted = true;
+    setSlots("hub");
     if (reduce) { setClock(2000); settle(8); }
     else {
       resetEntrance();
