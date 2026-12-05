@@ -129,16 +129,23 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
         <svg id="gsvg" xmlns="http://www.w3.org/2000/svg"></svg>
         <div id="glabels"></div>
       </div>
-      <div class="media" id="media" aria-hidden="true"></div>
-      <div class="panel-col">
-        <button class="chip" id="ichip" type="button" hidden aria-label="Back to index">
-          <span class="dot" aria-hidden="true"></span>
-          <span class="ttl">Index</span>
-          <span class="back" aria-hidden="true"></span>
-        </button>
-        <aside class="card" id="panel" aria-label="Process details">
-          <div class="card-body" id="pbody"></div>
-        </aside>
+      <div class="hwb-side">
+        <div class="slot slot-a" id="slotA" aria-hidden="true"></div>
+        <div class="slot slot-b" id="slotB" aria-hidden="true"></div>
+        <div class="panel-col">
+          <span class="sq sq-a" aria-hidden="true"></span>
+          <span class="sq sq-b" aria-hidden="true"></span>
+          <button class="chip" id="ichip" type="button" hidden aria-label="Back to index">
+            <span class="acc-ico" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1.67 2.5h5a3.33 3.33 0 0 1 3.33 3.33V17.5A2.5 2.5 0 0 0 7.5 15H1.67z"/><path d="M18.33 2.5h-5A3.33 3.33 0 0 0 10 5.83V17.5a2.5 2.5 0 0 1 2.5-2.5h5.83z"/></svg></span>
+            <span class="ttl">Index</span>
+            <span class="back" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15.83 10H4.17M10 15.83 4.17 10 10 4.17"/></svg></span>
+          </button>
+          <div class="card-wrap">
+            <aside class="card" id="panel" aria-label="Process details">
+              <div class="card-body" id="pbody"></div>
+            </aside>
+          </div>
+        </div>
       </div>
     </div>
   </div>

@@ -1,89 +1,118 @@
-/* Home: How we build node map. Scoped so it does not restyle other sections. */
+/* Home: How we build node map. Scoped so it does not restyle other sections.
+   Built to the Figma "new enhancment" frame 258:12705 (approved with its gradients, 5 Dec 2026). */
 #how-we-build{
   padding:88px 0 96px;
   position:relative;
   overflow:hidden;
-  background:#17100B;
+  /* Flat #17100B, a 25px dot grid (4px #413C38 dots at 20%), faded out over the top 37%. */
+  background-color:#17100B;
+  background-image:
+    linear-gradient(180deg,#17100B 0%,rgba(23,16,11,0) 37%),
+    radial-gradient(circle at center,rgba(65,60,56,.2) 0,rgba(65,60,56,.2) 2px,transparent 2.4px);
+  background-size:100% 100%,25px 25px;
+  background-position:0 0,center top;
+  background-repeat:no-repeat,repeat;
 }
-#how-we-build .sec-head{margin-bottom:36px;max-width:900px;text-align:left}
-#how-we-build h2{font:400 40px/1.08 'Inter Tight',sans-serif;letter-spacing:-.03em;color:#EFE6DC}
-#how-we-build h2 .sub{display:block;font:400 18px/1.5 'Inter',sans-serif;letter-spacing:0;color:#9A8F86;margin-top:14px;text-wrap:pretty}
+#how-we-build .sec-head{margin-bottom:36px;max-width:900px;text-align:left;position:relative;z-index:2}
+#how-we-build h2{font:400 40px/42px 'Inter Tight',sans-serif;letter-spacing:0;color:#FFFFFF}
+#how-we-build h2 .sub{display:block;max-width:343px;font:400 18px/24px 'Inter Tight',sans-serif;letter-spacing:0;color:#9A8F86;margin-top:14px;text-wrap:pretty}
 #how-we-build button{background:none;border:0;cursor:pointer;text-align:left;font:inherit;color:inherit}
-#how-we-build .hwb-stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 332px;gap:24px;align-items:stretch}
-#how-we-build .graph{position:relative;height:640px;z-index:2;overflow:hidden}
+
+/* Desktop: positions are the Figma ones inside the 1280px container, as percentages so 1100–1280 scales. */
+#how-we-build .hwb-stage{position:relative;height:640px}
+#how-we-build .graph{position:absolute;left:0;top:0;width:53.203%;height:640px;z-index:2;overflow:hidden}
 #how-we-build #gsvg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
 #how-we-build #glabels{position:absolute;inset:0;pointer-events:none;z-index:2}
-#how-we-build .nlabel{position:absolute;pointer-events:auto;cursor:pointer;transform:translate(-50%,0);color:#EFE6DC;text-align:center;user-select:none;background:#17100B;padding:1px 5px 2px;box-sizing:content-box}
-#how-we-build .nlabel .lt{display:block;font:400 12px/1.25 'Inter Tight',sans-serif;letter-spacing:-.01em}
-#how-we-build .nlabel .ls{display:block;margin-top:2px;font:400 8.5px/1.2 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#9A8F86}
+#how-we-build .nlabel{position:absolute;pointer-events:auto;cursor:pointer;transform:translate(-50%,0);color:#FFFFFF;text-align:center;user-select:none;background:#17100B;padding:1px 5px 2px;box-sizing:content-box}
+#how-we-build .nlabel .lt{display:block;font:400 14px/15px 'Inter Tight',sans-serif;letter-spacing:-.12px}
+#how-we-build .nlabel .ls{display:block;margin-top:2px;font:400 12px/11px 'Inter Tight',sans-serif;letter-spacing:.68px;color:#9A8F86}
+#how-we-build .nlabel .ls:empty{display:none}
 #how-we-build .nlabel.is-dim{opacity:.38}
 #how-we-build .nlabel.is-strike .lt{text-decoration:line-through;opacity:.55}
 #how-we-build .nlabel:focus-visible{outline:1px solid #EAAB78;outline-offset:3px;border-radius:2px}
 #how-we-build .node-hit{position:absolute;z-index:3;border-radius:50%;transform:translate(-50%,-50%);background:transparent;cursor:pointer}
 #how-we-build .node-hit:focus-visible{outline:1px solid #EAAB78;outline-offset:3px}
-#how-we-build .media{position:absolute;right:0;top:0;width:calc(332px + 200px);height:100%;z-index:1;pointer-events:none;overflow:visible}
-#how-we-build .media .shot{position:absolute;overflow:hidden;background:#231D17;border-radius:4px;opacity:0;transform:translateY(16px) scale(.985);box-shadow:none;border:1px solid rgba(239,230,220,.16);transition:opacity .55s cubic-bezier(0.23,1,0.32,1),transform .55s cubic-bezier(0.23,1,0.32,1)}
-#how-we-build .media.is-on .shot{opacity:1;transform:none}
-#how-we-build .media .shot img{display:block;width:100%;height:100%;object-fit:cover}
-#how-we-build .panel-col{position:relative;z-index:3;display:flex;flex-direction:column;gap:8px;align-self:start;padding-top:28px}
-#how-we-build .chip,#how-we-build .card{background:#231D17;border-radius:4px;border:1px solid rgba(239,230,220,.16);box-shadow:none}
-#how-we-build .chip{display:flex;align-items:center;gap:10px;padding:12px 16px;min-height:44px;width:100%}
+
+#how-we-build .hwb-side{position:absolute;inset:0;pointer-events:none}
+#how-we-build .slot{position:absolute;width:22.969%;aspect-ratio:1/1;border-radius:8px;overflow:hidden;background:#231D17;z-index:1}
+#how-we-build .slot-a{left:79.141%;top:-141px}      /* Figma Frame 2: x 1013, y -141 */
+#how-we-build .slot-b{left:53.203%;top:299px}       /* Figma Frame 1: x 681,  y 299 */
+#how-we-build .slot-layer{position:absolute;inset:0;border-radius:8px;overflow:hidden;transition:clip-path .75s cubic-bezier(0.23,1,0.32,1)}
+#how-we-build .slot-a .slot-layer{clip-path:inset(100% 100% 0 0 round 8px)}   /* grows from the corner facing the card */
+#how-we-build .slot-b .slot-layer{clip-path:inset(0 0 100% 100% round 8px)}
+#how-we-build .slot .slot-layer.is-in{clip-path:inset(0 0 0 0 round 8px)}
+#how-we-build .slot-layer img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.14);transition:transform 1s cubic-bezier(0.23,1,0.32,1)}
+#how-we-build .slot-layer.is-in img{transform:none}
+
+#how-we-build .panel-col{position:absolute;left:64.688%;top:0;padding-top:28px;width:28.438%;z-index:3;display:flex;flex-direction:column;gap:8px;pointer-events:auto}
+#how-we-build .card-wrap{position:relative}
+#how-we-build .sq{position:absolute;width:24px;height:24px;border-radius:4px;z-index:0}
+#how-we-build .sq-a{left:-12px;top:16px;background:linear-gradient(180deg,#D9D9D9 70.64%,#EAAB78 82.69%,#C1DAFF 100%),#EFE6DC}
+#how-we-build .sq-b{right:-12px;bottom:-12px;background:#C1DAFF}
+#how-we-build .chip,#how-we-build .card{position:relative;z-index:1;background:#231D17;border-radius:8px;border:0;box-shadow:none}
+#how-we-build .chip{display:flex;align-items:center;gap:10px;padding:13px 18px;min-height:46px;width:100%;color:#FFFFFF}
 #how-we-build .chip[hidden]{display:none}
-#how-we-build .chip .dot,#how-we-build .acc-dot{width:7px;height:7px;border-radius:50%;flex:0 0 7px;background:#EAAB78}
-#how-we-build .chip .ttl,#how-we-build .acc-title{flex:1;font:400 11px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#EFE6DC}
-#how-we-build .chip .back{width:16px;height:16px;position:relative;flex:0 0 16px}
-#how-we-build .chip .back::before{content:"";position:absolute;left:3px;top:7.5px;width:11px;height:1.2px;background:#EFE6DC}
-#how-we-build .chip .back::after{content:"";position:absolute;left:3px;top:4.6px;width:7px;height:7px;border-left:1.2px solid #EFE6DC;border-bottom:1.2px solid #EFE6DC;transform:rotate(45deg)}
+#how-we-build .chip .ttl,#how-we-build .acc-title{flex:1;font:400 18px/20px 'Inter Tight',sans-serif;letter-spacing:0;color:#FFFFFF}
+#how-we-build .acc-title::first-letter{text-transform:uppercase}
+#how-we-build .chip .back{width:20px;height:20px;flex:0 0 20px;color:#EFE6DC}
+#how-we-build .chip:hover .ttl{color:#EAAB78}
 #how-we-build .card{width:100%;overflow:hidden}
-#how-we-build .acc{border-bottom:0;position:relative}
-#how-we-build .acc:not(:last-child)::after{content:"";position:absolute;left:18px;right:18px;bottom:0;border-bottom:1px dotted rgba(239,230,220,.22);pointer-events:none}
-#how-we-build .acc-btn{width:100%;display:flex;align-items:center;gap:10px;padding:13px 18px;color:#EFE6DC}
+#how-we-build .acc{position:relative}
+#how-we-build .acc:not(:last-child)::after{content:"";position:absolute;left:18px;right:18px;bottom:0;height:1.5px;background:#504A42;pointer-events:none}
+#how-we-build .acc-btn{width:100%;display:flex;align-items:center;gap:10px;padding:13px 18px;color:#FFFFFF}
 #how-we-build .acc-btn:hover .acc-title{color:#EAAB78}
-#how-we-build .acc-ico{width:11px;height:11px;flex:0 0 11px;color:#EFE6DC;display:flex;align-items:center;justify-content:center}
-#how-we-build .acc-ico svg{display:block;width:11px;height:11px}
-#how-we-build .acc-dot.plain{background:transparent;box-shadow:0 0 0 1px #9A8F86}
-#how-we-build .acc.open > .acc-btn .acc-dot.plain,#how-we-build .acc-btn .acc-dot.accent{background:#EAAB78;box-shadow:none}
-#how-we-build .acc-plus{margin-left:auto;width:14px;height:14px;position:relative;flex:0 0 14px;color:#EFE6DC}
-#how-we-build .acc-plus::before,#how-we-build .acc-plus::after{content:"";position:absolute;background:currentColor}
-#how-we-build .acc-plus::before{width:10px;height:1.15px;left:2px;top:6.4px}
-#how-we-build .acc-plus::after{width:1.15px;height:10px;left:6.4px;top:2px}
-#how-we-build .acc.open > .acc-btn .acc-plus::after{transform:scaleY(0)}
-#how-we-build .acc-x{margin-left:auto;font:400 16px/1 'Inter',sans-serif;color:#9A8F86}
+#how-we-build .acc-ico{width:20px;height:20px;flex:0 0 20px;color:#FFFFFF;display:flex;align-items:center;justify-content:center}
+#how-we-build .acc-ico svg,#how-we-build .acc-plus svg,#how-we-build .acc-x svg,#how-we-build .chip svg{display:block;width:20px;height:20px}
+#how-we-build .acc-plus,#how-we-build .acc-x{margin-left:auto;width:20px;height:20px;flex:0 0 20px;color:#EFE6DC}
+#how-we-build .acc-plus .v{transform-origin:10px 10px;transition:transform .3s cubic-bezier(0.23,1,0.32,1)}
+#how-we-build .acc.open > .acc-btn .acc-plus .v{transform:scaleY(0)}
 #how-we-build .acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(0.23,1,0.32,1)}
 #how-we-build .acc.open .acc-body{grid-template-rows:1fr}
 #how-we-build .acc-inner{overflow:hidden}
-#how-we-build .acc-content{padding:0 18px 18px 39px}
-#how-we-build .acc-content .ptitle{font:400 17px/1.2 'Inter Tight',sans-serif;letter-spacing:-.02em;margin:0 0 4px}
-#how-we-build .acc-content .psub{font:400 13px/1.35 'Inter',sans-serif;color:#9A8F86;margin:0 0 6px}
-#how-we-build .acc-content .pmeta{font:400 9px/1.3 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#9A8F86;margin:0 0 12px}
-#how-we-build .acc-content p{font:400 13.5px/1.5 'Inter',sans-serif;color:#EFE6DC;text-wrap:pretty}
+#how-we-build .acc-content{padding:0 18px 16px 48px}
+#how-we-build .acc-content .ptitle{font:400 18px/1.2 'Inter Tight',sans-serif;margin:0 0 4px;color:#FFFFFF}
+#how-we-build .acc-content .pmeta{font:400 12px/1.3 'Inter Tight',sans-serif;letter-spacing:.68px;color:#9A8F86;margin:0 0 10px}
+#how-we-build .acc-content p{font:400 16px/20px 'Inter Tight',sans-serif;color:#EFE6DC;text-wrap:pretty}
 #how-we-build .acc-content p + p{margin-top:8px}
 #how-we-build .acc-content a.tl{color:#EFE6DC;text-decoration:underline;text-underline-offset:2px}
 #how-we-build .acc-content a.tl:hover{color:#EAAB78}
 #how-we-build .plist{list-style:none;margin-top:8px}
-#how-we-build .plist button{display:block;width:100%;padding:7px 0;border-bottom:1px dotted rgba(239,230,220,.12);color:#EFE6DC}
+#how-we-build .plist button{display:block;width:100%;padding:7px 0;border-bottom:1px solid rgba(80,74,66,.6);color:#FFFFFF}
 #how-we-build .plist li:last-child button{border-bottom:0}
 #how-we-build .plist button:hover,#how-we-build .plist button.is-on .pl-name{color:#EAAB78}
-#how-we-build .pl-name{display:block;font:400 13.5px/1.3 'Inter Tight',sans-serif}
-#how-we-build .pl-note{display:block;font:400 12.5px/1.35 'Inter',sans-serif;color:#9A8F86}
+#how-we-build .pl-name{display:block;font:400 15px/1.3 'Inter Tight',sans-serif}
+#how-we-build .pl-note{display:block;font:400 13px/1.35 'Inter Tight',sans-serif;color:#9A8F86}
 #how-we-build .conn{display:flex;flex-direction:column;gap:8px}
-#how-we-build .conn button .k{display:block;font:400 9px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#9A8F86;margin-bottom:2px}
-#how-we-build .conn button{font:400 13.5px/1.3 'Inter Tight',sans-serif}
+#how-we-build .conn button .k{display:block;font:400 12px/1.2 'Inter Tight',sans-serif;letter-spacing:.68px;color:#9A8F86;margin-bottom:2px}
+#how-we-build .conn button{font:400 15px/1.3 'Inter Tight',sans-serif;color:#FFFFFF}
 #how-we-build .conn button:hover{color:#EAAB78}
 #how-we-build .card-body{opacity:1;transition:opacity .28s cubic-bezier(0.23,1,0.32,1)}
 #how-we-build .card-body.is-fade{opacity:0}
+
+/* Below 1100px the Figma composition stops fitting: map on top, card, then the two photo slots. */
+@media (max-width:1099px){
+  #how-we-build .hwb-stage{height:auto;display:flex;flex-direction:column;gap:28px}
+  #how-we-build .graph{position:relative;width:100%;height:600px}
+  #how-we-build .hwb-side{position:relative;inset:auto;display:grid;grid-template-columns:1fr 1fr;gap:16px;pointer-events:auto}
+  #how-we-build .panel-col{position:relative;left:auto;top:auto;width:100%;max-width:520px;grid-column:1 / -1;grid-row:1;padding:12px 12px 12px 12px}
+  #how-we-build .sq-a{left:0;top:0}
+  #how-we-build .sq-b{right:0;bottom:0}
+  #how-we-build .slot{position:relative;left:auto;top:auto;width:100%;grid-row:2}
+  #how-we-build .slot-a{grid-column:2;margin-top:28px}
+  #how-we-build .slot-b{grid-column:1}
+}
 @media (max-width:800px){
   #how-we-build{padding:64px 0 56px}
-  #how-we-build h2{font-size:32px}
-  #how-we-build h2 .sub{font-size:16px;margin-top:12px}
+  #how-we-build h2{font-size:32px;line-height:36px}
+  #how-we-build h2 .sub{font-size:16px;line-height:22px;margin-top:12px}
   #how-we-build .sec-head{margin-bottom:24px}
-  #how-we-build .hwb-stage{grid-template-columns:1fr;gap:16px}
   #how-we-build .graph{height:520px}
-  #how-we-build .nlabel .lt{font-size:11px}
-  #how-we-build .nlabel .ls{font-size:7.5px}
-  #how-we-build .panel-col{padding-top:0;width:100%}
-  #how-we-build .media{position:absolute;right:0;left:0;width:100%;top:auto;height:auto;bottom:0}
+  #how-we-build .nlabel .lt{font-size:13px}
+  #how-we-build .nlabel .ls{font-size:11px}
+  #how-we-build .panel-col{max-width:none;padding:12px 12px 12px 12px}
+  #how-we-build .hwb-side{gap:12px}
+  #how-we-build .slot-a{margin-top:24px}
 }
 @media (prefers-reduced-motion:reduce){
-  #how-we-build .acc-body,#how-we-build .card-body,#how-we-build .media .shot,#how-we-build .acc-plus::after{transition:none}
+  #how-we-build .acc-body,#how-we-build .card-body,#how-we-build .slot-layer,#how-we-build .slot-layer img,#how-we-build .acc-plus .v{transition:none}
 }
