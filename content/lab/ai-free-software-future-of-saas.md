@@ -5,7 +5,7 @@ date: "2026-10-11"
 excerpt: "AI is helping people rebuild big paid software for free, and open models are doing the same to the AI labs. Will SaaS, or AI itself, become worthless? We dig into the evidence."
 description: "AI lets anyone rebuild software for free, and open models are coming for the AI labs too. Will SaaS become useless? What dies, what survives and who wins."
 cover: /assets/lab/ai-free-software-future-of-saas/hero.jpg
-coverAlt: "A dark dot-matrix dashboard dissolving to the right, with a peach curve across the lower half."
+coverAlt: "Three isometric layers of a dot grid on a cream field, with a peach cluster on the top layer."
 card: /assets/lab/ai-free-software-future-of-saas/card.jpg
 og: /assets/lab/ai-free-software-future-of-saas/og.jpg
 category: Opinion
