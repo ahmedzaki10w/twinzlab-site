@@ -95,22 +95,28 @@
 
   /* Two photo slots, as drawn in Figma 258:12705 (294×294, 8px radius).
      Slot A = top slot (Figma "Frame 2"), slot B = lower slot (Figma "Frame 1").
-     Index shows the two dune photos from the Figma frame; every other point shows two of
-     the existing 12 How we build stills. Points that only had one still are paired with a
-     related one (see README). Parts use their step's pair. */
+     Each point shows two of Ahmed's desert illustrations. Parts use their step's pair.
+     Index uses the birds and the lone figure, the same two subjects as the old dune photos. */
   var IMG = "/assets/v2/img/how-we-build/";
+  function illo(name) {
+    return {
+      name: name,
+      src: IMG + name + "-960.webp",
+      srcset: IMG + name + "-480.webp 480w, " + IMG + name + "-960.webp 960w"
+    };
+  }
   var SLOTS = {
-    hub:        [IMG + "index-dune-top.webp",    IMG + "index-dune-bottom.webp"],
-    discover:   [IMG + "discover-portal.webp",   IMG + "discover-well.webp"],
-    design:     [IMG + "design-shell.webp",      IMG + "design-disc.webp"],
-    develop:    [IMG + "develop-assembly.webp",  IMG + "ownapps-piece.webp"],
-    launch:     [IMG + "launch-rise.webp",       IMG + "converse-path.webp"],
-    ahmed:      [IMG + "ahmed-monolith.webp",    IMG + "elmodather-ridge.webp"],
-    elmodather: [IMG + "elmodather-ridge.webp",  IMG + "ahmed-monolith.webp"],
-    agents:     [IMG + "agents-field.webp",      IMG + "develop-assembly.webp"],
-    ownapps:    [IMG + "ownapps-piece.webp",     IMG + "launch-rise.webp"],
-    partners:   [IMG + "partners-pair.webp",     IMG + "converse-path.webp"],
-    converse:   [IMG + "converse-path.webp",     IMG + "partners-pair.webp"]
+    hub:        [illo("birds"),    illo("figure")],
+    discover:   [illo("figure"),   illo("planting")],
+    design:     [illo("cylinder"), illo("pyramids")],
+    develop:    [illo("pyramids"), illo("cylinder")],
+    launch:     [illo("birds"),    illo("planting")],
+    ahmed:      [illo("figure"),   illo("pyramids")],
+    elmodather: [illo("pyramids"), illo("figure")],
+    agents:     [illo("cylinder"), illo("pyramids")],
+    ownapps:    [illo("planting"), illo("pyramids")],
+    partners:   [illo("planting"), illo("birds")],
+    converse:   [illo("figure"),   illo("birds")]
   };
 
   /* Desktop Index map, in Figma pixels inside the 681×640 map frame (node centres). */
@@ -981,8 +987,15 @@
       if (!slot) return;
       var layer = document.createElement("div");
       layer.className = "slot-layer";
+      var spec = pair[i];
       var img = document.createElement("img");
-      img.src = pair[i]; img.alt = ""; img.decoding = "async";
+      img.className = "illo-" + spec.name;
+      img.src = spec.src;
+      img.srcset = spec.srcset;
+      img.sizes = "(max-width: 699px) calc((100vw - 52px) / 2), (max-width: 1099px) calc((100vw - 176px) / 2), 294px";
+      img.alt = "";
+      img.decoding = "async";
+      img.loading = "lazy";
       layer.appendChild(img);
       slot.appendChild(layer);
       var olds = Array.prototype.slice.call(slot.querySelectorAll(".slot-layer")).filter(function (l) { return l !== layer; });
