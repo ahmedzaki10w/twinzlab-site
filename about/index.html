@@ -38,11 +38,13 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 .believe{padding:240px 0 200px}
 .mv{display:grid;grid-template-columns:1fr 1fr;gap:96px;border-top:1px solid var(--line);padding-top:56px}
 .mv .v{margin-top:120px}
-/* Mission / Vision, Figma 258:12893: kicker, then a 56px dot icon beside the statement. */
+/* Mission / Vision, Figma 258:12893 (updated): kicker, then a 116px icon beside the statement. */
 .mv .kicker{font:400 16px/20px 'Inter Tight',sans-serif;letter-spacing:0;text-transform:none;color:#A39A92;margin:0 0 20px}
 .mvrow{display:flex;align-items:flex-start;gap:16px}
-.mvic{flex:0 0 56px;width:56px;height:56px;display:block;overflow:visible}
-.mv .big{font:400 36px/42px 'Inter Tight',sans-serif;letter-spacing:0;color:#FFFFFF;max-width:446px;text-wrap:wrap} /* 520px box in Figma; 446 reproduces its drawn line breaks */
+.mvic{flex:0 0 116px;width:116px;height:116px;display:block;overflow:visible}
+.mvic circle{fill:#FFFFFF}
+.mvic circle.accent{fill:#EAAB78}
+.mv .big{font:400 36px/42px 'Inter Tight',sans-serif;letter-spacing:0;color:#FFFFFF;max-width:446px;text-wrap:wrap} /* Figma text box is 460; 446 reproduces the drawn line breaks */
 .big{font:400 36px/1.22 'Inter Tight';letter-spacing:-.02em;text-wrap:pretty}
 .adv-s{background:var(--surface2)}
 .sync{max-width:1120px;margin:0 auto}
@@ -62,7 +64,6 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
   .big{font-size:27px}
   .mv .big{font-size:26px;line-height:31px}
   .mvrow{gap:12px}
-  .mvic{flex-basis:44px;width:44px;height:44px}
   .adv{grid-template-columns:1fr 1fr}
 }
 
@@ -232,9 +233,6 @@ html.reduce .founders-hero .chip-inner:hover{transform:none}
 #values .vicw{padding:49px 0 48px}
 #values .vic{width:116px;height:116px;display:block;overflow:visible}
 #values .vc dd{font:400 16px/20px 'Inter Tight',sans-serif;color:#A39A92;max-width:323px;text-wrap:pretty}
-#values .vc.rv{cursor:pointer}
-#values .vc.rv:focus{outline:none}
-#values .vc.rv:focus-visible{outline:2px solid var(--peach);outline-offset:6px;border-radius:4px}
 @media (max-width:1100px){
   #values .vcells{grid-template-columns:repeat(2,minmax(0,1fr))}
   #values .vh{grid-column:1 / -1}
@@ -291,9 +289,9 @@ html.reduce .founders-hero .chip-inner:hover{transform:none}
 
 <section class="believe"><div class="narrow c"><p class="statement" data-reveal>We believe Gen Z can change the world, <span class="g">and our line for it is short: dream big, reach far.</span></p></div></section>
 
-<section style="padding-top:0"><div class="wrap"><div class="mv" data-dicon-group>
- <div class="mvc" data-dicon-host><p class="kicker">Mission</p><div class="mvrow"><svg class="mvic" data-dicon="mission" viewBox="0 0 56 56" width="56" height="56" aria-hidden="true" focusable="false"></svg><p class="big" data-reveal>To build useful digital products, our own and the ones we take on with others.</p></div></div>
- <div class="mvc v" data-dicon-host><p class="kicker">Vision</p><div class="mvrow"><svg class="mvic" data-dicon="vision" viewBox="0 0 56 56" width="56" height="56" aria-hidden="true" focusable="false"></svg><p class="big" data-reveal>To keep shipping, and to stay open to collaborations, challenges, and investment.</p></div></div>
+<section style="padding-top:0"><div class="wrap"><div class="mv" data-sicon-group>
+ <div class="mvc" data-sicon-host><p class="kicker">Mission</p><div class="mvrow"><svg class="mvic" data-sicon="mission" id="icon-mission" viewBox="0 0 116 116" width="116" height="116" aria-hidden="true" focusable="false"></svg><p class="big" data-reveal>To build useful digital products, our own and the ones we take on with others.</p></div></div>
+ <div class="mvc v" data-sicon-host><p class="kicker">Vision</p><div class="mvrow"><svg class="mvic" data-sicon="vision" id="icon-vision" viewBox="0 0 116 116" width="116" height="116" aria-hidden="true" focusable="false"></svg><p class="big" data-reveal>To keep shipping, and to stay open to collaborations, challenges, and investment.</p></div></div>
 </div></div></section>
 
 <section class="adv-s"><div class="wrap">
@@ -311,27 +309,27 @@ html.reduce .founders-hero .chip-inner:hover{transform:none}
       <div class="vc vh">
         <h2>Values <span class="sub">What we hold to on every build.</span></h2>
       </div>
-      <div class="vc rv" data-value="clarity" data-dicon-host tabindex="0" aria-label="Clarity. Replay animation.">
+      <div class="vc rv" data-value="clarity" data-dicon-host>
         <dt>Clarity</dt>
         <div class="vicw"><svg class="vic" data-dicon="clarity" viewBox="0 0 116 116" width="116" height="116" aria-hidden="true" focusable="false"></svg></div>
         <dd>We simplify what we build, and never over-engineer.</dd>
       </div>
-      <div class="vc rv d1" data-value="iterate" data-dicon-host tabindex="0" aria-label="Iterate. Replay animation.">
+      <div class="vc rv d1" data-value="iterate" data-dicon-host>
         <dt>Iterate</dt>
         <div class="vicw"><svg class="vic" data-dicon="iterate" viewBox="0 0 116 116" width="116" height="116" aria-hidden="true" focusable="false"></svg></div>
         <dd>We build fast, learn faster. Iteration is our strongest tool.</dd>
       </div>
-      <div class="vc rv" data-value="purpose" data-dicon-host tabindex="0" aria-label="Purpose. Replay animation.">
+      <div class="vc rv" data-value="purpose" data-dicon-host>
         <dt>Purpose</dt>
         <div class="vicw"><svg class="vic" data-dicon="purpose" viewBox="0 0 116 116" width="116" height="116" aria-hidden="true" focusable="false"></svg></div>
         <dd>Every pixel, component, and decision has a reason.</dd>
       </div>
-      <div class="vc rv d1" data-value="craft" data-dicon-host tabindex="0" aria-label="Craft. Replay animation.">
+      <div class="vc rv d1" data-value="craft" data-dicon-host>
         <dt>Craft</dt>
         <div class="vicw"><svg class="vic" data-dicon="craft" viewBox="0 0 116 116" width="116" height="116" aria-hidden="true" focusable="false"></svg></div>
         <dd>We craft products that feel smooth, robust, and timeless.</dd>
       </div>
-      <div class="vc rv d1" data-value="explore" data-dicon-host tabindex="0" aria-label="Explore. Replay animation.">
+      <div class="vc rv d1" data-value="explore" data-dicon-host>
         <dt>Explore</dt>
         <div class="vicw"><svg class="vic" data-dicon="explore" viewBox="0 0 116 116" width="116" height="116" aria-hidden="true" focusable="false"></svg></div>
         <dd>We stay curious, experiment, explore, and push boundaries.</dd>
@@ -350,4 +348,4 @@ html.reduce .founders-hero .chip-inner:hover{transform:none}
 <script src="/assets/v2/text-reveal.js" defer></script>
 <script src="/assets/v2/photo-pixels.js" defer></script>
 <script src="/assets/v2/founders.js" defer></script>
-<script src="/assets/v2/dot-icons.js" defer></script></body></html>
+<script src="/assets/v2/studio-icons.js" defer></script></body></html>
