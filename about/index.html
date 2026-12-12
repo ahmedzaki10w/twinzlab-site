@@ -287,8 +287,13 @@ html.reduce .founders-hero .chip-inner:hover{transform:none}
   #values{padding:96px 0}
   #values .vh{padding-top:0}
   #values .vh h2{font-size:34px;line-height:38px;letter-spacing:.5px}
-  #values .vcells{grid-template-columns:1fr;row-gap:56px}
-  #values .vicw{padding:28px 0 24px}
+  #values .vh h2 .sub{max-width:7.5em;text-wrap:balance}
+  #values .vcells{grid-template-columns:1fr;row-gap:36px}
+  #values .vc[data-value]{display:grid;grid-template-columns:clamp(64px,21vw,84px) minmax(0,1fr);grid-template-rows:auto auto;gap:8px 16px}
+  #values .vicw{padding:0;grid-area:1/1/3/2;align-self:center}
+  #values .vic{width:100%;height:auto;aspect-ratio:1}
+  #values .vc dt{grid-area:1/2;align-self:end;line-height:22px}
+  #values .vc dd{grid-area:2/2;align-self:start;max-width:none;overflow-wrap:anywhere}
 }
 
 </style>
