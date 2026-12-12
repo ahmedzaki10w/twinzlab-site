@@ -69,6 +69,7 @@
       btn.setAttribute("aria-expanded", "true");
       btn.setAttribute("aria-label", "Close menu");
       document.body.classList.add("nav-open");
+      if (window.TwinzScroll) window.TwinzScroll.stop();
       setNavHidden(false);
       void sheet.offsetWidth;
       sheet.classList.add("is-open");
@@ -90,6 +91,7 @@
       btn.setAttribute("aria-expanded", "false");
       btn.setAttribute("aria-label", "Open menu");
       document.body.classList.remove("nav-open");
+      if (window.TwinzScroll) window.TwinzScroll.start();
       if (closeTimer) clearTimeout(closeTimer);
       closeTimer = setTimeout(function () {
         sheet.classList.remove("is-closing");

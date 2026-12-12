@@ -12,8 +12,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .narrow{max-width:880px;margin:0 auto;padding:0 var(--w)}
 .c{text-align:center}.c .lead,.c .body{margin-left:auto;margin-right:auto}
 /* nav: existing */
-.nav{position:sticky;top:0;z-index:30;height:var(--header-h);display:flex;align-items:center;justify-content:space-between;width:100%;max-width:none;margin:0;padding:0 max(var(--w),calc((100% - 1440px) / 2 + var(--w)));background:#17100B;transition:transform var(--nav-hide) var(--ease-out);will-change:transform}
+.nav{position:sticky;top:0;z-index:30;height:var(--header-h);display:flex;align-items:center;justify-content:space-between;width:100%;max-width:none;margin:0;padding:0 max(var(--w),calc((100% - 1440px) / 2 + var(--w)));background:transparent;border:0;box-shadow:none;pointer-events:none;transition:transform var(--nav-hide) var(--ease-out);will-change:transform}
+.nav .pill,.nav .logo,.nav .right,.nav .menu-toggle{pointer-events:auto}
 .nav.is-hidden{transform:translateY(-100%);pointer-events:none}
+html.lenis,html.lenis body{height:auto}
+html.lenis{scroll-behavior:auto}
 html.nav-is-hidden{--nav-offset:0px}
 .pill{display:flex;gap:4px;padding:5px;border-radius:6px;background:rgba(51,43,37,.6)}
 .pill a{font:400 15px 'Inter Tight';padding:8px 14px;border-radius:4px;transition:background-color 200ms ease}
@@ -154,7 +157,7 @@ a.card.pr{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding-top:24px;b
 .herobg>canvas,.herobg>img,.ctabg>canvas,.ctabg>img{position:absolute;inset:0}
 .frame>.cv-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 img.cv-fallback[hidden],.close .ctabg img.cv-fallback[hidden]{display:none}
-#coming-soon,#contact-form{scroll-margin-top:24px}
+#coming-soon,#contact-form,#main{scroll-margin-top:calc(var(--nav-offset) + 24px)}
 /* mobile menu: the bar hides the pills; the button opens this sheet */
 /* Mobile menu. Toggle is the existing rounded-square chip; two bars morph into a minus. */
 .menu-toggle{position:relative;z-index:31;margin-left:auto;flex:none;width:44px;height:44px;border:0;border-radius:6px;background:rgba(51,43,37,.6);cursor:pointer;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;transition:transform 160ms var(--ease-out),background-color 240ms ease}
