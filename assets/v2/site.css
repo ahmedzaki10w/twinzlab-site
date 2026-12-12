@@ -1,5 +1,20 @@
-@import url(fonts/local.css);
-@import url(fonts/jetbrains.css);
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/InterTight-400.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/InterTight-700.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/Inter-400.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/Inter-700.woff2) format('woff2')}
+
+@font-face{
+  font-family:'JetBrains Mono';
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+  src:url(fonts/JetBrainsMono-Regular.woff2) format('woff2');
+}
+
+/* Keep the layout and artwork visible while the initial typography settles. */
+.tz-fonts :is(.nav,h1,h2,h3,p,dt,dd,button,.lead,.kicker,.founders-hero .copy,.pill,.right,main a),
+.tz-reveal [data-reveal]:not(.rv-on){visibility:hidden}
+.tz-fonts [data-enter] :is(.e1,.e2,.e3,.e4,.e5,.e6){animation-play-state:paused}
 :root{--bg:#17100B;--surface:#231D17;--surface2:#1d1712;--ink:#fff;--mute:#d9d9d9;--dim:#A39A92;--sub:#9A8F86;--line:rgba(255,255,255,.14);--peach:#EAAB78;--cream:#EFE6DC;--ease-out:cubic-bezier(0.23,1,0.32,1);--w:80px;--header-h:100px;--nav-hide:300ms;--nav-offset:var(--header-h);--open:650ms;--close:360ms}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg)}

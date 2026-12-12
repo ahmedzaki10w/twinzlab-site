@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="preload" href="/assets/v2/fonts/InterTight-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/v2/fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {{META}}
 <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
@@ -14,8 +16,31 @@ addEventListener("DOMContentLoaded",function(){var els=document.querySelectorAll
 if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -12% 0px"});
 els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(function(e){e.classList.add("in")})},4000)});</script>
-<link rel="stylesheet" href="../../assets/v2/fonts/jetbrains.css">
 <link rel="stylesheet" href="../../assets/v2/site.css">
+<script>
+/* Start after the font faces are registered. Never wait for unrelated fonts. */
+(function(){
+  var root=document.documentElement;
+  if(!document.fonts || !document.fonts.load || !window.Promise) return;
+  root.classList.add('tz-fonts','tz-reveal');
+  setTimeout(function(){root.classList.remove('tz-reveal');}, 1400);
+  window.tzFontsReady=new Promise(function(done){
+    var finished=false;
+    var limit=setTimeout(function(){finish(false);},700);
+    function finish(ok){
+      if(finished) return;
+      finished=true;
+      clearTimeout(limit);
+      root.classList.remove('tz-fonts');
+      if(!ok) root.classList.remove('tz-reveal');
+      done(ok);
+    }
+    Promise.all([document.fonts.load('400 16px "Inter Tight"'),document.fonts.load('400 16px Inter')])
+      .then(function(f){finish(!!(f[0].length && f[1].length));},function(){finish(false);});
+  });
+})();
+</script>
+
 <link rel="stylesheet" href="../../assets/v2/article-layout.css">
 <script src="../../signup.js" defer></script>
 <script src="../../assets/v2/lenis.min.js" defer></script><script src="../../assets/v2/smooth-scroll.js" defer></script><script src="../../assets/v2/site.js" defer></script>

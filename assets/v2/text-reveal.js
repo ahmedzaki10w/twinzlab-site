@@ -5,8 +5,8 @@
 (function(){
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var els=[].slice.call(document.querySelectorAll('[data-reveal]'));
-  if(!els.length) return;
-  if(reduce){ return; }
+  var root=document.documentElement;
+  if(!els.length || reduce || !window.IntersectionObserver){root.classList.remove('tz-reveal');return;}
   var DUR=1200, STAG=100;
   function ease(t){ return t<.5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2; }
   function split(el){
@@ -53,7 +53,7 @@
     return done;
   }
   function revert(el){ el._words.forEach(function(w){ w.replaceWith(document.createTextNode(w.textContent)); }); el.normalize(); el.classList.add('rv-done'); }
-  els.forEach(function(el){ el.classList.add('rv-on'); });
+
   function setup(){
     els.forEach(split); els.forEach(function(el){ paint(el,performance.now(),performance.now()); });
     var io=new IntersectionObserver(function(es){ es.forEach(function(e){
@@ -64,5 +64,12 @@
     els.forEach(function(el){ io.observe(el); });
     addEventListener('resize',function(){ els.forEach(function(el){ if(el._words && !el.classList.contains('rv-done')) measure(el); }); });
   }
-  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(setup);
+  function begin(ready){
+    if(!ready || (window.tzFontsReady && !root.classList.contains('tz-reveal'))) return;
+    setup();
+    els.forEach(function(el){el.classList.add('rv-on');});
+    root.classList.remove('tz-reveal');
+  }
+  if(window.tzFontsReady) window.tzFontsReady.then(begin);
+  else begin(true);
 })();
