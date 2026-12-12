@@ -95,28 +95,24 @@
 
   /* Two photo slots, as drawn in Figma 258:12705 (294×294, 8px radius).
      Slot A = top slot (Figma "Frame 2"), slot B = lower slot (Figma "Frame 1").
-     Each point shows two of Ahmed's desert illustrations. Parts use their step's pair.
-     Index uses the birds and the lone figure, the same two subjects as the old dune photos. */
+     Each point shows two of the eight desert illustrations at native resolution.
+     Parts use their step's pair. */
   var IMG = "/assets/v2/img/how-we-build/";
   function illo(name) {
-    return {
-      name: name,
-      src: IMG + name + "-960.webp",
-      srcset: IMG + name + "-480.webp 480w, " + IMG + name + "-960.webp 960w"
-    };
+    return { name: name };
   }
   var SLOTS = {
-    hub:        [illo("birds"),    illo("figure")],
-    discover:   [illo("figure"),   illo("planting")],
-    design:     [illo("cylinder"), illo("pyramids")],
-    develop:    [illo("pyramids"), illo("cylinder")],
-    launch:     [illo("birds"),    illo("planting")],
-    ahmed:      [illo("figure"),   illo("pyramids")],
-    elmodather: [illo("pyramids"), illo("figure")],
-    agents:     [illo("cylinder"), illo("pyramids")],
-    ownapps:    [illo("planting"), illo("pyramids")],
-    partners:   [illo("planting"), illo("birds")],
-    converse:   [illo("figure"),   illo("birds")]
+    hub:        [illo("birds"),       illo("figure")],
+    discover:   [illo("dune-walker"), illo("beetle")],
+    design:     [illo("cylinder"),    illo("pyramids")],
+    develop:    [illo("pyramids"),    illo("beetle")],
+    launch:     [illo("eagle"),       illo("birds")],
+    ahmed:      [illo("dune-walker"), illo("pyramids")],
+    elmodather: [illo("figure"),      illo("pyramids")],
+    agents:     [illo("cylinder"),    illo("eagle")],
+    ownapps:    [illo("planting"),    illo("pyramids")],
+    partners:   [illo("planting"),    illo("dune-walker")],
+    converse:   [illo("figure"),      illo("eagle")]
   };
 
   /* Desktop Index map, in Figma pixels inside the 681×640 map frame (node centres). */
@@ -978,25 +974,42 @@
     return SLOTS[id] ? id : "hub";
   }
   /* Each slot reveals its new photo by expanding from the corner that faces the card. */
+  function mountIllo(spec) {
+    var picture = document.createElement("picture");
+    var avif = document.createElement("source");
+    avif.type = "image/avif";
+    avif.srcset = IMG + spec.name + ".avif";
+    var webp = document.createElement("source");
+    webp.type = "image/webp";
+    webp.srcset = IMG + spec.name + ".webp";
+    var img = document.createElement("img");
+    img.className = "illo-" + spec.name;
+    img.src = IMG + spec.name + ".webp";
+    img.alt = "";
+    img.decoding = "async";
+    img.loading = "lazy";
+    picture.appendChild(avif);
+    picture.appendChild(webp);
+    picture.appendChild(img);
+    return picture;
+  }
   function setSlots(id) {
     var key = slotKeyFor(id);
     if (key === slotKey) return;
-    slotKey = key;
     var pair = SLOTS[key];
+    var already = slotEls.every(function (slot, i) {
+      if (!slot) return false;
+      var img = slot.querySelector(".slot-layer img");
+      return slot.querySelectorAll(".slot-layer").length === 1 && img && img.classList.contains("illo-" + pair[i].name);
+    });
+    slotKey = key;
+    if (already) return;
     slotEls.forEach(function (slot, i) {
       if (!slot) return;
       var layer = document.createElement("div");
       layer.className = "slot-layer";
       var spec = pair[i];
-      var img = document.createElement("img");
-      img.className = "illo-" + spec.name;
-      img.src = spec.src;
-      img.srcset = spec.srcset;
-      img.sizes = "(max-width: 699px) calc((100vw - 52px) / 2), (max-width: 1099px) calc((100vw - 176px) / 2), 294px";
-      img.alt = "";
-      img.decoding = "async";
-      img.loading = "lazy";
-      layer.appendChild(img);
+      layer.appendChild(mountIllo(spec));
       slot.appendChild(layer);
       var olds = Array.prototype.slice.call(slot.querySelectorAll(".slot-layer")).filter(function (l) { return l !== layer; });
       if (reduce) {
