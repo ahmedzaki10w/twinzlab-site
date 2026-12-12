@@ -194,6 +194,7 @@ section.lab{border-top:1px solid var(--line2)}
 .cite a{color:var(--peach);text-decoration:none}
 .author-note{margin-top:8px;color:var(--dim);font-size:15px}
 .prose .sources{margin-top:56px}
+.prose .sources [id]{scroll-margin-top:calc(var(--nav-offset) + var(--sbh) + 16px)}
 .prose .sources h2{font:400 12px/1.6 'Inter';letter-spacing:.04em;text-transform:uppercase;color:var(--dim);margin:0 0 16px}
 .prose .sources .src-title{margin:0 0 4px}
 .prose .sources .src-meta{margin:0;color:var(--dim);font-size:14px}

@@ -12,15 +12,22 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .narrow{max-width:880px;margin:0 auto;padding:0 var(--w)}
 .c{text-align:center}.c .lead,.c .body{margin-left:auto;margin-right:auto}
 /* nav: existing */
-.nav{position:sticky;top:0;z-index:30;height:var(--header-h);display:flex;align-items:center;justify-content:space-between;width:100%;max-width:none;margin:0;padding:0 max(var(--w),calc((100% - 1440px) / 2 + var(--w)));background:#17100B;transition:transform var(--nav-hide) var(--ease-out);will-change:transform}
+.nav{position:sticky;top:0;z-index:30;height:var(--header-h);display:flex;align-items:center;justify-content:space-between;width:100%;max-width:none;margin:0;padding:0 max(var(--w),calc((100% - 1440px) / 2 + var(--w)));background:transparent;border:0;box-shadow:none;pointer-events:none;transition:transform var(--nav-hide) var(--ease-out);will-change:transform}
+.nav .pill,.nav .logo,.nav .right,.nav .menu-toggle{pointer-events:auto}
 .nav.is-hidden{transform:translateY(-100%);pointer-events:none}
+html.lenis,html.lenis body{height:auto}
+html.lenis{scroll-behavior:auto}
 html.nav-is-hidden{--nav-offset:0px}
-.pill{display:flex;gap:4px;padding:5px;border-radius:6px;background:rgba(51,43,37,.6)}
-.pill a{font:400 15px 'Inter Tight';padding:8px 14px;border-radius:4px;transition:background-color 200ms ease}
+.pill{position:relative;display:flex;gap:4px;padding:5px;border-radius:6px;background:rgba(23,16,11,.32);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
+.pill a{position:relative;z-index:1;font:400 15px 'Inter Tight';padding:8px 14px;border-radius:4px;transition:background-color 200ms ease}
 .pill a.on{background:rgba(255,255,255,.18)}
+/* One highlight for the active tab. JS slides it; the link background stays for no-JS. */
+.pill-ind{position:absolute;z-index:0;left:0;top:0;width:0;height:0;border-radius:4px;background:rgba(255,255,255,.18);pointer-events:none;opacity:0;transition:transform 420ms var(--ease-out),width 420ms var(--ease-out),height 420ms var(--ease-out),background-color 200ms ease}
+.pill-ind.is-on{opacity:1}
+html.pill-glide .pill a.on,.pill.pill-live a.on{background-color:transparent;transition:none}
 .logo{position:absolute;left:50%;top:28px;width:44px;height:44px;transform:translateX(-50%)}
 .logo img,.logo svg{width:100%;height:100%;display:block}
-.right{display:flex;align-items:center;gap:12px;padding:5px 5px 5px 14px;border-radius:6px;background:rgba(51,43,37,.6);font:400 14px 'Inter Tight';color:var(--mute)}
+.right{display:flex;align-items:center;gap:12px;padding:5px 5px 5px 14px;border-radius:6px;background:rgba(23,16,11,.32);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);font:400 14px 'Inter Tight';color:var(--mute)}
 /* nav Contact uses the primary CTA style */
 .nav-cta{display:inline-flex;align-items:center;justify-content:center;height:35px;padding:0 14px;border-radius:4px;font:400 16px/19.2px "Inter Tight",sans-serif;color:#18110B;background:linear-gradient(180deg,rgba(233,171,120,0) 0%,#E9AB78 41%,#C1D9FF 100%) 0 100%/100% 29.4% no-repeat #ccc;transition:transform 160ms var(--ease-out),background-size 320ms var(--ease-out),background-color 240ms ease,box-shadow 320ms var(--ease-out)}
 .nav-cta:active{transform:scale(.97)}
@@ -55,7 +62,7 @@ h3{font:400 24px/1.25 'Inter Tight';letter-spacing:-.01em}
 .frame{border-radius:12px;overflow:hidden;background:var(--surface);position:relative}
 .frame>img{width:100%;height:100%;object-fit:cover;transition:transform 500ms var(--ease-out)}
 a.card{display:block}
-@media (hover:hover) and (pointer:fine){.btn.s:hover{background:rgba(217,217,217,.08);border-color:#fff;color:#fff}.btn.p:hover{background-size:100% 44%;background-color:#d9d9d9;box-shadow:0 10px 24px -12px rgba(233,171,120,.8)}.nav-cta:hover{background-size:100% 44%;background-color:#d9d9d9;box-shadow:0 10px 24px -12px rgba(233,171,120,.8)}.pill a:hover{background:rgba(255,255,255,.1)}.tl:hover::after,a.card:hover .tl::after{transform:translateX(3px)}.mail:hover::after{transform:translate(2px,-2px)}
+@media (hover:hover) and (pointer:fine){.btn.s:hover{background:rgba(217,217,217,.08);border-color:#fff;color:#fff}.btn.p:hover{background-size:100% 44%;background-color:#d9d9d9;box-shadow:0 10px 24px -12px rgba(233,171,120,.8)}.nav-cta:hover{background-size:100% 44%;background-color:#d9d9d9;box-shadow:0 10px 24px -12px rgba(233,171,120,.8)}.pill a:hover{background:rgba(255,255,255,.1)}.pill.pill-live:has(a.on:hover) .pill-ind{background:rgba(255,255,255,.1)}.tl:hover::after,a.card:hover .tl::after{transform:translateX(3px)}.mail:hover::after{transform:translate(2px,-2px)}
  a.card:hover .frame>img{transform:scale(1.03)}}
 /* sections: generous space */
 section{padding:160px 0}
@@ -110,7 +117,7 @@ footer{padding:72px 0 40px;border-top:1px solid var(--line)}
  [data-reveal]{color:inherit;background:none;-webkit-text-fill-color:currentColor}
  [data-enter] *{animation:none!important}
  .js .rv,.js .draw{opacity:1;transform:none;transition:none}
- .frame>img,.btn,.tl::after,.mail::after{transition:none}
+ .frame>img,.btn,.tl::after,.mail::after,.pill-ind{transition:none}
 }
 /* mobile */
 @media (max-width:700px){
@@ -146,18 +153,19 @@ a.card.pr{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding-top:24px;b
 .pr h3,.pf h2{transition:color 200ms ease}
 @media (max-width:1100px){.prgrid{grid-template-columns:1fr}}
 @media (max-width:700px){a.card.pr{grid-template-columns:1fr;gap:16px}}
-/* footer wordmark: quiet fill, dot-matrix reaction to a real mouse (wordfx.js) */
-.wordbox{position:relative}
-.word{color:#2E2823}
+/* footer wordmark: quiet fill, dot-matrix reaction to a real mouse (wordfx.js).
+   The type is sized from the container so the T and B ink meet the wrap's content edges. */
+.wordbox{position:relative;container-type:inline-size;width:100%}
+.word{color:#2E2823;width:100%;font-size:22.94cqw}
 .wordfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 /* canvases sit on top of a still, so a failed or script-less canvas still shows the picture */
 .herobg>canvas,.herobg>img,.ctabg>canvas,.ctabg>img{position:absolute;inset:0}
 .frame>.cv-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 img.cv-fallback[hidden],.close .ctabg img.cv-fallback[hidden]{display:none}
-#coming-soon,#contact-form{scroll-margin-top:24px}
+#coming-soon,#contact-form,#main{scroll-margin-top:calc(var(--nav-offset) + 24px)}
 /* mobile menu: the bar hides the pills; the button opens this sheet */
 /* Mobile menu. Toggle is the existing rounded-square chip; two bars morph into a minus. */
-.menu-toggle{position:relative;z-index:31;margin-left:auto;flex:none;width:44px;height:44px;border:0;border-radius:6px;background:rgba(51,43,37,.6);cursor:pointer;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;transition:transform 160ms var(--ease-out),background-color 240ms ease}
+.menu-toggle{position:relative;z-index:31;margin-left:auto;flex:none;width:44px;height:44px;border:0;border-radius:6px;background:rgba(23,16,11,.32);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);cursor:pointer;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;transition:transform 160ms var(--ease-out),background-color 240ms ease}
 .menu-toggle:active{transform:scale(.97)}
 .menu-icon{position:relative;width:16px;height:16px;display:block}
 .menu-toggle .bar{position:absolute;left:0;width:16px;height:2px;background:#fff;border-radius:1px;transition:transform 340ms var(--ease-out);transform-origin:center}

@@ -25,6 +25,7 @@
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" sizes="180x180">
 <meta name="theme-color" content="#17100B">
 <script>document.documentElement.classList.add('js');
+(function(){try{var raw=sessionStorage.getItem('tz-pill');if(!raw)return;var d=JSON.parse(raw);var path=location.pathname.replace(/\/index\.html$/,'').replace(/\/+$/,'');var cur=path===''?'home':path==='/about'?'about':(path==='/lab'||path.indexOf('/lab/')===0)?'lab':'';if(d.from&&cur&&d.from!==cur&&(Date.now()-d.ts)<10000&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('pill-glide');}catch(e){}})();
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reduce');
 addEventListener('DOMContentLoaded',function(){var els=document.querySelectorAll('.rv,.draw');
 if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
@@ -341,7 +342,7 @@ html.reduce .founders-hero .chip-inner:hover{transform:none}
 <div><p class="lead">For ideas, challenges, partnerships, or a hello.</p><p style="margin-top:10px"><a class="mail" href="mailto:hello@twinzlab.online" style="font:400 22px 'Inter Tight'">hello@twinzlab.online</a></p></div>
 <div><h4>Social</h4><ul><li><a href="https://www.linkedin.com/company/twinzlab" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="https://www.instagram.com/twinz_lab/" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="https://x.com/TwinzLab" target="_blank" rel="noopener noreferrer">X (Twitter)</a></li><li><a href="https://www.tiktok.com/@twinzlab" target="_blank" rel="noopener noreferrer">TikTok</a></li></ul></div>
 <div><h4>Pages</h4><ul><li><a href="/about/">About</a></li><li><a href="/lab/">Lab</a></li><li><a href="/contact/">Contact</a></li></ul></div></div>
-<div class="wordbox"><p class="word" aria-hidden="true">TWINZLAB</p><canvas class="wordfx" aria-hidden="true"></canvas></div><div class="legal small"><span>©2026 TwinzLab. Built by two minds.</span></div></div></footer><script src="/assets/v2/site.js" defer></script>
+<div class="wordbox"><p class="word" aria-hidden="true">TWINZLAB</p><canvas class="wordfx" aria-hidden="true"></canvas></div><div class="legal small"><span>©2026 TwinzLab. Built by two minds.</span></div></div></footer><script src="/assets/v2/lenis.min.js" defer></script><script src="/assets/v2/smooth-scroll.js" defer></script><script src="/assets/v2/site.js" defer></script>
 <script src="/assets/v2/wordfx.js" defer></script>
 <script src="/assets/v2/tzlib.js" defer></script>
 <script src="/assets/v2/cta-dots.js" defer></script>
