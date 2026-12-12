@@ -1,5 +1,7 @@
 /* Lab article layout, after claude.com/resources/articles (structure only; TwinzLab brand, dark). */
 .artpage{--sbh:52px;--line2:rgba(255,255,255,.09);--nav-offset:var(--header-h,100px)}
+/* The cover scrolls under a transparent bar and shows above the solid sub-bar. Match the sub-bar. Pills stay frosted. */
+.artpage .nav{background:#17100B}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .pxi{width:16px;height:16px;flex:none;shape-rendering:crispEdges}
 .agrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px}

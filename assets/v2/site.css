@@ -18,7 +18,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 html.lenis,html.lenis body{height:auto}
 html.lenis{scroll-behavior:auto}
 html.nav-is-hidden{--nav-offset:0px}
-.pill{position:relative;display:flex;gap:4px;padding:5px;border-radius:6px;background:rgba(23,16,11,.32);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
+.pill{position:relative;display:flex;gap:4px;padding:5px;border-radius:6px;background:rgba(51,43,37,.6);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
 .pill a{position:relative;z-index:1;font:400 15px 'Inter Tight';padding:8px 14px;border-radius:4px;transition:background-color 200ms ease}
 .pill a.on{background:rgba(255,255,255,.18)}
 /* One highlight for the active tab. JS slides it; the link background stays for no-JS. */
@@ -27,7 +27,7 @@ html.nav-is-hidden{--nav-offset:0px}
 html.pill-glide .pill a.on,.pill.pill-live a.on{background-color:transparent;transition:none}
 .logo{position:absolute;left:50%;top:28px;width:44px;height:44px;transform:translateX(-50%)}
 .logo img,.logo svg{width:100%;height:100%;display:block}
-.right{display:flex;align-items:center;gap:12px;padding:5px 5px 5px 14px;border-radius:6px;background:rgba(23,16,11,.32);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);font:400 14px 'Inter Tight';color:var(--mute)}
+.right{display:flex;align-items:center;gap:12px;padding:5px 5px 5px 14px;border-radius:6px;background:rgba(51,43,37,.6);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);font:400 14px 'Inter Tight';color:var(--mute)}
 /* nav Contact uses the primary CTA style */
 .nav-cta{display:inline-flex;align-items:center;justify-content:center;height:35px;padding:0 14px;border-radius:4px;font:400 16px/19.2px "Inter Tight",sans-serif;color:#18110B;background:linear-gradient(180deg,rgba(233,171,120,0) 0%,#E9AB78 41%,#C1D9FF 100%) 0 100%/100% 29.4% no-repeat #ccc;transition:transform 160ms var(--ease-out),background-size 320ms var(--ease-out),background-color 240ms ease,box-shadow 320ms var(--ease-out)}
 .nav-cta:active{transform:scale(.97)}
@@ -165,7 +165,7 @@ img.cv-fallback[hidden],.close .ctabg img.cv-fallback[hidden]{display:none}
 #coming-soon,#contact-form,#main{scroll-margin-top:calc(var(--nav-offset) + 24px)}
 /* mobile menu: the bar hides the pills; the button opens this sheet */
 /* Mobile menu. Toggle is the existing rounded-square chip; two bars morph into a minus. */
-.menu-toggle{position:relative;z-index:31;margin-left:auto;flex:none;width:44px;height:44px;border:0;border-radius:6px;background:rgba(23,16,11,.32);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);cursor:pointer;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;transition:transform 160ms var(--ease-out),background-color 240ms ease}
+.menu-toggle{position:relative;z-index:31;margin-left:auto;flex:none;width:44px;height:44px;border:0;border-radius:6px;background:rgba(51,43,37,.6);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);cursor:pointer;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;transition:transform 160ms var(--ease-out),background-color 240ms ease}
 .menu-toggle:active{transform:scale(.97)}
 .menu-icon{position:relative;width:16px;height:16px;display:block}
 .menu-toggle .bar{position:absolute;left:0;width:16px;height:2px;background:#fff;border-radius:1px;transition:transform 340ms var(--ease-out);transform-origin:center}
