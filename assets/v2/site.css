@@ -18,9 +18,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 html.lenis,html.lenis body{height:auto}
 html.lenis{scroll-behavior:auto}
 html.nav-is-hidden{--nav-offset:0px}
-.pill{display:flex;gap:4px;padding:5px;border-radius:6px;background:rgba(23,16,11,.32);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
-.pill a{font:400 15px 'Inter Tight';padding:8px 14px;border-radius:4px;transition:background-color 200ms ease}
+.pill{position:relative;display:flex;gap:4px;padding:5px;border-radius:6px;background:rgba(23,16,11,.32);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
+.pill a{position:relative;z-index:1;font:400 15px 'Inter Tight';padding:8px 14px;border-radius:4px;transition:background-color 200ms ease}
 .pill a.on{background:rgba(255,255,255,.18)}
+/* One highlight for the active tab. JS slides it; the link background stays for no-JS. */
+.pill-ind{position:absolute;z-index:0;left:0;top:0;width:0;height:0;border-radius:4px;background:rgba(255,255,255,.18);pointer-events:none;opacity:0;transition:transform 420ms var(--ease-out),width 420ms var(--ease-out),height 420ms var(--ease-out),background-color 200ms ease}
+.pill-ind.is-on{opacity:1}
+html.pill-glide .pill a.on,.pill.pill-live a.on{background-color:transparent;transition:none}
 .logo{position:absolute;left:50%;top:28px;width:44px;height:44px;transform:translateX(-50%)}
 .logo img,.logo svg{width:100%;height:100%;display:block}
 .right{display:flex;align-items:center;gap:12px;padding:5px 5px 5px 14px;border-radius:6px;background:rgba(23,16,11,.32);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);font:400 14px 'Inter Tight';color:var(--mute)}
@@ -58,7 +62,7 @@ h3{font:400 24px/1.25 'Inter Tight';letter-spacing:-.01em}
 .frame{border-radius:12px;overflow:hidden;background:var(--surface);position:relative}
 .frame>img{width:100%;height:100%;object-fit:cover;transition:transform 500ms var(--ease-out)}
 a.card{display:block}
-@media (hover:hover) and (pointer:fine){.btn.s:hover{background:rgba(217,217,217,.08);border-color:#fff;color:#fff}.btn.p:hover{background-size:100% 44%;background-color:#d9d9d9;box-shadow:0 10px 24px -12px rgba(233,171,120,.8)}.nav-cta:hover{background-size:100% 44%;background-color:#d9d9d9;box-shadow:0 10px 24px -12px rgba(233,171,120,.8)}.pill a:hover{background:rgba(255,255,255,.1)}.tl:hover::after,a.card:hover .tl::after{transform:translateX(3px)}.mail:hover::after{transform:translate(2px,-2px)}
+@media (hover:hover) and (pointer:fine){.btn.s:hover{background:rgba(217,217,217,.08);border-color:#fff;color:#fff}.btn.p:hover{background-size:100% 44%;background-color:#d9d9d9;box-shadow:0 10px 24px -12px rgba(233,171,120,.8)}.nav-cta:hover{background-size:100% 44%;background-color:#d9d9d9;box-shadow:0 10px 24px -12px rgba(233,171,120,.8)}.pill a:hover{background:rgba(255,255,255,.1)}.pill.pill-live:has(a.on:hover) .pill-ind{background:rgba(255,255,255,.1)}.tl:hover::after,a.card:hover .tl::after{transform:translateX(3px)}.mail:hover::after{transform:translate(2px,-2px)}
  a.card:hover .frame>img{transform:scale(1.03)}}
 /* sections: generous space */
 section{padding:160px 0}
@@ -113,7 +117,7 @@ footer{padding:72px 0 40px;border-top:1px solid var(--line)}
  [data-reveal]{color:inherit;background:none;-webkit-text-fill-color:currentColor}
  [data-enter] *{animation:none!important}
  .js .rv,.js .draw{opacity:1;transform:none;transition:none}
- .frame>img,.btn,.tl::after,.mail::after{transition:none}
+ .frame>img,.btn,.tl::after,.mail::after,.pill-ind{transition:none}
 }
 /* mobile */
 @media (max-width:700px){

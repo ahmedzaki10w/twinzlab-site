@@ -6,6 +6,225 @@
   });
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Desktop nav pill: the active rectangle glides from the tab you just left.
+     The outgoing key is stored before navigation; a fresh visit has nothing to glide from. */
+  (function () {
+    var pill = document.querySelector(".nav .pill");
+    if (!pill) return;
+    var KEY = "tz-pill";
+    var TTL = 10000;
+    var GLIDE_MS = 420;
+    var ind = document.createElement("span");
+    ind.className = "pill-ind";
+    ind.setAttribute("aria-hidden", "true");
+    pill.insertBefore(ind, pill.firstChild);
+    pill.classList.add("pill-live");
+    var links = [].slice.call(pill.querySelectorAll("a"));
+    var phase = "idle";
+    var fromLink = null;
+    var currentLink = null;
+    var target = null;
+    var raf = 0;
+    var settleTimer = 0;
+
+    function reduced() {
+      return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    }
+    function desktop() {
+      return window.matchMedia("(min-width: 701px)").matches;
+    }
+    function keyFromPath(pathname) {
+      var p = String(pathname || "/").replace(/\/index\.html$/, "").replace(/\/+$/, "");
+      if (p === "") return "home";
+      if (p === "/about") return "about";
+      if (p === "/lab" || p.indexOf("/lab/") === 0) return "lab";
+      return "";
+    }
+    function linkKey(a) {
+      try { return keyFromPath(new URL(a.getAttribute("href"), location.href).pathname); }
+      catch (err) { return ""; }
+    }
+    function linkFor(key) {
+      if (!key) return null;
+      for (var i = 0; i < links.length; i++) if (linkKey(links[i]) === key) return links[i];
+      return null;
+    }
+    function measure(link) {
+      var pb = pill.getBoundingClientRect();
+      var lb = link.getBoundingClientRect();
+      return { x: lb.left - pb.left, y: lb.top - pb.top, w: lb.width, h: lb.height };
+    }
+    function usable(r) {
+      return !!(r && r.w > 1 && r.h > 1);
+    }
+    function moved(a, b) {
+      return Math.abs(a.x - b.x) > 0.5 || Math.abs(a.y - b.y) > 0.5 || Math.abs(a.w - b.w) > 0.5 || Math.abs(a.h - b.h) > 0.5;
+    }
+    function write(r) {
+      ind.style.transform = "translate3d(" + r.x + "px," + r.y + "px,0)";
+      ind.style.width = r.w + "px";
+      ind.style.height = r.h + "px";
+    }
+    function snapTo(r) {
+      target = { x: r.x, y: r.y, w: r.w, h: r.h };
+      ind.style.transition = "none";
+      write(r);
+      void ind.offsetWidth;
+      ind.style.transition = "";
+    }
+    function glideTo(r) {
+      if (target && !moved(target, r)) return;
+      target = { x: r.x, y: r.y, w: r.w, h: r.h };
+      ind.style.transition = "";
+      write(r);
+    }
+    function hideInd() {
+      target = null;
+      ind.classList.remove("is-on");
+      ind.style.transition = "none";
+      ind.style.width = "0px";
+      ind.style.height = "0px";
+      void ind.offsetWidth;
+      ind.style.transition = "";
+    }
+    function showAt(r) {
+      snapTo(r);
+      ind.classList.add("is-on");
+    }
+    function cancelMotion() {
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      if (settleTimer) { clearTimeout(settleTimer); settleTimer = 0; }
+    }
+    function placeIdle() {
+      if (!currentLink || !desktop()) { hideInd(); return; }
+      var r = measure(currentLink);
+      if (!usable(r)) { hideInd(); return; }
+      showAt(r);
+    }
+    function finish() {
+      settleTimer = 0;
+      phase = "idle";
+      fromLink = null;
+      placeIdle();
+    }
+    function correct() {
+      if (phase === "running" && currentLink && desktop()) {
+        var live = measure(currentLink);
+        if (usable(live)) glideTo(live);
+        return;
+      }
+      if (phase === "armed") {
+        var origin = fromLink || currentLink;
+        if (origin && desktop()) {
+          var start = measure(origin);
+          if (usable(start)) showAt(start);
+        }
+        return;
+      }
+      placeIdle();
+    }
+    function glide(fromEl, toEl) {
+      cancelMotion();
+      var start = measure(fromEl);
+      var end = measure(toEl);
+      if (!usable(start) || !usable(end) || reduced() || !desktop()) {
+        phase = "idle";
+        fromLink = null;
+        placeIdle();
+        return;
+      }
+      if (!moved(start, end)) {
+        phase = "idle";
+        fromLink = null;
+        showAt(end);
+        return;
+      }
+      phase = "armed";
+      fromLink = fromEl;
+      showAt(start);
+      raf = requestAnimationFrame(function () {
+        raf = requestAnimationFrame(function () {
+          raf = 0;
+          if (phase !== "armed") return;
+          phase = "running";
+          var dest = measure(toEl);
+          if (!usable(dest)) { finish(); return; }
+          glideTo(dest);
+          settleTimer = setTimeout(finish, GLIDE_MS + 90);
+        });
+      });
+    }
+    function takeIntent() {
+      try {
+        var raw = sessionStorage.getItem(KEY);
+        if (!raw) return "";
+        sessionStorage.removeItem(KEY);
+        var d = JSON.parse(raw);
+        if (d && d.from && (Date.now() - d.ts) < TTL) return d.from;
+      } catch (err) {}
+      return "";
+    }
+    function remember() {
+      try {
+        sessionStorage.setItem(KEY, JSON.stringify({
+          from: keyFromPath(location.pathname),
+          ts: Date.now()
+        }));
+      } catch (err) {}
+    }
+    function sync() {
+      currentLink = pill.querySelector("a.on");
+      var here = currentLink ? linkKey(currentLink) : "";
+      var from = takeIntent();
+      var fromEl = from && from !== here ? linkFor(from) : null;
+      if (fromEl && currentLink) glide(fromEl, currentLink);
+      else {
+        cancelMotion();
+        phase = "idle";
+        fromLink = null;
+        placeIdle();
+      }
+    }
+    document.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var node = e.target;
+      var a = null;
+      while (node && node !== document) {
+        if (node.tagName === "A") { a = node; break; }
+        node = node.parentNode;
+      }
+      if (!a || !a.href || a.target === "_blank" || a.hasAttribute("download")) return;
+      var url;
+      try { url = new URL(a.href, location.href); } catch (err) { return; }
+      if (url.protocol !== "http:" && url.protocol !== "https:") return;
+      if (url.origin !== location.origin) return;
+      if (url.pathname === location.pathname && url.search === location.search) return;
+      remember();
+    }, true);
+    window.addEventListener("pagehide", remember);
+    window.addEventListener("pageshow", function (e) {
+      if (!e.persisted) return;
+      takeIntent();
+      cancelMotion();
+      phase = "idle";
+      fromLink = null;
+      currentLink = pill.querySelector("a.on");
+      placeIdle();
+    });
+    window.addEventListener("resize", correct);
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(function () { correct(); });
+      ro.observe(pill);
+      links.forEach(function (a) { ro.observe(a); });
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(correct);
+    var desk = window.matchMedia("(min-width: 701px)");
+    if (desk.addEventListener) desk.addEventListener("change", correct);
+    sync();
+    try { if (window.performance && performance.mark) performance.mark("pill-ready"); } catch (err) {}
+  })();
+
   var btn = document.querySelector(".menu-toggle");
   var sheet = document.getElementById("nav-sheet");
   var nav = document.querySelector(".nav");

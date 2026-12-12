@@ -29,6 +29,7 @@
 <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png" sizes="180x180">
 <meta name="theme-color" content="#17100B">
 <script>document.documentElement.classList.add("js");
+(function(){try{var raw=sessionStorage.getItem('tz-pill');if(!raw)return;var d=JSON.parse(raw);var path=location.pathname.replace(/\/index\.html$/,'').replace(/\/+$/,'');var cur=path===''?'home':path==='/about'?'about':(path==='/lab'||path.indexOf('/lab/')===0)?'lab':'';if(d.from&&cur&&d.from!==cur&&(Date.now()-d.ts)<10000&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('pill-glide');}catch(e){}})();
 addEventListener("DOMContentLoaded",function(){var els=document.querySelectorAll(".rv,.draw");
 if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -12% 0px"});
