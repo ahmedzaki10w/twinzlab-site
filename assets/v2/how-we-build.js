@@ -95,7 +95,7 @@
 
   /* Two photo slots, as drawn in Figma 258:12705 (294×294, 8px radius).
      Slot A = top slot (Figma "Frame 2"), slot B = lower slot (Figma "Frame 1").
-     Each point shows two of the eight desert illustrations at native resolution.
+     Each point shows two of the nine desert illustrations at native resolution.
      Parts use their step's pair. */
   var IMG = "/assets/v2/img/how-we-build/";
   function illo(name) {
@@ -106,11 +106,11 @@
     discover:   [illo("dune-walker"), illo("beetle")],
     design:     [illo("cylinder"),    illo("pyramids")],
     develop:    [illo("pyramids"),    illo("beetle")],
-    launch:     [illo("eagle"),       illo("birds")],
+    launch:     [illo("eagle"),       illo("lander")],
     ahmed:      [illo("dune-walker"), illo("pyramids")],
     elmodather: [illo("figure"),      illo("pyramids")],
-    agents:     [illo("cylinder"),    illo("eagle")],
-    ownapps:    [illo("planting"),    illo("pyramids")],
+    agents:     [illo("cylinder"),    illo("lander")],
+    ownapps:    [illo("planting"),    illo("lander")],
     partners:   [illo("planting"),    illo("dune-walker")],
     converse:   [illo("figure"),      illo("eagle")]
   };
