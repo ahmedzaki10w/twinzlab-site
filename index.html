@@ -55,7 +55,15 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 </script>
 
 <link rel="stylesheet" href="/assets/v2/how-we-build.css"><style>
-.belief{padding:var(--space-section) 0}
+.belief{padding:0 0 var(--space-section)}
+.impact{position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:center;min-height:clamp(600px,52vw,900px);padding:var(--space-section) 0;color:#fff}
+.impact-art{position:absolute;inset:-9% 0;width:100%;height:118%;object-fit:cover;object-position:49% 50%;z-index:-2;pointer-events:none}
+.impact::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,#17100b 0%,transparent 24%,transparent 72%,#17100b 100%),radial-gradient(ellipse 66% 80% at center,rgba(23,16,11,.85),rgba(23,16,11,.68) 44%,rgba(23,16,11,.25) 86%)}
+.impact .narrow{width:100%}
+.impact .kicker,.impact .body{color:#f3e7dd}
+.impact .statement .g{display:block;color:#e3c9b5}
+@media(max-width:760px){.impact{min-height:clamp(540px,80svh,700px)}.impact::before{background:linear-gradient(#17100b,rgba(23,16,11,.59) 18%,rgba(23,16,11,.78) 44%,rgba(23,16,11,.7) 75%,#17100b)}}
+@media(prefers-reduced-motion:reduce){.impact-art{transform:none!important}}
 .studio{padding:var(--space-section) 0 var(--space-half)}
 .scells{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-grid)}
 .sc{border-top:1px solid var(--line);padding-top:20px}.sc h3{font-size:var(--type-card);margin:28px 0 12px;letter-spacing:-.01em;line-height:1.2}
@@ -124,12 +132,13 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
  <div class="acts e3"><a class="btn p" href="/contact/">Get in touch</a><a class="btn s" href="/about/">Our story</a></div>
 </div></section>
 
-<section class="belief"><div class="narrow c">
+<section class="belief"><div class="impact"><img class="impact-art" src="/assets/v2/img/impact.webp" alt="" width="1672" height="941" loading="lazy" decoding="async">
+<div class="narrow c">
  <p class="kicker">Who we are</p>
- <h2 class="statement" data-reveal>We believe Gen Z can change the world. <span class="g">So we build our own apps, and we welcome collaborations, challenges, and investment.</span></h2>
- <p class="body" style="margin-top:32px" data-reveal>TwinzLab is founded by twin brothers Ahmed Zaki and Elmodather Zaki.</p>
+ <h2 class="statement" data-reveal>How will our generation leave its mark? <span class="g">For us, it starts with the apps we build and the time they give people back.</span></h2>
+ <p class="body" style="margin-top:32px" data-reveal>TwinzLab was founded by twin brothers Ahmed&nbsp;Zaki and Elmodather&nbsp;Zaki.</p>
  <p style="margin-top:28px"><a class="tl" href="/about/">Read our story</a></p>
-</div><div class="wrap"><div class="frame whostage"><canvas id="who-cv" class="dotcv" role="img" aria-label="Thousands of single dots drifting loose from the left, then locking into one precise grid that climbs to the right"></canvas><img loading="lazy" decoding="async" class="cv-fallback" src="/assets/v2/img/who-flow.webp" alt=""></div></div></section>
+</div></div><div class="wrap"><div class="frame whostage"><canvas id="who-cv" class="dotcv" role="img" aria-label="Thousands of single dots drifting loose from the left, then locking into one precise grid that climbs to the right"></canvas><img loading="lazy" decoding="async" class="cv-fallback" src="/assets/v2/img/who-flow.webp" alt=""></div></div></section>
 
 <section class="make"><div class="narrow c">
  <p class="kicker">What we make</p>
@@ -200,4 +209,28 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 <div><h2>Social</h2><ul><li><a href="https://www.linkedin.com/company/twinzlab" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="https://www.instagram.com/twinz_lab/" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="https://x.com/TwinzLab" target="_blank" rel="noopener noreferrer">X (Twitter)</a></li><li><a href="https://www.tiktok.com/@twinzlab" target="_blank" rel="noopener noreferrer">TikTok</a></li></ul></div>
 <div><h2>Pages</h2><ul><li><a href="/about/">About</a></li><li><a href="/lab/">Lab</a></li><li><a href="/contact/">Contact</a></li></ul></div></div>
 <div class="wordbox"><p class="word" aria-hidden="true">TWINZLAB</p><canvas class="wordfx" aria-hidden="true"></canvas></div><div class="legal small"><span>©2026 TwinzLab. Built by two minds.</span></div></div></footer><script src="/assets/v2/lenis.min.js" defer></script><script src="/assets/v2/smooth-scroll.js" defer></script><script src="/assets/v2/site.js" defer></script>
-<script src="/assets/v2/wordfx.js" defer></script><script src="/assets/v2/tzlib.js" defer></script><script src="/assets/v2/hero-field.js" defer></script><script src="/assets/v2/who-flow.js" defer></script><script src="/assets/v2/cta-dots.js" defer></script><script src="/assets/v2/text-reveal.js" defer></script><script src="/assets/v2/studio-icons.js" defer></script><script src="/assets/v2/how-we-build.js" defer></script></body></html>
+<script src="/assets/v2/wordfx.js" defer></script><script src="/assets/v2/tzlib.js" defer></script><script src="/assets/v2/hero-field.js" defer></script><script src="/assets/v2/who-flow.js" defer></script><script src="/assets/v2/cta-dots.js" defer></script><script src="/assets/v2/text-reveal.js" defer></script><script src="/assets/v2/studio-icons.js" defer></script><script src="/assets/v2/how-we-build.js" defer></script><script>(()=>{
+ const section=document.querySelector('.impact'),art=section.querySelector('.impact-art');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let frame=0,active=false;
+ function render(){
+   frame=0;
+   const box=section.getBoundingClientRect();
+   const progress=Math.max(-1,Math.min(1,(innerHeight-2*box.top-box.height)/(innerHeight+box.height)));
+   art.style.transform='translate3d(0,'+(progress*(innerWidth<761?4:7))+'%,0)';
+ }
+ function schedule(){if(!frame)frame=requestAnimationFrame(render)}
+ function sync(){
+   if(active&&!reduced.matches){
+     addEventListener('scroll',schedule,{passive:true});
+     addEventListener('resize',schedule);schedule();
+   }else{
+     removeEventListener('scroll',schedule);removeEventListener('resize',schedule);
+     cancelAnimationFrame(frame);frame=0;
+     if(reduced.matches)art.style.transform='';
+   }
+ }
+ reduced.addEventListener('change',sync);
+ if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{active=entry.isIntersecting;sync()},{rootMargin:'120px'}).observe(section);
+ else {active=true;sync()}
+})();</script></body></html>
