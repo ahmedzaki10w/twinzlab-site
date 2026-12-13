@@ -853,7 +853,7 @@
           x: x.toFixed(2), y: (y + 3.3).toFixed(2),
           "text-anchor": "middle",
           fill: CREAM,
-          "font-family": "JetBrains Mono, ui-monospace, monospace",
+          "font-family": "Inter Tight, sans-serif",
           "font-size": "8.5"
         });
         tx.textContent = String(num);

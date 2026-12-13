@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <link rel="preload" href="/assets/v2/fonts/InterTight-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/v2/fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inside the Lab: notes from TwinzLab</title>
 <meta name="description" content="Notes from TwinzLab on building apps and AI.">
@@ -52,8 +51,8 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
       if(!ok) root.classList.remove('tz-reveal');
       done(ok);
     }
-    Promise.all([document.fonts.load('400 16px "Inter Tight"'),document.fonts.load('400 16px Inter')])
-      .then(function(f){finish(!!(f[0].length && f[1].length));},function(){finish(false);});
+    document.fonts.load('400 16px "Inter Tight"')
+      .then(function(f){finish(f.length > 0);},function(){finish(false);});
   });
 })();
 </script>

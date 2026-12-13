@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <link rel="preload" href="/assets/v2/fonts/InterTight-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/v2/fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About TwinzLab: the twins behind the studio</title>
 <meta name="description" content="TwinzLab was founded by twin brothers Ahmed Zaki and Elmodather Zaki.">
@@ -53,8 +52,8 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
       if(!ok) root.classList.remove('tz-reveal');
       done(ok);
     }
-    Promise.all([document.fonts.load('400 16px "Inter Tight"'),document.fonts.load('400 16px Inter')])
-      .then(function(f){finish(!!(f[0].length && f[1].length));},function(){finish(false);});
+    document.fonts.load('400 16px "Inter Tight"')
+      .then(function(f){finish(f.length > 0);},function(){finish(false);});
   });
 })();
 </script>
@@ -191,7 +190,7 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 }
 .founders-hero .copy .intro{
   margin-top:18px;
-  font:400 18px/1.5 'Inter',sans-serif;
+  font:400 18px/1.5 'Inter Tight',sans-serif;
   color:var(--muted);
   max-width:36ch;
   text-wrap:pretty;
@@ -245,7 +244,7 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 }
 .founders-hero .chip .role{
   margin-top:4px;
-  font:400 13px/1.2 'JetBrains Mono',ui-monospace,monospace;
+  font:400 13px/1.2 'Inter Tight',sans-serif;
   letter-spacing:.02em;
   color:var(--role);
 }
