@@ -23,7 +23,8 @@ const MARKER = "twinzlab-lab-article";
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const DEFAULT_CTA = "Building with AI? Let's compare notes";
-const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 L16 12 L8 19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+// Feather SVGs, MIT. See assets/v2/feather-LICENSE.txt.
+const ARROW = '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" data-feather-icon="chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>';
 
 const FALLBACK_COVER = "/assets/lab/cover-fallback.png";
 const FALLBACK_ALT = "Soft warm and cool light on a dark field.";
@@ -229,7 +230,7 @@ function ctaBlock(article) {
   const label = article.cta || DEFAULT_CTA;
   return `<a class="topic-cta" href="../../contact/#contact-form">
   <span class="topic-cta__title">${esc(label)}</span>
-  <svg class="topic-cta__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 L16 12 L8 19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" data-feather-icon="chevron-right" class="topic-cta__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
 </a>`;
 }
 
@@ -249,14 +250,11 @@ function moreLab(article, articles) {
 </aside>`;
 }
 
-const icon = (d) => `<svg class="pxi" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path fill="currentColor" fill-rule="evenodd" d="${d}"/></svg>`;
-const PX = {
-  cat: icon("M8.41421 1H1v21h12.5297l-2.6 -2.6 6.9 -6.9H23V5H12.4142L8.41421 1ZM22.0508 17.6V14h-3.6l-5.4 5.4 3.6 3.6 5.4 -5.4Zm-2.5205 -0.0697 1 -1 -1.0606 -1.0606 -1 1 1.0606 1.0606Z"),
-  date: icon("M16 3H8V1H6v2H1v4.25h22V3h-5V1h-2v2ZM1 23V8.75h22V23H1Zm4 -8.5h3v-2H5v2Zm3 5H5v-2h3v2Zm2.5 -5h3v-2h-3v2Zm8.5 0h-3v-2h3v2Zm-8.5 5h3v-2h-3v2Z"),
-  time: icon("M13 4V1h-2v3h1a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0 -19h1ZM2.207 7.207l4.5 -4.5 -1.414 -1.414 -4.5 4.5 1.414 1.414Zm15.086 -4.5 4.5 4.5 1.414 -1.414 -4.5 -4.5 -1.414 1.414ZM11 8v6h4.5v-2H13V8h-2Z"),
-  share: icon("M14.306 7.189a4.25 4.25 0 1 1 0.78 1.842l-5.392 2.28a4.28 4.28 0 0 1 0 1.378l5.391 2.28a4.25 4.25 0 1 1 -0.78 1.842l-5.39 -2.28a4.25 4.25 0 1 1 0 -5.061l5.39 -2.281Z"),
-  arrow: '<svg class="pxi" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><rect x="8" y="2" width="2" height="2"/><rect x="10" y="4" width="2" height="2"/><rect x="0" y="6" width="2" height="2"/><rect x="2" y="6" width="2" height="2"/><rect x="4" y="6" width="2" height="2"/><rect x="6" y="6" width="2" height="2"/><rect x="8" y="6" width="2" height="2"/><rect x="10" y="6" width="2" height="2"/><rect x="12" y="6" width="2" height="2"/><rect x="10" y="8" width="2" height="2"/><rect x="8" y="10" width="2" height="2"/></svg>',
-
+const META_ICONS = {
+  cat: '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" data-feather-icon="tag" class="pxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>',
+  date: '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" data-feather-icon="calendar" class="pxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+  time: '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" data-feather-icon="clock" class="pxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+  share: '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" data-feather-icon="share-2" class="pxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>',
 };
 
 function readingLabel(article) {
@@ -353,10 +351,10 @@ function articleHtml(article, articles) {
   <p class="adek e3" data-reveal data-reveal-delay="150">${esc(intro)}</p>
  </div>
  <ul class="ameta" data-enter>
-  <li class="e3">${PX.cat}<span class="ml">Category</span><a class="mv" href="../../lab/">${esc(category)}</a></li>
-  <li class="e3">${PX.date}<span class="ml">Date</span><span class="mv"><time datetime="${esc(article.date)}">${esc(longDate(article.date))}</time></span></li>
-  <li class="e3">${PX.time}<span class="ml">Reading time</span><span class="mv">${esc(readingLabel(article))}</span></li>
-  <li class="e3">${PX.share}<span class="ml">Share</span><button class="mv copy" type="button" data-url="${esc(pageUrl)}">Copy link</button><span class="sr" role="status" aria-live="polite"></span></li>
+  <li class="e3">${META_ICONS.cat}<span class="ml">Category</span><a class="mv" href="../../lab/">${esc(category)}</a></li>
+  <li class="e3">${META_ICONS.date}<span class="ml">Date</span><span class="mv"><time datetime="${esc(article.date)}">${esc(longDate(article.date))}</time></span></li>
+  <li class="e3">${META_ICONS.time}<span class="ml">Reading time</span><span class="mv">${esc(readingLabel(article))}</span></li>
+  <li class="e3">${META_ICONS.share}<span class="ml">Share</span><button class="mv copy" type="button" data-url="${esc(pageUrl)}">Copy link</button><span class="sr" role="status" aria-live="polite"></span></li>
  </ul>
 </div></header>
 <div class="abody wrap"><div class="agrid">
