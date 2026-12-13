@@ -1,7 +1,7 @@
 /* Home: How we build node map. Scoped so it does not restyle other sections.
    Built to the Figma "new enhancment" frame 258:12705 (approved with its gradients, 5 Dec 2026). */
 #how-we-build{
-  padding:88px 0 96px;
+  padding:var(--space-half) 0 var(--space-compact);
   position:relative;
   overflow:hidden;
   /* Flat #17100B, a 25px dot grid (4px #413C38 dots at 20%), faded out over the top 37%. */
@@ -15,7 +15,7 @@
 }
 #how-we-build .sec-head{margin-bottom:36px;max-width:900px;text-align:left;position:relative;z-index:2}
 #how-we-build h2{font:400 var(--type-section)/1.1 'Inter Tight',sans-serif;letter-spacing:-.03em;color:#FFFFFF}
-#how-we-build h2 .sub{display:block;max-width:343px;font:400 var(--type-lead)/1.5 'Inter Tight',sans-serif;letter-spacing:0;color:#9A8F86;margin-top:14px;text-wrap:pretty}
+#how-we-build h2 .sub{display:block;max-width:343px;font:400 var(--type-lead)/1.5 'Inter Tight',sans-serif;letter-spacing:0;color:#9A8F86;margin-top:var(--space-copy);text-wrap:pretty}
 #how-we-build button{background:none;border:0;cursor:pointer;text-align:left;font:inherit;color:inherit}
 
 /* Desktop: positions are the Figma ones inside the 1280px container, as percentages so 1100–1280 scales. */
@@ -111,7 +111,7 @@
   #how-we-build .slot-b{grid-column:1}
 }
 @media (max-width:800px){
-  #how-we-build{padding:64px 0 56px}
+
   #how-we-build h2 .sub{margin-top:12px;}
   #how-we-build .sec-head{margin-bottom:24px}
   #how-we-build .graph{height:520px}

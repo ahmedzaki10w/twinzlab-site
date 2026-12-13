@@ -60,9 +60,10 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 <style>
 
 /* ---- page-only layout kept from live /about/ (minus old founders + old values icon styles) ---- */
-.believe{padding:240px 0 200px}
-.mv{display:grid;grid-template-columns:1fr 1fr;gap:96px;border-top:1px solid var(--line);padding-top:56px}
-.mv .v{margin-top:120px}
+.believe{padding:var(--space-feature) 0 var(--space-section)}
+.believe + section{padding-bottom:0}
+.mv{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-grid);border-top:1px solid var(--line);padding-top:56px}
+.mv .v{margin-top:var(--space-section)}
 /* Mission / Vision, Figma 258:12893 (updated): kicker, then a 116px icon beside the statement. */
 .mv .kicker{font:400 var(--type-small)/1.45 'Inter Tight',sans-serif;letter-spacing:0;text-transform:none;color:#A39A92;margin:0 0 20px}
 .mvrow{display:flex;align-items:flex-start;gap:16px}
@@ -71,7 +72,8 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 .mvic circle.accent{fill:#EAAB78}
 .mv .big{font:400 var(--type-subhead)/1.15 'Inter Tight',sans-serif;letter-spacing:0;color:#FFFFFF;max-width:446px;text-wrap:pretty}
 .big{font:400 var(--type-subhead)/1.15 'Inter Tight';letter-spacing:-.02em;text-wrap:pretty}
-.adv-s{background:var(--surface2);padding:clamp(80px,8vw,128px) 0}
+.adv-s{background:var(--surface2);padding:var(--space-feature) 0}
+@media (min-width:701px) and (max-width:1100px){.adv-s .wrap{padding-inline:80px}}
 .adv-s .sec-head{margin:0 auto clamp(72px,7vw,112px);max-width:740px}
 .adv-s h2{font:400 var(--type-section)/1.1 'Inter Tight',sans-serif;letter-spacing:-.03em}
 .adv-s .sub{display:block;color:var(--sub)}
@@ -128,15 +130,15 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 }
 
 @media (max-width:700px){
-  .believe{padding:120px 0}
+
   .mv{grid-template-columns:1fr;gap:16px}
   .mv .v{margin-top:40px}
   .big{font-size:var(--type-subhead);line-height:1.15}
   .mvrow{gap:12px}
 }
 
-/* ---- Founders pixel-grid hero (scoped). Top 96 / bottom 0 matches live hero → believe gap. ---- */
-.founders-hero{padding:96px 0 0}
+/* ---- Founders pixel-grid hero (scoped). The following statement supplies the bottom gap. ---- */
+.founders-hero{padding:var(--space-hero) 0 0}
 .founders-hero .panel{
   --panel:#231D17;
   --block:#EFE6DC;
@@ -188,7 +190,7 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
   text-align:left;
 }
 .founders-hero .copy .intro{
-  margin-top:18px;
+  margin-top:var(--space-copy);
   font:400 var(--type-lead)/1.5 'Inter Tight',sans-serif;
   color:var(--muted);
   max-width:36ch;
@@ -252,7 +254,7 @@ html.reduce .founders-hero .cell{opacity:1}
 html.reduce .founders-hero .chip{opacity:1;transform:none}
 html.reduce .founders-hero .chip-inner:hover{transform:none}
 @media (max-width:900px){
-  .founders-hero{padding:96px 0 0}
+
   .founders-hero .panel{
     aspect-ratio:auto;
     display:flex;
@@ -267,7 +269,7 @@ html.reduce .founders-hero .chip-inner:hover{transform:none}
     z-index:2;
   }
   .founders-hero .copy h1{letter-spacing:-.03em;}
-  .founders-hero .copy .intro{margin-top:14px;max-width:none;}
+  .founders-hero .copy .intro{max-width:none;}
   .founders-hero .grid-clip{
     position:relative;
     inset:auto;
@@ -292,8 +294,8 @@ html.reduce .founders-hero .chip-inner:hover{transform:none}
 }
 
 /* ---- Values, Figma 258:13822: 3 x 400 grid, title-case labels, 116px dot icons, Inter Tight body ---- */
-#values{padding:160px 0}
-#values .vcells{display:grid;grid-template-columns:repeat(3,minmax(0,400px));justify-content:space-between;column-gap:40px;row-gap:110px}
+#values{padding:var(--space-section) 0 0}
+#values .vcells{display:grid;grid-template-columns:repeat(3,minmax(0,400px));justify-content:space-between;column-gap:var(--space-grid);row-gap:var(--space-compact)}
 #values .vc{display:flex;flex-direction:column;min-height:271px}
 #values .vh{padding-top:19px}
 #values .vh h2{font:400 var(--type-section)/1.1 'Inter Tight',sans-serif;letter-spacing:-.03em;color:#FFFFFF}
@@ -308,10 +310,10 @@ html.reduce .founders-hero .chip-inner:hover{transform:none}
   #values .vc{min-height:0}
 }
 @media (max-width:700px){
-  #values{padding:96px 0}
+
   #values .vh{padding-top:0}
   #values .vh h2 .sub{max-width:7.5em;text-wrap:balance}
-  #values .vcells{grid-template-columns:1fr;row-gap:36px}
+  #values .vcells{grid-template-columns:1fr;row-gap:var(--space-heading)}
   #values .vc[data-value]{display:grid;grid-template-columns:116px minmax(0,1fr);grid-template-rows:auto auto;gap:8px 16px}
   #values .vicw{padding:0;grid-area:1/1/3/2;align-self:center}
   #values .vc dt{grid-area:1/2;align-self:end;}

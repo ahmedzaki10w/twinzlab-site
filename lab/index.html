@@ -57,16 +57,16 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 })();
 </script>
 <style>
-.labtop{padding:96px 0 0}
+.labtop{padding:var(--space-hero) 0 0}
 .labtop h1{font-size:var(--type-page);max-width:none;line-height:1.08}
 .labtop h1 .sub{font-size:var(--type-lead);line-height:1.5}
-a.card.pf{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:96px;padding-top:24px;border-top:1px solid var(--line)}
+a.card.pf{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-grid);margin-top:var(--space-heading);padding-top:var(--space-card);border-top:1px solid var(--line)}
 .pft{display:flex;flex-direction:column;justify-content:space-between;gap:40px}
 .pft h2{font-size:var(--type-section);max-width:16ch;line-height:1.1}
-.labidx{padding:120px 0 40px}
+.labidx{padding:var(--space-section) 0 0}
 .idx{padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:24px}
 .labidx a.card.pr{border-top:none}
-@media (max-width:700px){.labtop{padding-top:56px}a.card.pf{grid-template-columns:1fr;margin-top:56px}.pf .pcv{order:-1}}
+@media (max-width:700px){a.card.pf{grid-template-columns:1fr}.pf .pcv{order:-1}}
 </style>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
