@@ -38,7 +38,7 @@
   }
 
   function isMobile() {
-    return window.matchMedia("(max-width:700px)").matches;
+    return window.matchMedia("(max-width:900px)").matches;
   }
 
   function mulberry32(a) {

@@ -61,17 +61,17 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 .belief{padding:120px 0 160px}
 .studio{padding:160px 0}
 .scells{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:72px}
-.sc{border-top:1px solid var(--line);padding-top:20px}.sc h3{font-size:24px;margin:28px 0 12px;letter-spacing:-.01em}
+.sc{border-top:1px solid var(--line);padding-top:20px}.sc h3{font-size:var(--type-card);margin:28px 0 12px;letter-spacing:-.01em;line-height:1.2}
 .sicon{display:block;height:74px;width:auto;margin:0 0 18px;overflow:visible} /* Figma dots drawn 1:1 (8px); icons 273:14811 / 14826 / 14838 */
 .sicon circle{fill:#FFFFFF}.sicon circle.accent{fill:#EAAB78}
 .studio .sc .meta{margin-top:0}
 .soonb{padding:160px 0;background:var(--surface2)}
 .sgrid{display:grid;grid-template-columns:6fr 5fr;gap:80px;align-items:center}
 .svis{aspect-ratio:1000/640;background:var(--bg)}
-.stext h2{font-size:44px;letter-spacing:-.025em}
+.stext h2{font-size:var(--type-section);letter-spacing:-.025em;line-height:1.1}
 .slist{list-style:none;margin-top:40px}
 .slist li{border-top:1px solid var(--line);padding:24px 0}.slist li:last-child{border-bottom:1px solid var(--line)}
-.sname{display:flex;align-items:center;gap:14px;margin-bottom:10px}.sname h3{font-size:24px}.sname .soon{margin-left:auto}
+.sname{display:flex;align-items:center;gap:14px;margin-bottom:10px}.sname h3{font-size:var(--type-card);line-height:1.2}.sname .soon{margin-left:auto}
 .sname .t-matrix{margin:0;background:transparent;padding:0}
 .whostage{margin-top:120px;aspect-ratio:1280/560;background:transparent}
 .hfield{position:relative;min-height:900px;padding-bottom:0}
@@ -94,7 +94,7 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 .prow.flip{grid-template-columns:5fr 7fr;margin-top:160px}
 .prow.flip .ptext{padding-left:64px}
 .pvis{height:640px;background-size:cover;background-position:center;display:flex;align-items:flex-end;justify-content:center}
-.pn{font-size:40px;letter-spacing:-.025em}
+.pn{font-size:var(--type-section);letter-spacing:-.025em;line-height:1.1}
 .ptext .soon{margin-top:8px}
 .annot{position:relative;margin-right:200px}
 .tag{position:absolute;left:calc(100% + 24px);font:400 14px "Inter Tight";color:#17100B;white-space:nowrap;padding-left:64px}
@@ -107,10 +107,10 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 .agrid .sm{margin-top:160px}
 .acov{aspect-ratio:16/10}
 @media (max-width:700px){
- .scells,.sgrid{grid-template-columns:1fr;gap:28px}.studio,.soonb{padding:112px 0}.stext h2{font-size:32px}
+ .scells,.sgrid{grid-template-columns:1fr;gap:28px}.studio,.soonb{padding:112px 0}
  .belief,.make{padding:112px 0}
  .prow,.prow.flip{grid-template-columns:1fr;gap:28px}.prow.flip{margin-top:96px}.prow.flip .ptext{order:2;padding-left:0}
- .pvis{height:440px}.tag{display:none}.pn{font-size:32px}
+ .pvis{height:440px}.tag{display:none}
  .lab-head{flex-direction:column;align-items:flex-start;gap:16px}.agrid{grid-template-columns:1fr;gap:56px}.agrid .sm{margin-top:0}
 }</style>
 </head><body>
@@ -118,7 +118,7 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 <header class="nav"><nav class="pill" aria-label="Main"><a href="/" class="on" aria-current="page">Home</a><a href="/about/">About</a><a href="/lab/">Lab</a></nav><a class="logo" href="/" aria-label="TwinzLab home"><img src="/assets/v2/logo.svg" alt="" width="158" height="158"></a><div class="right"><a href="/contact/">Build with us</a><a class="nav-cta" href="/contact/#contact-form">Contact</a></div><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu"><span class="menu-icon" aria-hidden="true"><span class="bar bar-1"></span><span class="bar bar-2"></span></span></button></header>
 <div class="sheet" id="nav-sheet" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true" inert><nav class="sheet-nav" aria-label="Main"><a class="nav-link" href="/" aria-current="page" style="--i:0"><span class="nav-link-mask"><span class="nav-link-txt">Home</span></span></a><a class="nav-link" href="/about/" style="--i:1"><span class="nav-link-mask"><span class="nav-link-txt">About</span></span></a><a class="nav-link" href="/lab/" style="--i:2"><span class="nav-link-mask"><span class="nav-link-txt">Lab</span></span></a><a class="nav-link" href="/contact/" style="--i:3"><span class="nav-link-mask"><span class="nav-link-txt">Contact</span></span></a></nav><div class="sheet-meta"><p class="sheet-loc">Based in Wrocław,<br>working worldwide.</p><a class="email-us" href="mailto:hello@twinzlab.online">Email us</a></div><hr class="sheet-rule"><div class="sheet-foot"><p class="legal">©2026 TwinzLab. Built by two minds.</p><ul class="socials"><li><a href="https://www.linkedin.com/company/twinzlab" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="https://www.instagram.com/twinz_lab/" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="https://x.com/TwinzLab" target="_blank" rel="noopener noreferrer">X</a></li><li><a href="https://www.tiktok.com/@twinzlab" target="_blank" rel="noopener noreferrer">TikTok</a></li></ul></div></div><main id="main">
 <section class="hero hfield" data-enter><div class="herobg"><canvas id="hero-cv" role="img" aria-label="Still dunes drawn in dots rolling to a far horizon, fine sand blowing off their crests, with a narrow doorway of warm light standing among them"></canvas><img class="cv-fallback" src="/assets/v2/img/hero-field.webp" alt=""></div><div class="wrap">
- <h1><span data-reveal>Dream big, reach far.</span><span class="sub" data-reveal data-reveal-delay="150">TwinzLab is a studio building apps that make things better.</span></h1>
+ <h1 class="display-title"><span data-reveal>Dream big, reach far.</span><span class="sub" data-reveal data-reveal-delay="150">TwinzLab is a studio building apps that make things better.</span></h1>
  <div class="acts e3"><a class="btn p" href="/contact/">Get in touch</a><a class="btn s" href="/about/">Our story</a></div>
 </div></section>
 
@@ -194,7 +194,7 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 <!-- /tz-home-cards --></div>
 </div></section>
 </main><div class="close cdots"><div class="ctabg" aria-hidden="true"><canvas class="cta-cv"></canvas><img class="cv-fallback" src="/assets/v2/img/cta-dots.webp" alt=""></div><div class="wrap"><div class="mark rv" aria-hidden="true"><img src="/assets/v2/logo.svg" alt="" width="158" height="158"></div><h2>Bring an idea, a challenge, or a partnership.</h2><p class="lead">An investment conversation is welcome too.</p><div class="acts"><a class="btn p" href="/contact/">Get in touch</a></div></div></div><footer><div class="wrap"><div class="fgrid">
-<div><p class="lead">For ideas, challenges, partnerships, or a hello.</p><p style="margin-top:10px"><a class="mail" href="mailto:hello@twinzlab.online" style="font:400 22px 'Inter Tight'">hello@twinzlab.online</a></p></div>
+<div><p class="lead">For ideas, challenges, partnerships, or a hello.</p><p style="margin-top:10px"><a class="mail" href="mailto:hello@twinzlab.online" style="font:400 var(--type-card)/1.2 'Inter Tight'">hello@twinzlab.online</a></p></div>
 <div><h4>Social</h4><ul><li><a href="https://www.linkedin.com/company/twinzlab" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="https://www.instagram.com/twinz_lab/" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="https://x.com/TwinzLab" target="_blank" rel="noopener noreferrer">X (Twitter)</a></li><li><a href="https://www.tiktok.com/@twinzlab" target="_blank" rel="noopener noreferrer">TikTok</a></li></ul></div>
 <div><h4>Pages</h4><ul><li><a href="/about/">About</a></li><li><a href="/lab/">Lab</a></li><li><a href="/contact/">Contact</a></li></ul></div></div>
 <div class="wordbox"><p class="word" aria-hidden="true">TWINZLAB</p><canvas class="wordfx" aria-hidden="true"></canvas></div><div class="legal small"><span>©2026 TwinzLab. Built by two minds.</span></div></div></footer><script src="/assets/v2/lenis.min.js" defer></script><script src="/assets/v2/smooth-scroll.js" defer></script><script src="/assets/v2/site.js" defer></script>

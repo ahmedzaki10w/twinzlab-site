@@ -14,8 +14,8 @@
   background-repeat:no-repeat,repeat;
 }
 #how-we-build .sec-head{margin-bottom:36px;max-width:900px;text-align:left;position:relative;z-index:2}
-#how-we-build h2{font:400 40px/42px 'Inter Tight',sans-serif;letter-spacing:0;color:#FFFFFF}
-#how-we-build h2 .sub{display:block;max-width:343px;font:400 18px/24px 'Inter Tight',sans-serif;letter-spacing:0;color:#9A8F86;margin-top:14px;text-wrap:pretty}
+#how-we-build h2{font:400 var(--type-section)/1.1 'Inter Tight',sans-serif;letter-spacing:-.03em;color:#FFFFFF}
+#how-we-build h2 .sub{display:block;max-width:343px;font:400 var(--type-lead)/1.5 'Inter Tight',sans-serif;letter-spacing:0;color:#9A8F86;margin-top:14px;text-wrap:pretty}
 #how-we-build button{background:none;border:0;cursor:pointer;text-align:left;font:inherit;color:inherit}
 
 /* Desktop: positions are the Figma ones inside the 1280px container, as percentages so 1100–1280 scales. */
@@ -61,7 +61,7 @@
 #how-we-build .chip,#how-we-build .card{position:relative;z-index:1;background:#231D17;border-radius:8px;border:0;box-shadow:none}
 #how-we-build .chip{display:flex;align-items:center;gap:10px;padding:13px 18px;min-height:46px;width:100%;color:#FFFFFF}
 #how-we-build .chip[hidden]{display:none}
-#how-we-build .chip .ttl,#how-we-build .acc-title{flex:1;font:400 18px/20px 'Inter Tight',sans-serif;letter-spacing:0;color:#FFFFFF}
+#how-we-build .chip .ttl,#how-we-build .acc-title{flex:1;font:400 var(--type-label)/1.25 'Inter Tight',sans-serif;letter-spacing:0;color:#FFFFFF}
 #how-we-build .acc-title::first-letter{text-transform:uppercase}
 #how-we-build .chip .back{width:20px;height:20px;flex:0 0 20px;color:#EFE6DC}
 #how-we-build .chip:hover .ttl{color:#EAAB78}
@@ -79,9 +79,9 @@
 #how-we-build .acc.open .acc-body{grid-template-rows:1fr}
 #how-we-build .acc-inner{overflow:hidden}
 #how-we-build .acc-content{padding:0 18px 16px 48px}
-#how-we-build .acc-content .ptitle{font:400 18px/1.2 'Inter Tight',sans-serif;margin:0 0 4px;color:#FFFFFF}
+#how-we-build .acc-content .ptitle{font:400 var(--type-label)/1.25 'Inter Tight',sans-serif;margin:0 0 4px;color:#FFFFFF}
 #how-we-build .acc-content .pmeta{font:400 12px/1.3 'Inter Tight',sans-serif;letter-spacing:.68px;color:#9A8F86;margin:0 0 10px}
-#how-we-build .acc-content p{font:400 16px/20px 'Inter Tight',sans-serif;color:#EFE6DC;text-wrap:pretty}
+#how-we-build .acc-content p{font:400 var(--type-body)/1.5 'Inter Tight',sans-serif;color:#EFE6DC;text-wrap:pretty}
 #how-we-build .acc-content p + p{margin-top:8px}
 #how-we-build .acc-content a.tl{color:#EFE6DC;text-decoration:underline;text-underline-offset:2px}
 #how-we-build .acc-content a.tl:hover{color:#EAAB78}
@@ -89,11 +89,11 @@
 #how-we-build .plist button{display:block;width:100%;padding:7px 0;border-bottom:1px solid rgba(80,74,66,.6);color:#FFFFFF}
 #how-we-build .plist li:last-child button{border-bottom:0}
 #how-we-build .plist button:hover,#how-we-build .plist button.is-on .pl-name{color:#EAAB78}
-#how-we-build .pl-name{display:block;font:400 15px/1.3 'Inter Tight',sans-serif}
-#how-we-build .pl-note{display:block;font:400 13px/1.35 'Inter Tight',sans-serif;color:#9A8F86}
+#how-we-build .pl-name{display:block;font:400 var(--type-body)/1.5 'Inter Tight',sans-serif}
+#how-we-build .pl-note{display:block;font:400 var(--type-small)/1.45 'Inter Tight',sans-serif;color:#9A8F86}
 #how-we-build .conn{display:flex;flex-direction:column;gap:8px}
 #how-we-build .conn button .k{display:block;font:400 12px/1.2 'Inter Tight',sans-serif;letter-spacing:.68px;color:#9A8F86;margin-bottom:2px}
-#how-we-build .conn button{font:400 15px/1.3 'Inter Tight',sans-serif;color:#FFFFFF}
+#how-we-build .conn button{font:400 var(--type-body)/1.5 'Inter Tight',sans-serif;color:#FFFFFF}
 #how-we-build .conn button:hover{color:#EAAB78}
 #how-we-build .card-body{opacity:1;transition:opacity .28s cubic-bezier(0.23,1,0.32,1)}
 #how-we-build .card-body.is-fade{opacity:0}
@@ -112,8 +112,7 @@
 }
 @media (max-width:800px){
   #how-we-build{padding:64px 0 56px}
-  #how-we-build h2{font-size:32px;line-height:36px}
-  #how-we-build h2 .sub{font-size:16px;line-height:22px;margin-top:12px}
+  #how-we-build h2 .sub{margin-top:12px;}
   #how-we-build .sec-head{margin-bottom:24px}
   #how-we-build .graph{height:520px}
   #how-we-build .nlabel .lt{font-size:13px}
