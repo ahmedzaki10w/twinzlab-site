@@ -7,6 +7,12 @@
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  var motionStyle = getComputedStyle(document.documentElement);
+  function motionMs(name, fallback) {
+    var value = motionStyle.getPropertyValue("--motion-" + name).trim();
+    return /^\d+ms$/.test(value) ? parseInt(value, 10) : fallback;
+  }
+
   /* Desktop nav pill: the active rectangle glides from the tab you just left.
      The outgoing key is stored before navigation; a fresh visit has nothing to glide from. */
   (function () {
@@ -14,7 +20,7 @@
     if (!pill) return;
     var KEY = "tz-pill";
     var TTL = 10000;
-    var GLIDE_MS = 420;
+    var GLIDE_MS = motionMs("card", 400);
     var ind = document.createElement("span");
     ind.className = "pill-ind";
     ind.setAttribute("aria-hidden", "true");
@@ -235,8 +241,7 @@
   var scrollTick = false;
   var TOP = 80;
   var THRESHOLD = 6;
-  var OPEN_SETTLE = reduce ? 160 : 1850;
-  var CLOSE_MS = reduce ? 160 : 360;
+  var CLOSE_MS = reduce ? 160 : motionMs("card", 400);
   function applySticky(hide) {
     var header = hide ? 0 : (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 0);
     var sbh = parseFloat(getComputedStyle(document.body).getPropertyValue("--sbh")) || 0;
@@ -271,6 +276,11 @@
   }, { passive: true });
   if (btn && sheet) {
     var links = [].slice.call(sheet.querySelectorAll(".nav-link"));
+    // Wait for both the final link and the footer before clearing the wipe.
+    var OPEN_SETTLE = reduce ? 160 : Math.max(
+      motionMs("control", 200) + Math.max(0, links.length - 1) * motionMs("stagger", 100) + motionMs("menu", 600),
+      700 + motionMs("card", 400)
+    ) + 50;
     function focusables() {
       return [btn].concat([].slice.call(sheet.querySelectorAll("a")));
     }

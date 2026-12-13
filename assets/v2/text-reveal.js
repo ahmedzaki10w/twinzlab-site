@@ -7,7 +7,9 @@
   var els=[].slice.call(document.querySelectorAll('[data-reveal]'));
   var root=document.documentElement;
   if(!els.length || reduce || !window.IntersectionObserver){root.classList.remove('tz-reveal');return;}
-  var DUR=1200, STAG=100;
+  var style=getComputedStyle(root);
+  var DUR=parseFloat(style.getPropertyValue('--motion-text'))||1200;
+  var STAG=parseFloat(style.getPropertyValue('--motion-stagger'))||100;
   function ease(t){ return t<.5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2; }
   function split(el){
     if(el._words) return;

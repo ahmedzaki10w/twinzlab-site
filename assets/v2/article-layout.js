@@ -139,7 +139,8 @@ function closeDrop(){
   toc.classList.add('is-closing');
   tg.setAttribute('aria-expanded','false');
   clearTimeout(tocTimer);
-  tocTimer=setTimeout(function(){toc.classList.remove('drop','is-closing')},260);
+  var closeMs=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--motion-icon'))||250;
+  tocTimer=setTimeout(function(){toc.classList.remove('drop','is-closing')},closeMs+10);
 }
 links.forEach(function(a){a.addEventListener('click',function(e){var t=document.getElementById(a.dataset.for);if(!t)return;e.preventDefault();e.stopPropagation();
   if(window.TwinzScroll)window.TwinzScroll.scrollTo(t,{immediate:reduce});

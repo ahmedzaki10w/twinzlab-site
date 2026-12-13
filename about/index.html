@@ -147,7 +147,7 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
   --role:rgba(var(--cream-rgb),.72);
   position:relative;
   background:var(--panel);
-  border-radius:12px;
+  border-radius:var(--radius-feature);
   overflow:hidden;
   color:var(--ink);
   aspect-ratio:1280/640;
@@ -166,7 +166,7 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
   position:absolute;
   width:12px;
   height:12px;
-  border-radius:4px;
+  border-radius:var(--radius-control);
   background:var(--block);
   opacity:0;
   transform-origin:50% 50%;
@@ -214,8 +214,8 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
   display:flex;
   align-items:center;
   gap:14px;
-  border-radius:4px;
-  transition:transform 220ms var(--ease-out);
+  border-radius:var(--radius-control);
+  transition:transform var(--motion-control) var(--ease-out);
   will-change:transform;
 }
 .founders-hero .chip-inner:focus{outline:none}
@@ -230,7 +230,7 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
   width:72px;
   height:72px;
   object-fit:cover;
-  border-radius:4px;
+  border-radius:var(--radius-control);
   display:block;
   flex:none;
   background:#cfc6bc;
@@ -250,6 +250,7 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
   color:var(--role);
 }
 .founders-hero .grid-clip{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none;}
+@media (prefers-reduced-motion:reduce){.founders-hero .chip-inner{transition:none}.founders-hero .chip-inner:hover{transform:none}}
 html.reduce .founders-hero .cell{opacity:1}
 html.reduce .founders-hero .chip{opacity:1;transform:none}
 html.reduce .founders-hero .chip-inner:hover{transform:none}
