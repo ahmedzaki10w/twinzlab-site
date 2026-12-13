@@ -914,20 +914,22 @@
     Object.keys(NODES).forEach(function (id) {
       var b = bodies[id], n = NODES[id];
       var eln = labelEls[id];
-      if (!b || b.op < 0.05) { if (eln) eln.style.opacity = "0"; return; }
+      if (!b || b.op < 0.05) { if (eln) { eln.style.opacity = "0"; eln.style.pointerEvents = "none"; } return; }
       if (!eln) {
         eln = document.createElement("div");
         eln.className = "nlabel";
         eln.innerHTML = '<span class="lt"></span><span class="ls"></span>';
         eln.addEventListener("click", function (ev) { ev.preventDefault(); choose(id); });
-        eln.addEventListener("mouseenter", function () { hoverId = id; paint(); });
-        eln.addEventListener("mouseleave", function () { if (hoverId === id) hoverId = null; paint(); });
+        eln.addEventListener("pointerenter", function (ev) { if (ev.pointerType !== "touch") { hoverId = id; paint(); } });
+        eln.addEventListener("pointerleave", function () { if (hoverId === id) { hoverId = null; paint(); } });
         labelsEl.appendChild(eln);
         labelEls[id] = eln;
       }
       eln.querySelector(".lt").textContent = n.label;
       var showSub = hoverId === id || selected === id || n.kind === "hub" || n.kind === "person" || n.kind === "link";
       eln.querySelector(".ls").textContent = showSub ? n.sub : "";
+      var activeLabel = hoverId || (selected !== "hub" ? selected : null);
+      eln.classList.toggle("is-muted", !!activeLabel && activeLabel !== id);
       eln.classList.toggle("is-dim", b.op < 0.8 && selected !== id && hoverId !== id);
       eln.classList.toggle("is-strike", !!n.struck);
       var box = labelBox(b.x, b.y, b.side, b.m, halfOf(id, isHexFocus(id)));
@@ -951,9 +953,15 @@
         hit = document.createElement("button");
         hit.className = "node-hit";
         hit.type = "button";
+        hit.addEventListener("focus", function () {
+          if (hit.matches(":focus-visible")) { hoverId = id; paint(); }
+        });
+        hit.addEventListener("blur", function () {
+          if (hoverId === id) { hoverId = null; paint(); }
+        });
         hit.addEventListener("click", function (ev) { ev.preventDefault(); choose(id); });
-        hit.addEventListener("mouseenter", function () { hoverId = id; paint(); });
-        hit.addEventListener("mouseleave", function () { if (hoverId === id) hoverId = null; paint(); });
+        hit.addEventListener("pointerenter", function (ev) { if (ev.pointerType !== "touch") { hoverId = id; paint(); } });
+        hit.addEventListener("pointerleave", function () { if (hoverId === id) { hoverId = null; paint(); } });
         graph.appendChild(hit);
         hitEls[id] = hit;
       }

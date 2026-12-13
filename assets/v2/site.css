@@ -130,7 +130,7 @@ html.pill-glide .pill a.on,.pill.pill-live a.on{background-color:transparent;tra
 .right{display:flex;align-items:center;gap:12px;padding:5px 5px 5px 14px;border-radius:var(--radius-nav);background:rgba(51,43,37,.6);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);font:400 14px 'Inter Tight';color:var(--mute)}
 /* nav Contact uses the primary CTA style */
 .nav-cta{display:inline-flex;align-items:center;justify-content:center;height:35px;padding:0 14px;border-radius:var(--radius-control);font:400 var(--type-body)/1.2 "Inter Tight",sans-serif;color:var(--bg);background:var(--button-band) 0 100%/100% 29.4% no-repeat var(--silver);transition:transform var(--motion-control) var(--ease-out),background-size var(--motion-control) var(--ease-out),background-color var(--motion-control) ease}
-.nav-cta:active{transform:scale(.97)}
+.nav-cta:active{transform:scale(.98)}
 .menu-toggle{display:none}
 /* type */
 .hero h1.display-title{font-size:var(--type-display);line-height:1.05}
@@ -151,10 +151,10 @@ h3{font:400 var(--type-card)/1.2 'Inter Tight';letter-spacing:-.01em}
 .acts{display:flex;gap:12px;flex-wrap:wrap}.c .acts{justify-content:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;height:35px;font:400 var(--type-body)/1.2 'Inter Tight';padding:8px 14px;border-radius:var(--radius-control);cursor:pointer;border:0;
  transition:transform var(--motion-control) var(--ease-out),background-position var(--motion-control) var(--ease-out),background-color var(--motion-control) ease,border-color var(--motion-control) ease,color var(--motion-control) ease}
-.btn:active{transform:scale(.97)}
+.btn:enabled:active,a.btn:active{transform:scale(.98)}
 .btn:focus-visible{outline:2px solid var(--peach);outline-offset:3px;border-radius:var(--radius-control)}
 /* grey face; from 70.6% down, a peach band that melts into a thin cool line at the very bottom (Figma stops).
-   On hover the band grows upward, the face lightens and a soft peach glow appears under the button. */
+   On hover the band grows upward, the face lightens. */
 .btn.p{color:var(--bg);background:var(--button-band) 0 100%/100% 29.4% no-repeat var(--silver);transition:transform var(--motion-control) var(--ease-out),background-size var(--motion-control) var(--ease-out),background-color var(--motion-control) ease}
 .btn.s{color:var(--mute);background:transparent;border:1px solid var(--mute)}
 .tl{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font:400 var(--type-body)/1.2 'Inter Tight';padding:8px 0}
@@ -164,7 +164,7 @@ h3{font:400 var(--type-card)/1.2 'Inter Tight';letter-spacing:-.01em}
 .frame{border-radius:var(--radius-image);overflow:hidden;background:var(--surface);position:relative}
 .frame>img{width:100%;height:100%;object-fit:cover;transition:transform var(--motion-card) var(--ease-out)}
 a.card{display:block}
-@media (hover:hover) and (pointer:fine){.btn.s:hover{background:rgba(var(--silver-rgb),.08);border-color:var(--ink);color:var(--ink)}.btn.p:hover{background-size:100% 44%;background-color:var(--cream)}.nav-cta:hover{background-size:100% 44%;background-color:var(--cream)}.pill a:hover{background:rgba(255,255,255,.1)}.pill.pill-live:has(a.on:hover) .pill-ind{background:rgba(255,255,255,.1)}.tl:hover::after,a.card:hover .tl::after{transform:translateX(3px)}.mail:hover::after{transform:translate(2px,-2px)}
+@media (hover:hover) and (pointer:fine){.btn.s:not(:disabled):hover{background:rgba(var(--silver-rgb),.08);border-color:var(--ink);color:var(--ink)}.btn.p:not(:disabled):hover{background-size:100% 44%;background-color:var(--cream)}.nav-cta:hover{background-size:100% 44%;background-color:var(--cream)}.pill a:hover{background:rgba(255,255,255,.1)}.pill.pill-live:has(a.on:hover) .pill-ind{background:rgba(255,255,255,.1)}.tl:hover::after,a.card:hover .tl::after{transform:translateX(3px)}.mail:hover::after{transform:translate(3px,-3px)}
  a.card:hover .frame>img{transform:scale(1.03)}}
 /* sections: generous space */
 section{padding:var(--space-section) 0}
@@ -250,7 +250,7 @@ a.card.pr{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding-top:24px;b
 .ptx h3{font-size:var(--type-card);text-wrap:pretty;line-height:1.2}
 .ptx .body{font-size:var(--type-body);line-height:1.5}
 .pr .tl{display:none}
-@media (hover:hover) and (pointer:fine){.pr:hover h3,.pf:hover h2{color:var(--peach)}}
+@media (hover:hover) and (pointer:fine){.pr:hover h3,.pf:hover h2{color:var(--ink)}}
 .pr h3,.pf h2{transition:color var(--motion-control) ease}
 @media (max-width:1100px){.prgrid{grid-template-columns:1fr}}
 @media (max-width:700px){a.card.pr{grid-template-columns:1fr;gap:16px}}
@@ -268,7 +268,7 @@ img.cv-fallback[hidden],.close .ctabg img.cv-fallback[hidden]{display:none}
 /* mobile menu: the bar hides the pills; the button opens this sheet */
 /* Mobile menu. Toggle is the existing rounded-square chip; two bars morph into a minus. */
 .menu-toggle{position:relative;z-index:31;margin-left:auto;flex:none;width:44px;height:44px;border:0;border-radius:var(--radius-nav);background:rgba(51,43,37,.6);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);cursor:pointer;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;transition:transform var(--motion-control) var(--ease-out),background-color var(--motion-control) ease}
-.menu-toggle:active{transform:scale(.97)}
+.menu-toggle:active{transform:scale(.98)}
 .menu-icon{position:relative;width:16px;height:16px;display:block}
 .menu-toggle .bar{position:absolute;left:0;width:16px;height:2px;background:var(--ink);border-radius:1px;transition:transform var(--motion-icon) var(--ease-out);transform-origin:center}
 .menu-toggle .bar-1{top:4px}
@@ -288,7 +288,7 @@ img.cv-fallback[hidden],.close .ctabg img.cv-fallback[hidden]{display:none}
 @keyframes line-rise{from{transform:translateY(110%)}to{transform:translateY(0)}}
 @keyframes line-wipe{from{background-position:100% 0}to{background-position:0 0}}
 @media (hover:hover) and (pointer:fine){.sheet.is-open.is-settled .nav-link:hover{color:var(--peach);transform:translateX(8px);background:none}}
-.nav-link:active{color:var(--peach);transform:translateX(4px)}
+.nav-link:active{color:var(--peach)}
 .sheet-meta{margin-top:auto;padding-top:48px;opacity:0;transform:translateY(12px)}
 .sheet.is-open .sheet-meta{transition:opacity var(--motion-card) var(--ease-out) 500ms,transform var(--motion-card) var(--ease-out) 500ms;opacity:1;transform:none}
 .sheet.is-open.is-settled .sheet-meta{transition:opacity var(--motion-control) ease,transform var(--motion-icon) var(--ease-out)}
@@ -332,10 +332,10 @@ body.nav-open{overflow:hidden;touch-action:none}
 .cform input[aria-invalid="true"],.cform textarea[aria-invalid="true"]{border-color:var(--error)}
 .tz-hp{position:absolute!important;left:-10000px;width:1px;height:1px;overflow:hidden}
 .tz-btn{display:inline-flex;align-items:center;justify-content:center;height:35px;min-height:35px;padding:8px 14px;border:0;border-radius:var(--radius-control);font:400 var(--type-body)/1.2 "Inter Tight",sans-serif;text-decoration:none;cursor:pointer}
-.tz-btn{transition:background-size var(--motion-control) var(--ease-out),background-color var(--motion-control) ease,color var(--motion-control) ease}
+.tz-btn{transition:transform var(--motion-control) var(--ease-out),background-size var(--motion-control) var(--ease-out),background-color var(--motion-control) ease,color var(--motion-control) ease}
 .tz-btn--primary{color:var(--bg);background:var(--button-band) 0 100%/100% 29.4% no-repeat var(--silver)}
 .tz-btn--ghost{color:var(--mute);background:transparent;box-shadow:inset 0 0 0 1px var(--mute)}
-.tz-btn:disabled{cursor:not-allowed;opacity:.6}
+
 .tz-btn:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
 @media (hover:hover) and (pointer:fine){
  .tz-btn--primary:not(:disabled):hover{background-size:100% 44%;background-color:var(--cream)}
@@ -358,3 +358,67 @@ body.nav-open{overflow:hidden;touch-action:none}
   .nav-cta,.btn,.btn.p,.tz-btn,.pill a,.nav-link,.pr h3,.pf h2,.email-us,.sheet .socials a{transition:none}
   .nav-cta:active,.btn:active,.menu-toggle:active,a.card:hover .frame>img,.tl:hover::after,a.card:hover .tl::after,.mail:hover::after,.sheet.is-open.is-settled .nav-link:hover{transform:none}
 }
+
+/* Shared interaction states */
+:is(.btn,.tz-btn):disabled{cursor:not-allowed;opacity:.4}
+:is(.btn,.tz-btn)[aria-busy=true]{position:relative;color:transparent;opacity:1;cursor:progress}
+:is(.btn,.tz-btn)[aria-busy=true]::after{
+  content:"";position:absolute;inset:0;margin:auto;width:24px;height:6px;
+  background:radial-gradient(circle,var(--bg) 2px,transparent 2.5px) 0 center/8px 6px repeat-x;
+}
+.fgrid li a,.legal a,a.tl{
+  background-image:linear-gradient(currentColor,currentColor);
+  background-repeat:no-repeat;background-size:0 1px;background-position:left bottom;
+}
+a.tl{background-position:left calc(100% - 6px)}
+:is(.fgrid li a,.legal a,a.tl):focus-visible{color:var(--ink);background-size:100% 1px}
+:is(.card,.rcard):focus-visible :is(h2,h3){color:var(--ink)}
+:is(.menu-toggle,.pill a,.nav-link,.tl,.mail,.fgrid a,.legal a,.sheet .socials a):active{color:var(--peach)}
+.tz-signup__input:focus{border-color:var(--peach)}
+.tz-signup__input[aria-invalid=true]{border-color:var(--error)}
+.tz-signup__row[hidden],.form-fields[hidden]{display:none}
+@media (hover:hover) and (pointer:fine){
+  :is(.fgrid li a,.legal a,a.tl):hover,.sheet .socials a:hover{color:var(--ink);background-size:100% 1px}
+}
+@media (max-width:700px),(pointer:coarse){
+  :is(.btn,.nav-cta,.tz-btn,.tz-signup__input,.pill a,.tl,.mail,.email-us,.sheet .socials a,.legal a,.fgrid li a){min-height:44px;min-width:44px}
+  .fgrid li a,.legal a,.sheet .socials a,.email-us,.pill a{display:inline-flex;align-items:center}
+  .fgrid ul{gap:0}
+}
+@keyframes tz-wait{from{clip-path:inset(0 16px 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes tz-feedback{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+  :is(.btn,.tz-btn)[aria-busy=true]::after{animation:tz-wait .8s steps(2,end) infinite alternate}
+  .form-result:not([hidden]),.tz-signup__result:not([hidden]){animation:tz-feedback var(--motion-control) ease-out}
+  .menu-toggle{transition:transform var(--motion-control) var(--ease-out)}
+  .tz-btn:enabled:active{transform:scale(.98)}
+  .fgrid li a,.legal a,a.tl{transition:background-size var(--motion-control) ease,color var(--motion-control) ease}
+  .tz-signup__input{transition:border-color var(--motion-control) ease}
+  a.card:focus-visible .frame>img{transform:scale(1.03)}
+  a.tl:focus-visible::after,a.card:focus-visible .tl::after{transform:translateX(3px)}
+  .mail:focus-visible::after{transform:translate(3px,-3px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .btn:enabled:active,a.btn:active,.nav-link:active{transform:none}
+}
+
+/* About and Contact have page styles loaded after this sheet. */
+@media (pointer:coarse),(max-width:700px){
+  body .twin-orbit button{width:44px;height:44px;left:-22px;top:-22px}
+  body .twin-orbit button:before{left:18px;top:18px}
+  body .twin-orbit button:after{inset:12px}
+  body .twin-orbit button>.rw{left:22px;top:22px}
+  .cform .chip,.cform input:not([type=radio]),.cform textarea{min-height:44px}
+}
+.twin-orbit button:focus-visible{border-radius:50%}
+@media (prefers-reduced-motion:no-preference){
+  body .twin-orbit button:after{transition:transform var(--motion-icon) var(--ease-out),opacity var(--motion-control)}
+  body .twin-orbit button{transition:color var(--motion-icon)}
+}
+body .cform input:focus,body .cform textarea:focus{border-bottom-color:var(--peach)}
+.cform .chip:has(input:focus-visible){outline:2px solid var(--peach);outline-offset:3px}
+.cform .chip:active{border-color:var(--peach)}
+@media (hover:hover) and (pointer:fine){
+  .cform .chip:not(:has(input:checked)):hover{border-color:var(--peach);color:var(--peach)}
+}
+body .map-chip{box-shadow:none}

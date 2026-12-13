@@ -73,7 +73,7 @@ a.mv,button.mv{transition:color var(--motion-control) ease}
 .rc-body p{font:400 var(--type-body)/1.5 'Inter Tight';color:var(--dim);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .rc-tag{margin-top:auto;padding-top:16px;font:400 12px/1.6 'Inter Tight';color:var(--mute)}
 .rc-tag.tl{font-size:var(--type-small);padding-bottom:0;line-height:1.45}
-@media (hover:hover) and (pointer:fine){.rcard:hover{background:var(--surface-hover)}.rcard:hover h3{color:var(--peach)}}
+@media (hover:hover) and (pointer:fine){.rcard:hover{background:var(--surface-hover)}.rcard:hover h3{color:var(--ink)}}
 /* closing split CTA on the approved dot-grid background */
 .acta{position:relative;overflow:hidden;padding:var(--space-feature) 0;border-top:1px solid var(--line2)}
 .acta-in{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:var(--space-grid);align-items:center}
@@ -86,9 +86,9 @@ a.mv,button.mv{transition:color var(--motion-control) ease}
 .ln-form{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 16px;border:1px solid var(--input-line);border-radius:var(--radius-card);background:var(--surface2)}
 .ln-form input{flex:1;min-width:0;background:none;border:0;color:var(--ink);font:400 var(--type-body)/1.5 'Inter Tight';height:36px;outline:none;color-scheme:dark}
 .ln-form input::placeholder{color:var(--sub);opacity:1}
-.ln-form:focus-within{border-color:rgba(var(--peach-rgb),.7)}
+.ln-form:focus-within{border-color:var(--peach)}
 .ln-form button{width:36px;height:36px;border-radius:var(--radius-control);border:0;background:var(--silver);color:var(--bg);display:grid;place-items:center;cursor:pointer;transition:background-color var(--motion-control) ease,transform var(--motion-control) var(--ease-out)}
-.ln-form button:active{transform:scale(.95)}
+.ln-form button:active{transform:scale(.98)}
 @media (hover:hover) and (pointer:fine){.ln-form button:hover{background:var(--peach)}}
 .acta .ctabg{position:absolute;inset:0;pointer-events:none}.acta .ctabg canvas{width:100%;height:100%;display:block}
 /* tablet */
@@ -214,3 +214,15 @@ html.nav-is-hidden .toc>ol{top:calc(var(--sbh) + 56px);transform:none}
 @media (prefers-reduced-motion:reduce){
   .sb-home,a.mv,button.mv,.prose a,.ln-form button,.toc>.railbox,.toc>ol{transition:none}
 }
+
+.rcard:focus-visible{background:var(--surface-hover)}
+:is(.sb-toggle,.sb-home,.toc a,a.mv,button.mv):active{color:var(--peach)}
+@media (max-width:700px),(pointer:coarse){
+  .sb-toggle,.toc a,a.mv,button.mv,.ln-form button{min-width:44px;min-height:44px}
+  .toc a,a.mv,button.mv{display:flex;align-items:center}
+}
+@media (prefers-reduced-motion:no-preference){
+  .rcard:focus-visible .tl::after{transform:translateX(3px)}
+  @media (hover:hover) and (pointer:fine){.rcard:hover .tl::after{transform:translateX(3px)}}
+}
+@media (prefers-reduced-motion:reduce){.ln-form button:active{transform:none}}

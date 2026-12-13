@@ -78,7 +78,18 @@
     var error = form.querySelector(".tz-signup__error");
     var result = form.querySelector(".tz-signup__result");
 
+    var submit = form.querySelector(".tz-signup__submit");
+    function setBusy(busy) {
+      submit.disabled = busy;
+      submit.setAttribute("aria-busy", String(busy));
+      if (busy) submit.setAttribute("aria-label", "Subscribing");
+      else submit.removeAttribute("aria-label");
+    }
+    input.addEventListener("input", function () {
+      if (!error.hidden) showError("");
+    });
     function showError(msg) {
+      input.setAttribute("aria-invalid", String(!!msg));
       error.textContent = msg || "";
       error.hidden = !msg;
     }
@@ -95,7 +106,8 @@
       }
       showError("");
       form.setAttribute("data-state", "loading");
-      form.querySelector(".tz-signup__submit").disabled = true;
+      result.hidden = true;
+      setBusy(true);
 
       var subject = opts.subject;
       var body = "Please add " + email + " to the TwinzLab " + opts.title + " list.\n\nPage: " + location.href;
@@ -103,7 +115,7 @@
 
       function fail() {
         form.setAttribute("data-state", "error");
-        form.querySelector(".tz-signup__submit").disabled = false;
+        setBusy(false);
         result.hidden = false;
         result.innerHTML = "";
         var p = document.createElement("p");
@@ -144,6 +156,7 @@
           return data;
         });
       }).then(function () {
+        setBusy(false);
         form.setAttribute("data-state", "success");
         form.querySelector(".tz-signup__row").hidden = true;
         result.hidden = false;

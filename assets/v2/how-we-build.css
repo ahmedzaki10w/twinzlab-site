@@ -64,12 +64,12 @@
 #how-we-build .chip .ttl,#how-we-build .acc-title{flex:1;font:400 var(--type-label)/1.25 'Inter Tight',sans-serif;letter-spacing:0;color:var(--ink)}
 #how-we-build .acc-title::first-letter{text-transform:uppercase}
 #how-we-build .chip .back{width:20px;height:20px;flex:0 0 20px;color:var(--cream)}
-#how-we-build .chip:hover .ttl{color:var(--peach)}
+@media (hover:hover) and (pointer:fine){#how-we-build .chip:hover .ttl{color:var(--peach)}}
 #how-we-build .card{width:100%;overflow:hidden}
 #how-we-build .acc{position:relative}
 #how-we-build .acc:not(:last-child)::after{content:"";position:absolute;left:18px;right:18px;bottom:0;height:1.5px;background:#504A42;pointer-events:none}
 #how-we-build .acc-btn{width:100%;display:flex;align-items:center;gap:10px;padding:13px 18px;color:var(--ink)}
-#how-we-build .acc-btn:hover .acc-title{color:var(--peach)}
+@media (hover:hover) and (pointer:fine){#how-we-build .acc-btn:hover .acc-title{color:var(--peach)}}
 #how-we-build .acc-ico{width:20px;height:20px;flex:0 0 20px;color:var(--ink);display:flex;align-items:center;justify-content:center}
 #how-we-build .acc-ico svg,#how-we-build .acc-plus svg,#how-we-build .acc-x svg,#how-we-build .chip svg{display:block;width:20px;height:20px}
 #how-we-build .acc-plus,#how-we-build .acc-x{margin-left:auto;width:20px;height:20px;flex:0 0 20px;color:var(--cream)}
@@ -84,17 +84,18 @@
 #how-we-build .acc-content p{font:400 var(--type-body)/1.5 'Inter Tight',sans-serif;color:var(--cream);text-wrap:pretty}
 #how-we-build .acc-content p + p{margin-top:8px}
 #how-we-build .acc-content a.tl{color:var(--cream);text-decoration:underline;text-underline-offset:2px}
-#how-we-build .acc-content a.tl:hover{color:var(--peach)}
+@media (hover:hover) and (pointer:fine){#how-we-build .acc-content a.tl:hover{color:var(--peach)}}
 #how-we-build .plist{list-style:none;margin-top:8px}
 #how-we-build .plist button{display:block;width:100%;padding:7px 0;border-bottom:1px solid rgba(80,74,66,.6);color:var(--ink)}
 #how-we-build .plist li:last-child button{border-bottom:0}
-#how-we-build .plist button:hover,#how-we-build .plist button.is-on .pl-name{color:var(--peach)}
+@media (hover:hover) and (pointer:fine){#how-we-build .plist button:hover{color:var(--peach)}}
+#how-we-build .plist button.is-on .pl-name{color:var(--peach)}
 #how-we-build .pl-name{display:block;font:400 var(--type-body)/1.5 'Inter Tight',sans-serif}
 #how-we-build .pl-note{display:block;font:400 var(--type-small)/1.45 'Inter Tight',sans-serif;color:var(--sub)}
 #how-we-build .conn{display:flex;flex-direction:column;gap:8px}
 #how-we-build .conn button .k{display:block;font:400 12px/1.2 'Inter Tight',sans-serif;letter-spacing:.68px;color:var(--sub);margin-bottom:2px}
 #how-we-build .conn button{font:400 var(--type-body)/1.5 'Inter Tight',sans-serif;color:var(--ink)}
-#how-we-build .conn button:hover{color:var(--peach)}
+@media (hover:hover) and (pointer:fine){#how-we-build .conn button:hover{color:var(--peach)}}
 #how-we-build .card-body{opacity:1;transition:opacity var(--motion-control) var(--ease-out)}
 #how-we-build .card-body.is-fade{opacity:0}
 
@@ -128,3 +129,14 @@
 @media (prefers-reduced-motion:no-preference){
   #how-we-build :is(.ttl,.acc-title,.pl-name,.conn button,.acc-content a.tl){transition:color var(--motion-control) ease}
 }
+
+#how-we-build .nlabel.is-muted .lt{color:var(--sub)}
+#how-we-build :is(.acc-btn,.chip,.conn button,.plist button):is(:focus-visible,:active){color:var(--peach)}
+#how-we-build .acc-btn:focus-visible{outline-offset:-3px}
+@media (pointer:coarse),(max-width:700px){
+  #how-we-build :is(.node-hit,.acc-btn,.conn button,.plist button){min-width:44px;min-height:44px}
+}
+@media (prefers-reduced-motion:no-preference){
+  #how-we-build .nlabel .lt{transition:color var(--motion-control) ease}
+}
+#how-we-build .acc-btn:is(:focus-visible,:active) .acc-title,#how-we-build .chip:is(:focus-visible,:active) .ttl{color:var(--peach)}

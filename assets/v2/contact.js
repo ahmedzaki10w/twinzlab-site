@@ -30,13 +30,17 @@
     }
     el.setAttribute("aria-invalid", msg ? "true" : "false");
     var err = document.getElementById(el.id + "-error");
-    if (err) err.textContent = msg;
+    if (err) {
+      el.setAttribute("aria-describedby", err.id);
+      err.textContent = msg;
+    }
     return !msg;
   }
 
   function setBusy(busy) {
     submit.disabled = busy;
-    submit.textContent = busy ? "Sending…" : "Send message";
+    if (busy) submit.setAttribute("aria-label", "Sending message");
+    else submit.removeAttribute("aria-label");
     submit.setAttribute("aria-busy", busy ? "true" : "false");
   }
 
@@ -55,6 +59,11 @@
     var message = document.getElementById("tz-message");
     if (message && !message.value) message.value = "Hi TwinzLab, I'd like to know more about " + preset.slice(0, 60) + ". ";
   }
+
+  form.addEventListener("input", function (e) {
+    if (e.target.getAttribute("aria-invalid") === "true" && validate(e.target) &&
+        !form.querySelector('[aria-invalid="true"]')) showAlert("");
+  });
 
   form.addEventListener("focusout", function (e) {
     if (e.target.matches("input, textarea") && e.target.value) validate(e.target);
