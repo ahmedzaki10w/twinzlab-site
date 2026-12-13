@@ -101,11 +101,7 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 @supports ((background-clip:text) or (-webkit-background-clip:text)){
 .wave-label span{background:linear-gradient(90deg,#f6e8d9 0%,#f6e8d9 30%,var(--peach,#eaab78) 40%,transparent 50%) 0 0 / 350% 100% no-repeat;background-clip:text;-webkit-background-clip:text;color:transparent}}
 .wave-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.hfield .display-title .sub{max-width:23em;text-wrap:balance;margin:16px auto 0;line-height:1.28}
-#dotwave-toggle{position:absolute;right:var(--w);bottom:18px;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--mute);cursor:pointer}
-#dotwave-toggle[hidden]{display:none}
-#dotwave-toggle:before{content:'';box-sizing:content-box;height:13px;width:5px;border-inline:2px solid}
-#dotwave-toggle[aria-label^="Play"]:before{border:7px solid transparent;border-left:10px solid;width:0;height:0;transform:translateX(5px)}
+.hfield .display-title .sub{width:100%;max-width:none;white-space:normal;text-wrap:balance;margin:16px auto 0;line-height:1.28}
 @media(max-width:700px){
 .hfield .icon-slot{width:min(78vw,34svh)}
 .hfield .wave-label{margin-bottom:14px}
@@ -158,7 +154,6 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 <header class="nav"><nav class="pill" aria-label="Main"><a href="/" class="on" aria-current="page">Home</a><a href="/about/">About</a><a href="/lab/">Lab</a></nav><a class="logo" href="/" aria-label="TwinzLab home"><img src="/assets/v2/logo.svg" alt="" width="158" height="158"></a><div class="right"><a href="/contact/">Build with us</a><a class="nav-cta" href="/contact/#contact-form">Contact</a></div><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu"><span class="menu-icon" aria-hidden="true"><span class="bar bar-1"></span><span class="bar bar-2"></span></span></button></header>
 <div class="sheet" id="nav-sheet" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true" inert><nav class="sheet-nav" aria-label="Main"><a class="nav-link" href="/" aria-current="page" style="--i:0"><span class="nav-link-mask"><span class="nav-link-txt">Home</span></span></a><a class="nav-link" href="/about/" style="--i:1"><span class="nav-link-mask"><span class="nav-link-txt">About</span></span></a><a class="nav-link" href="/lab/" style="--i:2"><span class="nav-link-mask"><span class="nav-link-txt">Lab</span></span></a><a class="nav-link" href="/contact/" style="--i:3"><span class="nav-link-mask"><span class="nav-link-txt">Contact</span></span></a></nav><div class="sheet-meta"><p class="sheet-loc">Based in Wrocław,<br>working worldwide.</p><a class="email-us" href="mailto:hello@twinzlab.online">Email us</a></div><hr class="sheet-rule"><div class="sheet-foot"><p class="legal">©2026 TwinzLab. Built by two minds.</p><ul class="socials"><li><a href="https://www.linkedin.com/company/twinzlab" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="https://www.instagram.com/twinz_lab/" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="https://x.com/TwinzLab" target="_blank" rel="noopener noreferrer">X</a></li><li><a href="https://www.tiktok.com/@twinzlab" target="_blank" rel="noopener noreferrer">TikTok</a></li></ul></div></div><main id="main" tabindex="-1">
 <section class="hero hfield" data-enter><canvas id="dotwave" aria-hidden="true"></canvas>
-<button type="button" id="dotwave-toggle" hidden aria-label="Pause animation"></button>
 <div class="wrap">
  <!-- Add three SVGs here in caption order. -->
  <div class="icon-slot" aria-hidden="true"></div>
@@ -247,9 +242,8 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 <div class="wordbox"><p class="word" aria-hidden="true">TWINZLAB</p><canvas class="wordfx" aria-hidden="true"></canvas></div><div class="legal small"><span>©2026 TwinzLab. Built by two minds.</span></div></div></footer><script src="/assets/v2/lenis.min.js" defer></script><script src="/assets/v2/smooth-scroll.js" defer></script><script src="/assets/v2/site.js" defer></script>
 <script src="/assets/v2/wordfx.js" defer></script><script src="/assets/v2/tzlib.js" defer></script><script>
 (()=>{
-const root=document.querySelector('.hero.hfield'),$=q=>root.querySelector(q),cv=$('#dotwave'),ctx=cv.getContext('2d'),motion=$('#dotwave-toggle');
+const root=document.querySelector('.hero.hfield'),$=q=>root.querySelector(q),cv=$('#dotwave'),ctx=cv.getContext('2d');
 if(!ctx)return;
-motion.hidden=false;
 let visible=true;
 const titles=['Unrepeatable Human Experience','Knowing When Enough','Endless Human Curiosity'];
 const caption=$('.wave-label span'),slot=$('.icon-slot');
@@ -290,8 +284,7 @@ function draw(time){
  ctx.globalAlpha=1
 }
 function tick(now){if(!last||now-last>=32){t+=last?Math.min(.1,(now-last)/1000):0;last=now;px+=(dx-px)*.1;py+=(dy-py)*.1;draw(t)}raf=requestAnimationFrame(tick)}
-function run(){cancelAnimationFrame(raf);last=0;motion.setAttribute('aria-label',paused?'Play animation':'Pause animation');if(visible&&!paused&&!document.hidden)raf=requestAnimationFrame(tick)}
-motion.onclick=()=>{paused=!paused;if(paused){t=Math.floor(t/5)*5+2.5;draw(t)}run()};
+function run(){cancelAnimationFrame(raf);last=0;if(visible&&!paused&&!document.hidden)raf=requestAnimationFrame(tick)}
 document.addEventListener('visibilitychange',run);
 root.addEventListener('pointermove',e=>{if(e.pointerType!=='touch'){dx=e.clientX/innerWidth-.5;dy=e.clientY/innerHeight-.5}});
 window.addEventListener('resize',resize);if(paused)t=2.5;resize();run();
