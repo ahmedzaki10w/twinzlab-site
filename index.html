@@ -63,7 +63,7 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 .scells{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-grid)}
 .sc{border-top:1px solid var(--line);padding-top:20px}.sc h3{font-size:var(--type-card);margin:28px 0 12px;letter-spacing:-.01em;line-height:1.2}
 .sicon{display:block;height:74px;width:auto;margin:0 0 18px;overflow:visible} /* Figma dots drawn 1:1 (8px); icons 273:14811 / 14826 / 14838 */
-.sicon circle{fill:#FFFFFF}.sicon circle.accent{fill:#EAAB78}
+.sicon circle{fill:var(--ink)}.sicon circle.accent{fill:var(--peach)}
 .studio .sc .meta{margin-top:0}
 .soonb{padding:var(--space-section) 0 var(--space-half);background:var(--surface2)}
 .sgrid{display:grid;grid-template-columns:6fr 5fr;gap:var(--space-grid);align-items:center}
@@ -97,11 +97,11 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 .pn{font-size:var(--type-section);letter-spacing:-.025em;line-height:1.1}
 .ptext .soon{margin-top:8px}
 .annot{position:relative;margin-right:200px}
-.tag{position:absolute;left:calc(100% + 24px);font:400 14px "Inter Tight";color:#17100B;white-space:nowrap;padding-left:64px}
+.tag{position:absolute;left:calc(100% + 24px);font:400 14px "Inter Tight";color:var(--bg);white-space:nowrap;padding-left:64px}
 .tag::before{content:'';position:absolute;left:0;top:50%;width:52px;height:1px;background:rgba(23,16,11,.55)}
-.tag::after{content:'';position:absolute;left:-3px;top:calc(50% - 3px);width:7px;height:7px;border-radius:50%;background:#17100B}
+.tag::after{content:'';position:absolute;left:-3px;top:calc(50% - 3px);width:7px;height:7px;border-radius:50%;background:var(--bg)}
 .make{padding:var(--space-feature) 0;background:var(--surface2)}
-.make .w{color:#fff}
+.make .w{color:var(--ink)}
 .lab{padding-top:var(--space-half)}
 .lab-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:var(--space-heading)}
 .agrid{display:grid;grid-template-columns:7fr 4fr;gap:64px;align-items:start}

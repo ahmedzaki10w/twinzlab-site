@@ -3,11 +3,11 @@
 (function () {
   "use strict";
 
-  var BG = "#17100B";
-  var CREAM = "#EFE6DC";
-  var PEACH = "#EAAB78";
+  var BG = "var(--bg)";
+  var CREAM = "var(--cream)";
+  var PEACH = "var(--peach)";
   var MUTED = "rgba(239,230,220,.55)";
-  var WHITE = "#FFFFFF";
+  var WHITE = "var(--ink)";
 
   var STEPS = ["discover", "design", "develop", "launch"];
   var NEXT_OF = { discover: "design", design: "develop", develop: "launch", launch: "discover" };
@@ -775,7 +775,7 @@
     var defs = el("defs", {});
     [["a", "13.3", "2", "13.3", "22"], ["b", "12", "22", "12", "2"]].forEach(function (d) {
       var lg = el("linearGradient", { id: id + d[0], x1: d[1], y1: d[2], x2: d[3], y2: d[4], gradientUnits: "userSpaceOnUse" });
-      [["0.706429", "#D9D9D9"], ["0.826923", "#EAAB78"], ["1", "#C1DAFF"]].forEach(function (st) {
+      [["0.706429", "var(--silver)"], ["0.826923", "var(--peach)"], ["1", "var(--sky)"]].forEach(function (st) {
         lg.appendChild(el("stop", { offset: st[0], "stop-color": st[1] }));
       });
       defs.appendChild(lg);
@@ -868,7 +868,7 @@
     if (n.shape === "circle") {
       g.appendChild(el("circle", {
         cx: x.toFixed(2), cy: y.toFixed(2), r: r.toFixed(2),
-        fill: on ? "rgba(234,171,120,.18)" : "none",
+        fill: on ? "rgba(var(--peach-rgb),.18)" : "none",
         stroke: CREAM, "stroke-width": String(sw)
       }));
       return;
@@ -878,7 +878,7 @@
       g.appendChild(el("rect", {
         x: (x - s / 2).toFixed(2), y: (y - s / 2).toFixed(2),
         width: s.toFixed(2), height: s.toFixed(2),
-        fill: on ? "rgba(234,171,120,.18)" : "none",
+        fill: on ? "rgba(var(--peach-rgb),.18)" : "none",
         stroke: CREAM, "stroke-width": String(sw), rx: "1.2"
       }));
       return;
@@ -888,7 +888,7 @@
       var pts = [x, y - h * 0.62, x + w * 0.5, y + h * 0.38, x - w * 0.5, y + h * 0.38];
       g.appendChild(el("polygon", {
         points: pts.map(function (v) { return v.toFixed(2); }).join(" "),
-        fill: on ? "rgba(234,171,120,.18)" : "none",
+        fill: on ? "rgba(var(--peach-rgb),.18)" : "none",
         stroke: CREAM, "stroke-width": String(sw), "stroke-linejoin": "round"
       }));
       return;
