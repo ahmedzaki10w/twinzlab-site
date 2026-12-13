@@ -57,8 +57,10 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 <link rel="stylesheet" href="/assets/v2/how-we-build.css"><style>
 .belief{padding:var(--space-section) 0}
 .impact{position:relative;isolation:isolate;overflow:hidden;border-radius:12px;display:grid;align-items:center;width:calc(100% - 2 * var(--w));max-width:calc(1440px - 2 * var(--w));margin-inline:auto;min-height:clamp(580px,45vw,648px);padding:64px 0;color:#fff}
-.impact-art{position:absolute;inset:-13% 0;width:100%;height:126%;object-fit:cover;object-position:49% 50%;z-index:-2;pointer-events:none}
-.impact::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(23,16,11,.61)}
+.impact-art{position:absolute;inset:-13% 0;width:100%;height:126%;z-index:-1;pointer-events:none}
+.impact-art>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:49% 50%}
+.impact-art>img:last-child{z-index:2}
+.impact-art::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(23,16,11,.61)}
 .impact .narrow{width:100%;max-width:776px;padding-inline:28px;min-width:0}
 .impact .kicker,.impact .body{color:#fff4ea}
 .impact .body{margin-inline:auto;text-wrap:balance}
@@ -66,7 +68,7 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 .impact .statement .g{margin:6px auto 0;max-width:15em;text-wrap:balance}
 @media(max-width:480px){.impact .statement{font-size:clamp(24px,7.6vw,32px)}.impact .statement .g{font-size:.87em;margin-top:12px}}
 .impact .statement .g{display:block;color:#f6dfca}
-@media(max-width:760px){.impact{min-height:clamp(540px,72svh,650px);padding:48px 0}.impact .narrow{padding-inline:18px}.impact-art{height:120%;inset:-10% 0}.impact::before{background:rgba(23,16,11,.65)}}
+@media(max-width:760px){.impact{min-height:clamp(540px,72svh,650px);padding:48px 0}.impact .narrow{padding-inline:18px}.impact-art{height:120%;inset:-10% 0}.impact-art::before{background:rgba(23,16,11,.65)}}
 @media(prefers-reduced-motion:reduce){.impact-art{transform:none!important}}
 .studio{padding:var(--space-section) 0 var(--space-half)}
 .scells{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-grid)}
@@ -136,7 +138,7 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
  <div class="acts e3"><a class="btn p" href="/contact/">Get in touch</a><a class="btn s" href="/about/">Our story</a></div>
 </div></section>
 
-<section class="belief"><div class="impact"><img class="impact-art" src="/assets/v2/img/impact.webp" alt="" width="1672" height="941" loading="lazy" decoding="async">
+<section class="belief"><div class="impact"><div class="impact-art" aria-hidden="true"><img src="/assets/v2/img/impact.webp" alt="" width="1672" height="941" loading="lazy" decoding="async"><img src="/assets/v2/img/impact-dots.png" alt="" width="1672" height="941" loading="lazy" decoding="async"></div>
 <div class="narrow c">
  <p class="kicker">Who we are</p>
  <h2 class="statement" data-reveal>What mark will our generation leave? <span class="g">We build apps that give people more time for what matters.</span></h2>
