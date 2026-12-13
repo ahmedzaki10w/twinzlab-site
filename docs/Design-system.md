@@ -66,6 +66,6 @@ Use the shared wrap. Keep breathing room on both sides of any change in texture.
 
 ## Publishing content
 
-Keep one visible h1, a unique title, a useful description, a canonical URL and a meaningful social image description. Home, About, Lab and Contact have separate 1200 × 630 PNG files in assets/social. Article covers remain individual. A card thumbnail next to a descriptive link title is decorative. Describe meaningful cover imagery in coverAlt. Keep the first content image eager and defer lower cards.
+Keep one visible h1, a unique title, a useful description, a canonical URL and a meaningful social image description. Home, About, Lab and Contact have separate 1200 × 630 JPEG files in assets/social. Article covers remain individual. A card thumbnail next to a descriptive link title is decorative. Describe meaningful cover imagery in coverAlt. Keep the first content image eager and defer lower cards.
 
 Edit the Lab template and scripts/build-lab.mjs for recurring changes. Run npm run build and review both generated articles, the Home and Lab lists and sitemap.xml. Check keyboard navigation, Escape, reduced motion, narrow screens and social previews before publishing.

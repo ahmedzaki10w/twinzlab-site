@@ -18,7 +18,7 @@ Scope includes all six sitemap pages and the shared article generator. This is a
 
 ## Evidence
 
-All six HTML files passed checks for one h1, sequential headings, unique IDs, local fragment and control references, alt attributes, canonical tags, parseable JSON-LD and matching Open Graph and Twitter images with descriptions. There are six distinct share image URLs. The four new PNGs measure 1200 × 630. Descriptive quality still needs human review for future article images.
+All six HTML files passed checks for one h1, sequential headings, unique IDs, local fragment and control references, alt attributes, canonical tags, parseable JSON-LD and matching Open Graph and Twitter images with descriptions. There are six distinct share image URLs. The four new JPEGs measure 1200 × 630. Descriptive quality still needs human review for future article images.
 
 Relative luminance ratios for solid fills at full opacity
 
@@ -34,7 +34,7 @@ The six pages now contain 15 lazy image placements, including repeated artwork. 
 
 ## Outstanding checks before release
 
-1. Run the normal dependency-backed build and compare the generated pages. Verify the four social URLs return the correct PNGs on the preview host.
+1. Run the normal dependency-backed build and compare the generated pages. Verify the four social URLs return the correct JPEGs on the preview host.
 2. Walk every page with Tab and Shift+Tab. Check focus across mobile menu links, article Contents, contact errors, diagram controls and accordion panels. Repeat using VoiceOver or NVDA. Check focus and contrast on photography, gradients and forced colours.
 3. At 320, 390, 768, 1024 and 1440px, check for clipped labels and horizontal overflow. Test zoom and text resizing, long article titles and a short landscape viewport.
 4. Test page changes, history restoration and reduced motion in Chrome, Safari and Firefox. Check ongoing artwork for users who need a pause control. Verify keyboard alternatives to drag interactions.
