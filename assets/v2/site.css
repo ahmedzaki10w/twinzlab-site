@@ -20,6 +20,7 @@
 /* TwinzLab interface palette. Artwork keeps its own tonal ramps. */
 :root{
   --bg:#17100B;
+  --page-grain:url("/assets/v2/img/twin-grain.png");
   --surface2:#1D1712;
   --surface:#231D17;
   --surface-hover:#2A231C;
@@ -102,7 +103,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg)}
-body{background:var(--bg);color:var(--ink);font:400 var(--type-body)/1.5 'Inter Tight',sans-serif;width:100%;overflow-x:hidden}
+body{background:var(--page-grain) repeat var(--bg);color:var(--ink);font:400 var(--type-body)/1.5 'Inter Tight',sans-serif;width:100%;overflow-x:hidden}
 button,input,textarea,select,option,optgroup,code,pre,kbd,samp{font-family:inherit}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
@@ -275,7 +276,7 @@ img.cv-fallback[hidden],.close .ctabg img.cv-fallback[hidden]{display:none}
 .menu-toggle .bar-2{top:10px}
 .menu-toggle[aria-expanded="true"] .bar-1{transform:translateY(3px)}
 .menu-toggle[aria-expanded="true"] .bar-2{transform:translateY(-3px)}
-.sheet{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;background:var(--bg);color:var(--cream);padding:var(--header-h) var(--w) max(28px,env(safe-area-inset-bottom));visibility:hidden;pointer-events:none;clip-path:inset(0 0 100% 0);transition:clip-path var(--open) var(--ease-out),visibility 0s var(--open);border-radius:0;box-shadow:none}
+.sheet{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;background:var(--page-grain) repeat var(--bg);color:var(--cream);padding:var(--header-h) var(--w) max(28px,env(safe-area-inset-bottom));visibility:hidden;pointer-events:none;clip-path:inset(0 0 100% 0);transition:clip-path var(--open) var(--ease-out),visibility 0s var(--open);border-radius:0;box-shadow:none}
 .sheet.is-open{visibility:visible;pointer-events:auto;clip-path:inset(0);transition:clip-path var(--open) var(--ease-out),visibility 0s 0s}
 .sheet.is-closing{visibility:visible;pointer-events:none;clip-path:inset(0 0 100% 0);transition:clip-path var(--close) var(--ease-out),visibility 0s var(--close)}
 .sheet-nav{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding-top:36px}
@@ -442,4 +443,9 @@ body .map-chip{box-shadow:none}
 @media(forced-colors:active){
   .chip:has(input:checked){outline:2px solid Highlight;outline-offset:-4px}
   .sheet.is-open .nav-link-txt,.rw.rv-on,.rv-on .rw{color:CanvasText;-webkit-text-fill-color:CanvasText;background:none}
+}
+
+/* Keep the texture behind content, off paper and out of contrast modes. */
+@media print, (forced-colors:active), (prefers-contrast:more) {
+  :root{--page-grain:none}
 }

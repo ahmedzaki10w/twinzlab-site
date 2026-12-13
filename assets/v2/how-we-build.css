@@ -4,14 +4,15 @@
   padding:var(--space-half) 0 var(--space-compact);
   position:relative;
   overflow:hidden;
-  /* Flat var(--bg), a 25px dot grid (4px #413C38 dots at 20%), faded out over the top 37%. */
+  /* Shared grain over a 25px dot grid (4px #413C38 dots at 20%), faded out over the top 37%. */
   background-color:var(--bg);
   background-image:
+    var(--page-grain),
     linear-gradient(180deg,var(--bg) 0%,rgba(23,16,11,0) 37%),
     radial-gradient(circle at center,rgba(65,60,56,.2) 0,rgba(65,60,56,.2) 2px,transparent 2.4px);
-  background-size:100% 100%,25px 25px;
-  background-position:0 0,center top;
-  background-repeat:no-repeat,repeat;
+  background-size:auto,100% 100%,25px 25px;
+  background-position:0 0,0 0,center top;
+  background-repeat:repeat,no-repeat,repeat;
 }
 #how-we-build .sec-head{margin-bottom:36px;max-width:900px;text-align:left;position:relative;z-index:2}
 #how-we-build h2{font:400 var(--type-section)/1.1 'Inter Tight',sans-serif;letter-spacing:-.03em;color:var(--ink)}
@@ -58,7 +59,7 @@
 #how-we-build .sq{position:absolute;width:24px;height:24px;border-radius:var(--radius-control);z-index:0}
 #how-we-build .sq-a{left:-12px;top:16px;background:linear-gradient(180deg,var(--hub-stops)),var(--cream)}
 #how-we-build .sq-b{right:-12px;bottom:-12px;background:var(--sky)}
-#how-we-build .chip,#how-we-build .card{position:relative;z-index:1;background:var(--surface);border-radius:var(--radius-card);border:0;box-shadow:none}
+#how-we-build .chip,#how-we-build .card{position:relative;z-index:1;background:var(--page-grain) repeat var(--surface);border-radius:var(--radius-card);border:0;box-shadow:none}
 #how-we-build .chip{display:flex;align-items:center;gap:10px;padding:13px 18px;min-height:46px;width:100%;color:var(--ink)}
 #how-we-build .chip[hidden]{display:none}
 #how-we-build .chip .ttl,#how-we-build .acc-title{flex:1;font:400 var(--type-label)/1.25 'Inter Tight',sans-serif;letter-spacing:0;color:var(--ink)}
