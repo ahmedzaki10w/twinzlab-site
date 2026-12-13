@@ -55,14 +55,18 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 </script>
 
 <link rel="stylesheet" href="/assets/v2/how-we-build.css"><style>
-.belief{padding:0 0 var(--space-section)}
-.impact{position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:center;min-height:clamp(600px,52vw,900px);padding:var(--space-section) 0;color:#fff}
-.impact-art{position:absolute;inset:-9% 0;width:100%;height:118%;object-fit:cover;object-position:49% 50%;z-index:-2;pointer-events:none}
-.impact::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,#17100b 0%,transparent 24%,transparent 72%,#17100b 100%),radial-gradient(ellipse 66% 80% at center,rgba(23,16,11,.85),rgba(23,16,11,.68) 44%,rgba(23,16,11,.25) 86%)}
-.impact .narrow{width:100%}
-.impact .kicker,.impact .body{color:#f3e7dd}
-.impact .statement .g{display:block;color:#e3c9b5}
-@media(max-width:760px){.impact{min-height:clamp(540px,80svh,700px)}.impact::before{background:linear-gradient(#17100b,rgba(23,16,11,.59) 18%,rgba(23,16,11,.78) 44%,rgba(23,16,11,.7) 75%,#17100b)}}
+.belief{padding:var(--space-section) 0}
+.impact{position:relative;isolation:isolate;overflow:hidden;border-radius:12px;display:grid;align-items:center;width:calc(100% - 2 * var(--w));max-width:calc(1440px - 2 * var(--w));margin-inline:auto;min-height:clamp(580px,45vw,648px);padding:64px 0;color:#fff}
+.impact-art{position:absolute;inset:-13% 0;width:100%;height:126%;object-fit:cover;object-position:49% 50%;z-index:-2;pointer-events:none}
+.impact::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(23,16,11,.61)}
+.impact .narrow{width:100%;max-width:776px;padding-inline:28px;min-width:0}
+.impact .kicker,.impact .body{color:#fff4ea}
+.impact .body{margin-inline:auto;text-wrap:balance}
+.impact .statement{letter-spacing:-.03em;text-wrap:balance}
+.impact .statement .g{margin:6px auto 0;max-width:15em;text-wrap:balance}
+@media(max-width:480px){.impact .statement{font-size:clamp(24px,7.6vw,32px)}.impact .statement .g{font-size:.87em;margin-top:12px}}
+.impact .statement .g{display:block;color:#f6dfca}
+@media(max-width:760px){.impact{min-height:clamp(540px,72svh,650px);padding:48px 0}.impact .narrow{padding-inline:18px}.impact-art{height:120%;inset:-10% 0}.impact::before{background:rgba(23,16,11,.65)}}
 @media(prefers-reduced-motion:reduce){.impact-art{transform:none!important}}
 .studio{padding:var(--space-section) 0 var(--space-half)}
 .scells{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-grid)}
@@ -135,8 +139,8 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 <section class="belief"><div class="impact"><img class="impact-art" src="/assets/v2/img/impact.webp" alt="" width="1672" height="941" loading="lazy" decoding="async">
 <div class="narrow c">
  <p class="kicker">Who we are</p>
- <h2 class="statement" data-reveal>How will our generation leave its mark? <span class="g">For us, it starts with the apps we build and the time they give people back.</span></h2>
- <p class="body" style="margin-top:32px" data-reveal>TwinzLab was founded by twin brothers Ahmed&nbsp;Zaki and Elmodather&nbsp;Zaki.</p>
+ <h2 class="statement" data-reveal>What mark will our generation leave? <span class="g">We build apps that give people more time for what matters.</span></h2>
+ <p class="body" style="margin-top:32px" data-reveal>TwinzLab is an independent product company founded by twin brothers.</p>
  <p style="margin-top:28px"><a class="tl" href="/about/">Read our story</a></p>
 </div></div><div class="wrap"><div class="frame whostage"><canvas id="who-cv" class="dotcv" role="img" aria-label="Thousands of single dots drifting loose from the left, then locking into one precise grid that climbs to the right"></canvas><img loading="lazy" decoding="async" class="cv-fallback" src="/assets/v2/img/who-flow.webp" alt=""></div></div></section>
 
@@ -217,7 +221,7 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
    frame=0;
    const box=section.getBoundingClientRect();
    const progress=Math.max(-1,Math.min(1,(innerHeight-2*box.top-box.height)/(innerHeight+box.height)));
-   art.style.transform='translate3d(0,'+(progress*(innerWidth<761?4:7))+'%,0)';
+   art.style.transform='translate3d(0,'+(progress*(innerWidth<761?7.5:9.75))+'%,0)';
  }
  function schedule(){if(!frame)frame=requestAnimationFrame(render)}
  function sync(){
