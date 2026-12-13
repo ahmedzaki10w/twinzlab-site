@@ -2,7 +2,7 @@
 @font-face{font-family:'Inter Tight';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/InterTight-700.woff2) format('woff2')}
 /* Inter Tight regular. Scale from 700px to 1300px at the default root size. */
 :root{
- --type-display:clamp(2.75rem,calc(.416667rem + 5.333333vw),4.75rem);
+ --type-display:clamp(2.75rem,calc(.708333rem + 4.666667vw),4.5rem);
  --type-page:clamp(2.5rem,calc(.75rem + 4vw),4rem);
  --type-section:clamp(2rem,calc(1.125rem + 2vw),2.75rem);
  --type-subhead:clamp(1.625rem,calc(1.1875rem + 1vw),2rem);

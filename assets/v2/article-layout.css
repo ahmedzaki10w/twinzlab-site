@@ -41,7 +41,7 @@ a.mv,button.mv{transition:color 200ms ease}
 .toc a::before{content:'';position:absolute;left:-14px;top:15px;width:6px;height:6px;background:var(--peach);opacity:0;transform:scale(.4);transition:opacity 200ms ease,transform 240ms var(--ease-out)}
 .toc a.on{color:#fff}.toc a.on::before{opacity:1;transform:none}
 @media (hover:hover) and (pointer:fine){.toc a:hover,.sb-home:hover,a.mv:hover,button.mv:hover{color:var(--peach)}}
-.prose{grid-column:4/span 6;font:400 clamp(1.0625rem,calc(.916667rem + .333333vw),1.1875rem)/1.68 'Inter Tight';color:#ECE6E0;padding-bottom:96px}
+.prose{grid-column:4/span 6;font:400 clamp(1rem,calc(.854167rem + .333333vw),1.125rem)/1.65 'Inter Tight';color:#ECE6E0;padding-bottom:96px}
 .prose>*{margin-bottom:30px}
 .prose h2{font:400 var(--type-subhead)/1.15 'Inter Tight';letter-spacing:-.025em;color:#fff;margin:64px 0 20px;scroll-margin-top:calc(var(--nav-offset) + var(--sbh) + 40px);text-wrap:balance}
 .prose h3{font:400 var(--type-card)/1.2 'Inter Tight';color:#fff;margin:0 0 16px}
@@ -119,7 +119,7 @@ a.mv,button.mv{transition:color 200ms ease}
  .js .toc.drop:not(.is-closing) ol li{animation-delay:calc(120ms + var(--i,0) * 50ms)}
  .js .toc.is-closing .toc-l,.js .toc.is-closing ol li{animation:toc-item-out 200ms ease both}
  .js .toc ol li:nth-child(1){--i:0}.js .toc ol li:nth-child(2){--i:1}.js .toc ol li:nth-child(3){--i:2}.js .toc ol li:nth-child(4){--i:3}.js .toc ol li:nth-child(5){--i:4}.js .toc ol li:nth-child(6){--i:5}.js .toc ol li:nth-child(7){--i:6}.js .toc ol li:nth-child(8){--i:7}.js .toc ol li:nth-child(9){--i:8}.js .toc ol li:nth-child(10){--i:9}.js .toc ol li:nth-child(11){--i:10}.js .toc ol li:nth-child(12){--i:11}
- .prose{line-height:1.65;padding-bottom:64px}
+ .prose{padding-bottom:64px}
  .prose>*{margin-bottom:24px}
  .prose h2{margin:48px 0 16px;}
  .related{padding:64px 0}
