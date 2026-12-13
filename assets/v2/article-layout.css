@@ -110,7 +110,7 @@ a.mv,button.mv{transition:color var(--motion-control) ease}
 
  .toc{position:static;max-height:none;padding:32px 0;border-bottom:1px solid var(--line2);margin-bottom:40px}
  .toc a{padding:6px 0}.toc a::before{display:none}
- .js .toc{position:fixed;left:0;right:0;top:calc(var(--nav-offset) + var(--sbh));z-index:6;background:var(--bg);box-shadow:0 24px 40px -10px rgba(0,0,0,.7);padding:16px 20px 24px;border-bottom:1px solid var(--line2);max-height:70vh;overflow:auto;margin:0;visibility:hidden;pointer-events:none;clip-path:inset(0 0 100% 0);transition:clip-path var(--motion-icon) var(--ease-out),visibility 0s var(--motion-icon)}
+ .js .toc{position:fixed;left:0;right:0;top:calc(var(--nav-offset) + var(--sbh));z-index:6;background:var(--bg);padding:16px 20px 24px;border-bottom:1px solid var(--line2);max-height:70vh;overflow:auto;margin:0;visibility:hidden;pointer-events:none;clip-path:inset(0 0 100% 0);transition:clip-path var(--motion-icon) var(--ease-out),visibility 0s var(--motion-icon)}
  .js .toc.drop{visibility:visible;pointer-events:auto;clip-path:inset(0);transition:clip-path var(--motion-card) var(--ease-out),visibility 0s 0s}
  .js .toc.is-closing{visibility:visible;pointer-events:none;clip-path:inset(0 0 100% 0);transition:clip-path var(--motion-icon) var(--ease-out),visibility 0s var(--motion-icon)}
  .js .toc .toc-l,.js .toc ol li{opacity:0;transform:translateY(10px)}
@@ -226,3 +226,6 @@ html.nav-is-hidden .toc>ol{top:calc(var(--sbh) + 56px);transform:none}
   @media (hover:hover) and (pointer:fine){.rcard:hover .tl::after{transform:translateX(3px)}}
 }
 @media (prefers-reduced-motion:reduce){.ln-form button:active{transform:none}}
+
+.toc a:focus-visible{color:var(--ink);outline-offset:-1px}
+.prose h2[tabindex="-1"]:focus-visible{outline:2px solid var(--peach);outline-offset:4px}

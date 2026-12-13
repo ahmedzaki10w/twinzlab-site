@@ -293,6 +293,9 @@ function metaBlock(article) {
   ];
   if (image) {
     lines.push(`<meta property="og:image" content="${abs(image)}">`);
+    const imageAlt = esc(article.coverAlt || article.title);
+    lines.push(`<meta property="og:image:alt" content="${imageAlt}">`);
+    lines.push(`<meta name="twitter:image:alt" content="${imageAlt}">`);
     lines.push(`<meta property="og:image:width" content="1200">`);
     lines.push(`<meta property="og:image:height" content="630">`);
   }
@@ -340,7 +343,7 @@ function articleHtml(article, articles) {
   const category = article.category || "Lab";
   const pageUrl = `${SITE}/lab/${article.slug}/`;
   const coverFig = cover
-    ? `<figure class="acover"><img src="${rel(cover)}" width="1600" height="900" alt="${esc(coverAlt)}"></figure>`
+    ? `<figure class="acover"><img fetchpriority="high" src="${rel(cover)}" width="1600" height="900" alt="${esc(coverAlt)}"></figure>`
     : "";
   const proseParts = [withReveal(prose), authorNote(article), withReveal(sources)].filter(Boolean).join("\n");
 
@@ -470,7 +473,7 @@ function longDate(iso) {
 function labCard(article, index) {
   const blurb = article.excerpt || article.description;
   const delay = index % 2 ? " d1" : "";
-  return `<a class="card pr rv${delay}" href="/lab/${article.slug}/"><div class="frame pcv"><img src="${esc(rootPath(article.card))}" alt=""></div>
+  return `<a class="card pr rv${delay}" href="/lab/${article.slug}/"><div class="frame pcv"><img width="1600" height="900" decoding="async" loading="lazy" src="${esc(rootPath(article.card))}" alt=""></div>
  <div class="ptx"><div><h3>${esc(article.title)}</h3><p class="meta">${esc(longDate(article.date))} · ${esc(article.reading)}</p></div><p class="body">${esc(blurb)}</p></div></a>`;
 }
 
@@ -479,7 +482,7 @@ function labFeature(article) {
   const lead = article.description || article.excerpt;
   return `<a class="card pf e4" href="/lab/${article.slug}/">
   <div class="pft"><div><h2>${esc(article.title)}</h2><p class="meta">${esc(longDate(article.date))} · ${esc(article.reading)}</p></div><div><p class="lead">${esc(lead)}</p><p style="margin-top:24px"><span class="tl">Read the note</span></p></div></div>
-  <div class="frame pcv"><img src="${esc(rootPath(article.card))}" alt=""></div></a>`;
+  <div class="frame pcv"><img width="1600" height="900" decoding="async" fetchpriority="high" src="${esc(rootPath(article.card))}" alt=""></div></a>`;
 }
 
 function fillRegion(file, start, end, inner) {

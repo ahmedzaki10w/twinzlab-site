@@ -107,7 +107,7 @@ button,input,textarea,select,option,optgroup,code,pre,kbd,samp{font-family:inher
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
-.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:9;background:var(--cream);color:var(--bg);padding:8px 12px;border-radius:var(--radius-card)}
+.skip{position:absolute;left:-999px}.skip:focus{position:fixed;left:16px;top:16px;z-index:50;background:var(--cream);color:var(--bg);padding:8px 12px;border-radius:var(--radius-card)}
 .wrap{padding:0 var(--w);max-width:1440px;margin:0 auto}
 .narrow{max-width:880px;margin:0 auto;padding:0 var(--w)}
 .c{text-align:center}.c .lead,.c .body{margin-left:auto;margin-right:auto}
@@ -194,7 +194,7 @@ section{padding:var(--space-section) 0}
 footer{padding:72px 0 40px;border-top:1px solid var(--line)}
 .fgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:var(--space-grid)}
 .fgrid ul{list-style:none;display:grid;gap:8px;font:400 var(--type-body)/1.5 'Inter Tight';color:var(--mute)}
-.fgrid h4{font:400 14px 'Inter Tight';color:var(--dim);margin-bottom:12px}
+.fgrid h2,.fgrid h4{letter-spacing:normal;font:400 14px 'Inter Tight';color:var(--dim);margin-bottom:12px}
 .word{font:400 180px/0.9 'Inter Tight';letter-spacing:-.05em;margin-top:96px;color:var(--ink);white-space:nowrap;text-align:center}
 .legal{display:flex;justify-content:space-between;margin-top:28px}
 /* motion (Emil): entrance on load, one per element role, ease-out, transform+opacity only */
@@ -422,3 +422,24 @@ body .cform input:focus,body .cform textarea:focus{border-bottom-color:var(--pea
   .cform .chip:not(:has(input:checked)):hover{border-color:var(--peach);color:var(--peach)}
 }
 body .map-chip{box-shadow:none}
+
+/* Cross-document transition. Keep browser navigation and history native. */
+@media (prefers-reduced-motion:no-preference) {
+  @view-transition { navigation:auto; }
+  ::view-transition-old(root),::view-transition-new(root){
+    animation-duration:var(--motion-control);
+    animation-timing-function:ease-in-out;
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none}
+}
+.nav.is-hidden:focus-within{transform:none}
+.js .rv:focus-within{opacity:1;transform:none;transition:none}
+:where(main,footer) :is(a,button,input,textarea):focus-visible{
+  scroll-margin-block:calc(var(--header-h) + var(--sbh,0px) + 12px) 20px;
+}
+@media(forced-colors:active){
+  .chip:has(input:checked){outline:2px solid Highlight;outline-offset:-4px}
+  .sheet.is-open .nav-link-txt,.rw.rv-on,.rv-on .rw{color:CanvasText;-webkit-text-fill-color:CanvasText;background:none}
+}

@@ -1062,9 +1062,9 @@
     var icon = '<span class="acc-ico" aria-hidden="true">' + ico(opts.icon || "book") + "</span>";
     var tog = opts.x ? '<span class="acc-x" aria-hidden="true">' + ico("x") + "</span>" : '<span class="acc-plus" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path class="h" d="M4.17 10h11.66"/><path class="v" d="M10 4.17v11.66"/></svg></span>';
     return '<div class="acc' + (open ? " open" : "") + '" data-acc="' + id + '">' +
-      '<button class="acc-btn" type="button" aria-expanded="' + (open ? "true" : "false") + '" data-acc-btn="' + id + '">' +
+      '<button class="acc-btn" type="button" aria-controls="hwb-body-' + id + '" aria-expanded="' + (open ? "true" : "false") + '" data-acc-btn="' + id + '">' +
       icon + '<span class="acc-title">' + esc(title) + "</span>" + tog + "</button>" +
-      '<div class="acc-body"><div class="acc-inner"><div class="acc-content">' + inner + "</div></div></div></div>";
+      '<div class="acc-body" id="hwb-body-' + id + '"' + (open ? '' : ' inert') + '><div class="acc-inner"><div class="acc-content">' + inner + "</div></div></div></div>";
   }
 
   function listParts(stepId) {
@@ -1165,6 +1165,7 @@
         a.classList.toggle("open", on);
         var b = a.querySelector(".acc-btn");
         if (b) b.setAttribute("aria-expanded", on ? "true" : "false");
+        a.querySelector(".acc-body").toggleAttribute("inert", !on);
       });
       return;
     }
@@ -1293,7 +1294,17 @@
     settle(instant || reduce ? 20 : 50);
   }
 
+  var inView=false, loopId=0, entranceDone=false;
+  function syncLoop(){
+    if(!inView || document.hidden || !entranceDone || reduce){
+      if(loopId)cancelAnimationFrame(loopId);
+      loopId=0;
+      lastTick=0;
+    }else if(!loopId)loopId=requestAnimationFrame(loop);
+  }
+  document.addEventListener("visibilitychange",syncLoop);
   function loop(now) {
+    loopId=0;
     var dt = lastTick ? Math.min(0.033, (now - lastTick) / 1000) : 1 / 60;
     lastTick = now;
     if (entered || reduce) {
@@ -1302,7 +1313,7 @@
       stepPhysics(dt);
       paint();
     }
-    requestAnimationFrame(loop);
+    syncLoop();
   }
 
   var ioStarted = false;
@@ -1317,7 +1328,7 @@
       function enterLoop(now) {
         setClock(now - t0);
         if (now - t0 < 2800) requestAnimationFrame(enterLoop);
-        else { entered = true; lastTick = now; requestAnimationFrame(loop); }
+        else { entered = true; entranceDone=true; lastTick = now; syncLoop(); }
       }
       requestAnimationFrame(enterLoop);
     }
@@ -1332,10 +1343,12 @@
     var sec = document.getElementById("how-we-build");
     if ("IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) { if (e.isIntersecting) startLive(); });
-      }, { threshold: 0.22 });
+        inView=entries[entries.length-1].isIntersecting;
+        if(inView)startLive();
+        syncLoop();
+      }, { threshold: 0 });
       io.observe(sec);
-    } else startLive();
+    } else { inView=true; startLive(); }
     if (window.ResizeObserver) {
       new ResizeObserver(function () { if (measureStage()) relayout(true); }).observe(graph);
     }

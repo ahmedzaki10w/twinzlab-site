@@ -302,6 +302,7 @@
       setNavHidden(false);
       void sheet.offsetWidth;
       sheet.classList.add("is-open");
+      if (links.length) links[0].focus({preventScroll:true});
       if (openTimer) clearTimeout(openTimer);
       openTimer = setTimeout(function () {
         sheet.classList.add("is-settled");
@@ -315,6 +316,7 @@
       if (openTimer) { clearTimeout(openTimer); openTimer = null; }
       sheet.classList.remove("is-settled");
       setWiped(true);
+      sheet.setAttribute("inert", "");
       sheet.classList.add("is-closing");
       sheet.classList.remove("is-open");
       btn.setAttribute("aria-expanded", "false");
@@ -331,6 +333,10 @@
       }, CLOSE_MS);
       btn.focus();
     }
+    // A history restore may otherwise bring back a locked navigation sheet.
+    window.addEventListener("pageshow", function (event) {
+      if (event.persisted && isOpen) closeMenu();
+    });
     btn.addEventListener("click", function () { if (isOpen) closeMenu(); else openMenu(); });
     document.addEventListener("keydown", function (e) {
       if (!isOpen) return;

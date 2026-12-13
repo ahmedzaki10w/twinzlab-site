@@ -14,16 +14,33 @@ window.TZ=(function(){
   var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var FINE=matchMedia('(hover: hover) and (pointer: fine)').matches;
   function stage(cv,draw,opts){
-    opts=opts||{};var ctx=cv.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1),W,H,m={x:-1e4,y:-1e4,a:0,tx:-1e4,ty:-1e4},start=performance.now(),vis=true;
+    opts=opts||{};var ctx=cv.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1),W,H,m={x:-1e4,y:-1e4,a:0,tx:-1e4,ty:-1e4},start=performance.now(),vis=typeof IntersectionObserver==="undefined",raf=0;
     function size(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr}
-    size();var drawn=false;new ResizeObserver(function(){var w=W,h=H;size();if(RM&&drawn)frame(0)}).observe(cv);
+    size();
+    var drawn=false;
+    function schedule(){
+      if(!vis || document.hidden || !W || !H || (RM && drawn)){
+        if(raf) cancelAnimationFrame(raf);
+        raf=0;
+      }else if(!raf) raf=requestAnimationFrame(frame);
+    }
+    new ResizeObserver(function(){
+      var rect=cv.getBoundingClientRect();
+      if(rect.width===W && rect.height===H)return;
+      size();drawn=false;schedule();
+    }).observe(cv);
+    document.addEventListener("visibilitychange",schedule);
     if(FINE&&!RM){(opts.host||cv.parentNode).addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var r=cv.getBoundingClientRect();m.tx=e.clientX-r.left;m.ty=e.clientY-r.top;if(m.a<0.01){m.x=m.tx;m.y=m.ty}m.a=1});}
-    new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(cv);
-    function frame(now){var t=RM?(opts.still||6000):now-start;
+    if(!vis)new IntersectionObserver(function(es){vis=es[es.length-1].isIntersecting;schedule()}).observe(cv);
+    function frame(now){
+      raf=0;
+      if(!vis || document.hidden)return;
+      var t=RM?(opts.still||6000):now-start;
       m.x+=(m.tx-m.x)*.18;m.y+=(m.ty-m.y)*.18;if(m.a>0)m.a*=.985;
       ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);draw(ctx,W,H,t,m);drawn=true;
-      if(!RM)requestAnimationFrame(function(n){vis?frame(n):setTimeout(function(){requestAnimationFrame(frame)},200)})}
-    requestAnimationFrame(frame);
+      schedule();
+    }
+    schedule();
   }
   function dot(ctx,x,y,s){var h=s/2;ctx.fillRect(x-h,y-h,s,s)}
   function rdot(ctx,x,y,s){var h=s/2;if(ctx.roundRect){ctx.beginPath();ctx.roundRect(x-h,y-h,s,s,s*.3);ctx.fill()}else ctx.fillRect(x-h,y-h,s,s)}
