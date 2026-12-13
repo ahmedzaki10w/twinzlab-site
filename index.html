@@ -101,7 +101,7 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 @supports ((background-clip:text) or (-webkit-background-clip:text)){
 .wave-label span{background:linear-gradient(90deg,#f6e8d9 0%,#f6e8d9 30%,var(--peach,#eaab78) 40%,transparent 50%) 0 0 / 350% 100% no-repeat;background-clip:text;-webkit-background-clip:text;color:transparent}}
 .wave-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.hfield .display-title .sub{max-width:23em;text-wrap:balance;margin:16px auto 0;line-height:1.28}
+.hfield .display-title .sub{width:100%;max-width:none;white-space:normal;text-wrap:balance;margin:16px auto 0;line-height:1.28}
 #dotwave-toggle{position:absolute;right:var(--w);bottom:18px;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--mute);cursor:pointer}
 #dotwave-toggle[hidden]{display:none}
 #dotwave-toggle:before{content:'';box-sizing:content-box;height:13px;width:5px;border-inline:2px solid}
