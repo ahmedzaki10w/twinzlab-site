@@ -173,9 +173,7 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 }
 .founders-hero .cell{
   position:absolute;
-  width:12px;
-  height:12px;
-  border-radius:var(--radius-control);
+  width:10px;height:10px;margin:1px;border-radius:50%;
   background:var(--block);
   opacity:0;
   transform-origin:50% 50%;
@@ -185,14 +183,14 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
   position:absolute;
   z-index:2;
   top:52px;
-  left:56px;
+  left:0;
   right:42%;
   max-width:560px;
 }
 .founders-hero .copy h1{
   font:400 var(--type-page)/1.08 'Inter Tight',sans-serif;
   letter-spacing:-.035em;
-  color:var(--ink);
+  color:#fff;
   text-wrap:balance;
   max-width:none;
   margin:0;
@@ -232,9 +230,7 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
   outline:2px solid var(--ink);
   outline-offset:4px;
 }
-@media (hover:hover) and (pointer:fine){
-  .founders-hero .chip-inner:hover{transform:translateY(-4px)}
-}
+
 .founders-hero .chip img{
   width:72px;
   height:72px;
@@ -274,7 +270,7 @@ html.reduce .founders-hero .chip-inner:hover{transform:none}
   .founders-hero .copy{
     position:relative;
     top:auto;left:auto;right:auto;
-    padding:28px 24px 8px;
+    padding:28px 0 8px;
     max-width:none;
     z-index:2;
   }
@@ -303,6 +299,31 @@ html.reduce .founders-hero .chip-inner:hover{transform:none}
   }
 }
 
+.founders-hero .portrait{
+  flex:none;display:block;width:72px;height:72px;padding:0;border:0;background:none;cursor:zoom-in;
+}
+.founders-hero .portrait:focus-visible{outline:2px solid white;outline-offset:4px}
+.founders-hero .portrait[aria-expanded=true]{cursor:zoom-out}
+.founders-hero .portrait img{
+  transform-origin:bottom right;transition:transform 370ms var(--ease-out) 65ms;
+}
+.founders-hero .portrait[aria-expanded=true] img{transform:scale(var(--zoom))}
+.founders-hero .chip-inner{transition:translate 370ms var(--ease-out) 65ms}
+.founders-hero .lift .chip:first-child .chip-inner{translate:0 calc(0px - var(--rise))}
+.founders-hero .cell{transition:background-color 170ms ease 250ms,scale 200ms ease 250ms}
+.founders-hero .cell.quiet{background-color:transparent;scale:.12;transition-delay:0s}
+@media(max-width:900px){
+ .founders-hero .portrait img{transform-origin:bottom left}
+ .founders-hero .portrait[aria-expanded=true] img{transform:none}
+ .founders-hero .chip-inner{flex-wrap:wrap}
+ .founders-hero .chip-text{flex:1;min-width:120px}
+ .founders-hero .portrait,.founders-hero .portrait img{transition:width 300ms var(--ease-out),height 300ms var(--ease-out)}
+ .founders-hero .portrait[aria-expanded=true],.founders-hero .portrait[aria-expanded=true] img{width:min(180px,46vw);height:min(180px,46vw)}
+ .founders-hero .lift .chip:first-child .chip-inner{translate:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .founders-hero :is(.portrait,.portrait img,.chip-inner,.cell){transition:none!important}
+}
 /* ---- Values, Figma 258:13822: 3 x 400 grid, title-case labels, 116px dot icons, Inter Tight body ---- */
 
 #values .vcells{display:grid;grid-template-columns:repeat(3,minmax(0,400px));justify-content:space-between;column-gap:var(--space-grid);row-gap:var(--space-compact)}
@@ -351,8 +372,7 @@ html.reduce .founders-hero .chip-inner:hover{transform:none}
       </div>
       <ul class="chips">
         <li class="chip" data-chip="0">
-          <div class="chip-inner" tabindex="0">
-            <img src="/assets/v2/founders/ahmed-sq.jpg" alt="Portrait of Ahmed Zaki" width="72" height="72">
+          <div class="chip-inner"><button class="portrait" type="button" aria-expanded="false"><img src="/assets/v2/founders/ahmed-sq.jpg" alt="Portrait of Ahmed Zaki" width="72" height="72"></button>
             <div class="chip-text">
               <div class="name">Ahmed Zaki</div>
               <div class="role">Founder</div>
@@ -360,8 +380,7 @@ html.reduce .founders-hero .chip-inner:hover{transform:none}
           </div>
         </li>
         <li class="chip" data-chip="1">
-          <div class="chip-inner" tabindex="0">
-            <img src="/assets/v2/founders/elmodather-sq.jpg" alt="Portrait of Elmodather Zaki" width="72" height="72">
+          <div class="chip-inner"><button class="portrait" type="button" aria-expanded="false"><img src="/assets/v2/founders/elmodather-sq.jpg" alt="Portrait of Elmodather Zaki" width="72" height="72"></button>
             <div class="chip-text">
               <div class="name">Elmodather Zaki</div>
               <div class="role">Founder</div>
@@ -721,5 +740,57 @@ resize();
 <script src="/assets/v2/cta-dots.js" defer></script>
 <script src="/assets/v2/text-reveal.js" defer></script>
 <script src="/assets/v2/photo-pixels.js" defer></script>
+<script>
+(()=>{
+ const root=document.querySelector('.founders-hero'),grid=root.querySelector('.grid');
+ const list=root.querySelector('.chips'),buttons=[...list.querySelectorAll('.portrait')];
+ const rows=[...list.children],copy=root.querySelector('.copy');
+ let active=null;
+ function layout(){
+  const mobile=matchMedia('(max-width:900px)').matches;
+  const range=document.createRange();
+  range.selectNodeContents(copy);
+  const room=rows[0].getBoundingClientRect().left-range.getBoundingClientRect().right-24;
+  const rise=Math.floor(Math.max(0,Math.min(152,grid.parentElement.clientWidth*.13,room)));
+  list.style.setProperty('--rise',rise+'px');
+  list.style.setProperty('--zoom',1+rise/72);
+  const field=grid.getBoundingClientRect(),scale=field.width/1280;
+  const clips=[];
+  if(!mobile){
+   const text=copy.getBoundingClientRect();
+   clips.push([text.left,text.top,text.right,text.bottom+20]);
+   rows.forEach((row,i)=>{
+    const b=row.getBoundingClientRect(),grow=active===buttons[i]?rise:0;
+    const shift=i===0&&active===buttons[1]?rise:0;
+    clips.push([b.left-18,b.top-shift-18,b.right+18,b.bottom+18]);
+    if(grow)clips.push([b.left-grow-22,b.top-grow-22,b.left+94,b.bottom+18]);
+   });
+  }
+  for(const dot of grid.children){
+   const x=field.left+(parseFloat(dot.style.left)+6)*scale;
+   const y=field.top+(parseFloat(dot.style.top)+6)*scale;
+   dot.classList.toggle('quiet',clips.some(([l,t,r,b])=>x>l&&x<r&&y>t&&y<b));
+  }
+ }
+ function expand(button){
+  active=button;
+  list.classList.toggle('lift',active===buttons[1]);
+  buttons.forEach(b=>b.setAttribute('aria-expanded',String(b===active)));
+  layout();
+ }
+ buttons.forEach(b=>{
+  b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&innerWidth>900)expand(b)});
+  b.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&active===b&&innerWidth>900)expand(null)});
+  b.addEventListener('click',()=>expand(active===b?null:b));
+  b.addEventListener('blur',()=>{if(active===b)expand(null)});
+ });
+ document.addEventListener('keydown',e=>{if(active&&e.key==='Escape')expand(null)});
+ document.addEventListener('pointerdown',e=>{if(active&&!active.contains(e.target))expand(null)});
+ document.fonts.ready.then(layout);
+ new MutationObserver(layout).observe(grid,{childList:true});
+ const size=new ResizeObserver(layout);
+ size.observe(grid.parentElement);size.observe(copy);
+})();
+</script>
 <script src="/assets/v2/founders.js" defer></script>
 <script src="/assets/v2/studio-icons.js" defer></script></body></html>
