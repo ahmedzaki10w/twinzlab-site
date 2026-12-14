@@ -57,7 +57,14 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 <style>
 
 /* ---- page-only layout kept from live /about/ (minus old founders + old values icon styles) ---- */
-.believe{padding:var(--space-feature) 0 var(--space-section)}
+.believe{position:relative;isolation:isolate;display:grid;align-items:center;min-height:clamp(470px,43vw,760px);padding:145px 0;margin:48px 0 var(--space-section)}
+.believe .statement .g{color:#ffdfc5}
+.dune-band{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.dune-band image{opacity:.37}
+.dune-band .specks{animation:dune-pulse 4.8s ease-in-out infinite alternate}
+@keyframes dune-pulse{from{opacity:.16}to{opacity:.94}}
+@media(prefers-reduced-motion:reduce){.dune-band .specks{animation:none;opacity:.72}}
+@media(max-width:700px){.believe{min-height:460px;margin-top:24px;padding:124px 0}.dune-band image{opacity:.34}}
 .mv{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-grid);border-top:1px solid var(--line);padding-top:56px}
 .mv .v{margin-top:var(--space-section)}
 /* Mission / Vision, Figma 258:12893 (updated): kicker, then a 116px icon beside the statement. */
@@ -362,7 +369,53 @@ html.reduce .founders-hero .chip-inner:hover{transform:none}
 
 
 
-<section class="believe"><div class="narrow c"><p class="statement" data-reveal>The world we inherit <span class="g">isn’t the world we have to leave behind.</span></p></div></section>
+<section class="believe"><div class="narrow c"><p class="statement" data-reveal>The world we inherit <span class="g">isn’t the world we have to leave behind.</span></p></div>
+<svg class="dune-band" aria-hidden="true" focusable="false">
+<defs><clipPath id="dune-edge"><path/></clipPath></defs>
+<g clip-path="url(#dune-edge)"><image href="/assets/v2/img/about-dunes.webp" width="100%" height="100%" preserveAspectRatio="xMinYMid slice"/><g class="dune-stars"></g></g>
+</svg>
+<script>
+(()=>{
+ const svg=document.querySelector('.dune-band'), edge=svg.querySelector('path'), stars=svg.querySelector('.dune-stars');
+ function shape(){
+  const w=svg.clientWidth,h=svg.clientHeight;
+  if(!w||!h)return;
+  const step=Math.max(9,Math.min(18,Math.round(w/82))), rows=Math.round(h/step), dy=h/rows;
+  let seed=127, rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+  let path='';
+  for(let i=0;i*step<w;i++){
+   const x=i*step,u=x/w;
+   const top=(.149+.066*(1-2*u)+.021*Math.sin(u*19)+.015*Math.sin(u*47)+.037*(rand()-.5))*rows;
+   const end=(.85+.062*(1-2*u)+.022*Math.sin(u*15+2)+.014*Math.cos(u*39)+.04*(rand()-.5))*rows;
+   const a=Math.ceil(top+1),b=Math.floor(end-1);
+   path+='M'+x+' '+a*dy+'h'+(step+.1)+'v'+(b-a)*dy+'h-'+(step+.1)+'Z';
+   for(const side of [-1,1])for(let n=0;n<6;n++){
+    const j=side<0?a-1-n:b+n, depth=side<0?j+.5-top:end-j-.5;
+    const r=step*Math.min(.76,.49+.16*depth+.33*(rand()-.5));
+    if(r<.07*step||rand()<Math.max(0,-depth*.14))continue;
+    const cx=x+step/2,cy=(j+.5)*dy;
+    path+='M'+(cx-r)+' '+cy+'a'+r+' '+r+' 0 1 1 '+2*r+' 0a'+r+' '+r+' 0 1 1 '+(-2*r)+' 0Z';
+   }
+  }
+  edge.setAttribute('d',path);
+  const safe=svg.parentNode.querySelector('.statement').offsetHeight/2+14;
+  const groups=Array(6).fill(''), pitch=w<700?8:12;
+  for(const [u,v] of [[.08,.38],[.27,.28],[.72,.23],[.88,.32],[.17,.77],[.6,.75],[.91,.65]]){
+   for(let i=-8;i<=8;i++)for(let j=-2;j<=2;j++){
+    if(rand()>.74-.006*i*i-.1*j*j)continue;
+    const x=u*w+i*pitch,y=v*h-i*pitch*.43+j*pitch*.78;
+    if(Math.abs(x-w/2)<Math.min(415,w*.49)&&Math.abs(y-h/2)<safe)continue;
+    const c=rand(),fill=c<.13?'#c1d9ff':c<.38?'#ffbf86':c<.7?'#ffecd5':'#fffaf2';
+    groups[Math.floor(rand()*6)]+='<ellipse cx="'+x+'" cy="'+y+'" rx="'+(.85+rand()*1.35)+'" ry="'+(.65+rand()*.82)+'" fill="'+fill+'"/>';
+   }
+  }
+  stars.innerHTML=groups.map((dots,i)=>'<g class="specks" style="animation-delay:-'+i*1.6+'s">'+dots+'</g>').join('');
+ }
+ new ResizeObserver(shape).observe(svg);
+ new ResizeObserver(shape).observe(svg.parentNode.querySelector('.statement'));
+})();
+</script>
+</section>
 
 <section style="padding-top:0"><div class="wrap"><div class="mv" data-sicon-group>
  <div class="mvc" data-sicon-host><p class="kicker">Mission</p><div class="mvrow"><svg class="mvic" data-sicon="mission" id="icon-mission" viewBox="0 0 116 116" width="116" height="116" aria-hidden="true" focusable="false"></svg><p class="big" data-reveal>We build digital products that solve problems people have learned to live with. We own what we build, listen to the people who use it, and keep making it better long after launch.</p></div></div>
