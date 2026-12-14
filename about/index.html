@@ -755,6 +755,7 @@ resize();
   list.style.setProperty('--rise',rise+'px');
   list.style.setProperty('--zoom',1+rise/72);
   const field=grid.getBoundingClientRect(),scale=field.width/1280;
+  const bounds=grid.parentElement.getBoundingClientRect();
   const clips=[];
   if(!mobile){
    const text=copy.getBoundingClientRect();
@@ -776,6 +777,12 @@ resize();
    }
    const x=field.left+(parseFloat(dot.style.left)+6)*scale;
    const y=field.top+(parseFloat(dot.style.top)+6)*scale;
+   // Suppress a whole circle before any part reaches the crop or copy.
+   const radius=5*scale+.5;
+   const inset=mobile?radius+hash*11:radius;
+   const outside=x<bounds.left+inset||x>bounds.right-inset||
+     y<bounds.top+inset+(mobile?10:0)||y>bounds.bottom-inset;
+   dot.style.visibility=outside?'hidden':'';
    const quiet=clips.some(([l,t,r,b])=>x>l&&x<r&&y>t&&y<b);
    if(quiet===dot.classList.contains('quiet'))continue;
    if(quiet&&origin){
