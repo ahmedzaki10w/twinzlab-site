@@ -55,16 +55,15 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 </script>
 <style>
 .hero{padding:var(--space-hero) 0 0;text-align:left}
-.hero-top{display:grid;grid-template-columns:1.25fr .75fr;gap:var(--space-grid);align-items:end}
-.hero h1{font-size:var(--type-page);max-width:none;line-height:1.08}
-.lede{font:400 var(--type-lead)/1.5 'Inter Tight';color:var(--mute);max-width:36ch;padding-bottom:8px}
+.hero-top{display:grid;grid-template-columns:1.25fr .75fr;gap:var(--space-grid);align-items:center}
+.hero h1{max-width:none;margin:0;color:#fff}
+.lede{font:400 var(--type-lead)/1.5 'Inter Tight';color:var(--mute);max-width:36ch}
 .worldmap-wrap{margin-top:var(--space-heading);display:flex;justify-content:center;max-width:100%}
 .worldmap{position:relative;width:1320px;height:408px;max-width:100%}
 .worldmap canvas{display:block;width:1320px;height:408px;max-width:100%}
-.map-chip{position:absolute;display:inline-flex;align-items:stretch;border-radius:var(--radius-control);overflow:hidden;z-index:2;pointer-events:none;opacity:0;white-space:nowrap}
-.map-chip-sq{width:34px;flex:none;background:var(--peach);display:flex;align-items:center;justify-content:center}
-.map-chip-dot{width:8px;height:8px;background:var(--bg);border-radius:50%}
-.map-chip-txt{background:var(--cream);color:var(--bg);font:400 var(--type-small)/1.45 'Inter Tight';padding:9px 12px 9px 11px}
+.map-chip{position:absolute;display:inline-flex;align-items:center;gap:12px;padding:8px 12px;color:#fff;border:1px solid currentColor;border-radius:var(--radius-control);z-index:2;pointer-events:none;opacity:0;white-space:nowrap}
+.map-chip-dot{width:8px;height:8px;flex:none;background:currentColor;border-radius:50%}
+.map-chip-txt.small{color:inherit}
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-grid);align-items:start;margin-top:var(--space-compact);padding-bottom:var(--space-compact)}
 .contact-aside{display:flex;flex-direction:column;align-items:flex-start;max-width:28rem;min-width:0}
 .contact-aside .kicker{margin-bottom:14px}
@@ -93,10 +92,9 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
   .hero-top{grid-template-columns:1fr;gap:0;align-items:start}
   .lede{margin-top:var(--space-copy);padding-bottom:0;max-width:none}
   .worldmap-wrap{padding:0 20px;width:100%;box-sizing:border-box}
-  .map-chip{max-width:calc(100% - 16px)}
-  .map-chip-sq{width:28px}
+  .map-chip{max-width:calc(100% - 16px);padding:7px 10px;gap:10px}
   .map-chip-dot{width:7px;height:7px}
-  .map-chip-txt{padding:8px 10px 8px 9px;white-space:normal;text-wrap:balance;}
+  .map-chip-txt{white-space:normal;text-wrap:balance;}
   .contact-grid{grid-template-columns:1fr;gap:var(--space-heading)}
   .contact-aside{max-width:none}
   .chips{gap:8px}
@@ -124,8 +122,8 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
   <div class="worldmap" role="img" aria-label="Dotted world map. TwinzLab is based in Wrocław, Poland, and works worldwide.">
    <canvas width="1320" height="408"></canvas>
    <div class="map-chip">
-    <span class="map-chip-sq"><span class="map-chip-dot"></span></span>
-    <span class="map-chip-txt">Based in Wrocław, working worldwide.</span>
+    <span class="map-chip-txt small">Based in Wrocław, working worldwide.</span>
+    <span class="map-chip-dot" aria-hidden="true"></span>
    </div>
   </div>
  </div>
