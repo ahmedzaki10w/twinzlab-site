@@ -153,10 +153,10 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 /* ---- Founders pixel-grid hero (scoped). The following statement supplies the bottom gap. ---- */
 .founders-hero{padding:var(--space-hero) 0 0}
 .founders-hero .panel{
-  --block:var(--cream);
+  --block:rgba(var(--cream-rgb),.38);
   --ink:var(--cream);
-  --muted:var(--dim);
-  --role:rgba(var(--cream-rgb),.72);
+  --muted:var(--mute);
+  --role:var(--dim);
   position:relative;
   overflow:hidden;
   color:var(--ink);
@@ -243,15 +243,15 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 .founders-hero .chip-text{text-transform:none;letter-spacing:normal}
 .founders-hero .chip .name{
   font:400 var(--type-card)/1.2 'Inter Tight',sans-serif;
-  letter-spacing:-.02em;
+  letter-spacing:-.01em;
   color:var(--ink);
   text-transform:none;
   white-space:nowrap;
 }
 .founders-hero .chip .role{
   margin-top:4px;
-  font:400 var(--type-caption)/1.4 'Inter Tight',sans-serif;
-  letter-spacing:.02em;
+  font:400 var(--type-small)/1.45 'Inter Tight',sans-serif;
+  letter-spacing:0;
   color:var(--role);
 }
 .founders-hero .grid-clip{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none;}
@@ -274,7 +274,7 @@ html.reduce .founders-hero .chip-inner:hover{transform:none}
     max-width:none;
     z-index:2;
   }
-  .founders-hero .copy h1{letter-spacing:-.03em;}
+  
   .founders-hero .copy .intro{max-width:none;}
   .founders-hero .grid-clip{
     position:relative;
@@ -305,19 +305,19 @@ html.reduce .founders-hero .chip-inner:hover{transform:none}
 .founders-hero .portrait:focus-visible{outline:2px solid white;outline-offset:4px}
 .founders-hero .portrait[aria-expanded=true]{cursor:zoom-out}
 .founders-hero .portrait img{
-  transform-origin:bottom right;transition:transform 370ms var(--ease-out) 65ms;
+  transform-origin:bottom right;transition:transform 600ms cubic-bezier(.36,0,.18,1) 45ms;
 }
 .founders-hero .portrait[aria-expanded=true] img{transform:scale(var(--zoom))}
-.founders-hero .chip-inner{transition:translate 370ms var(--ease-out) 65ms}
+.founders-hero .chip-inner{transition:translate 600ms cubic-bezier(.36,0,.18,1) 45ms}
 .founders-hero .lift .chip:first-child .chip-inner{translate:0 calc(0px - var(--rise))}
-.founders-hero .cell{transition:background-color 170ms ease 250ms,scale 200ms ease 250ms}
-.founders-hero .cell.quiet{background-color:transparent;scale:.12;transition-delay:0s}
+.founders-hero .cell{transition:background-color 280ms ease,scale 320ms cubic-bezier(.2,.7,.25,1);transition-delay:var(--return,0ms)}
+.founders-hero .cell.quiet{background-color:transparent;scale:0;transition-duration:230ms;transition-delay:var(--depart,0ms)}
 @media(max-width:900px){
  .founders-hero .portrait img{transform-origin:bottom left}
  .founders-hero .portrait[aria-expanded=true] img{transform:none}
  .founders-hero .chip-inner{flex-wrap:wrap}
  .founders-hero .chip-text{flex:1;min-width:120px}
- .founders-hero .portrait,.founders-hero .portrait img{transition:width 300ms var(--ease-out),height 300ms var(--ease-out)}
+ .founders-hero .portrait,.founders-hero .portrait img{transition:width 450ms cubic-bezier(.36,0,.18,1),height 450ms cubic-bezier(.36,0,.18,1)}
  .founders-hero .portrait[aria-expanded=true],.founders-hero .portrait[aria-expanded=true] img{width:min(180px,46vw);height:min(180px,46vw)}
  .founders-hero .lift .chip:first-child .chip-inner{translate:none}
 }
@@ -766,10 +766,26 @@ resize();
     if(grow)clips.push([b.left-grow-22,b.top-grow-22,b.left+94,b.bottom+18]);
    });
   }
+  const origin=active?.closest('.chip').getBoundingClientRect();
+  const palette=['#ffbf86','#ffecd5','#fffaf2','#c1d9ff','#de8644'];
   for(const dot of grid.children){
+   const col=parseFloat(dot.style.left),row=parseFloat(dot.style.top);
+   const hash=Math.abs(Math.sin(col*12.9898+row*78.233)*43758.5453)%1;
+   if(hash<.065&&!dot.style.getPropertyValue('--block')){
+    dot.style.setProperty('--block',palette[Math.floor(hash/.013)]);
+   }
    const x=field.left+(parseFloat(dot.style.left)+6)*scale;
    const y=field.top+(parseFloat(dot.style.top)+6)*scale;
-   dot.classList.toggle('quiet',clips.some(([l,t,r,b])=>x>l&&x<r&&y>t&&y<b));
+   const quiet=clips.some(([l,t,r,b])=>x>l&&x<r&&y>t&&y<b);
+   if(quiet===dot.classList.contains('quiet'))continue;
+   if(quiet&&origin){
+    // Start near the thumbnail, then ripple toward the photo's new edges.
+    const distance=Math.max(0,origin.left-x,origin.top-y-(x>origin.left+72?100:0));
+    const delay=Math.round(175*Math.min(1,distance/Math.max(1,rise))+hash*48);
+    dot.style.setProperty('--depart',delay+'ms');
+    dot.style.setProperty('--return',(445-delay)+'ms');
+   }
+   dot.classList.toggle('quiet',quiet);
   }
  }
  function expand(button){
