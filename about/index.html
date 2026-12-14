@@ -57,14 +57,16 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 <style>
 
 /* ---- page-only layout kept from live /about/ (minus old founders + old values icon styles) ---- */
-.believe{position:relative;isolation:isolate;display:grid;align-items:center;min-height:clamp(470px,43vw,760px);padding:145px 0;margin:48px 0 var(--space-section)}
+.believe{position:relative;isolation:isolate;display:grid;align-items:center;width:min(1440px,100% - 2 * var(--w));min-height:clamp(490px,46vw,760px);padding:170px 0;margin:64px auto var(--space-section)}
 .believe .statement .g{color:#ffdfc5}
+.believe .narrow{width:100%;max-width:min(720px,59%);padding:0}
 .dune-band{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .dune-band image{opacity:.37}
 .dune-band .specks{animation:dune-pulse 4.8s ease-in-out infinite alternate}
 @keyframes dune-pulse{from{opacity:.16}to{opacity:.94}}
 @media(prefers-reduced-motion:reduce){.dune-band .specks{animation:none;opacity:.72}}
-@media(max-width:700px){.believe{min-height:460px;margin-top:24px;padding:124px 0}.dune-band image{opacity:.34}}
+@media(max-width:1000px){.believe{min-height:500px;margin-top:40px;padding:166px 0}.believe .narrow{max-width:min(88%,620px)}}
+@media(max-width:700px){.believe{margin-top:24px}.dune-band image{opacity:.34}}
 .mv{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-grid);border-top:1px solid var(--line);padding-top:56px}
 .mv .v{margin-top:var(--space-section)}
 /* Mission / Vision, Figma 258:12893 (updated): kicker, then a 116px icon beside the statement. */
@@ -380,27 +382,36 @@ html.reduce .founders-hero .chip-inner:hover{transform:none}
  function shape(){
   const w=svg.clientWidth,h=svg.clientHeight;
   if(!w||!h)return;
-  const step=Math.max(9,Math.min(18,Math.round(w/82))), rows=Math.round(h/step), dy=h/rows;
+  const compact=matchMedia('(max-width:1000px)').matches;
   let seed=127, rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
-  let path='';
-  for(let i=0;i*step<w;i++){
-   const x=i*step,u=x/w;
-   const top=(.149+.066*(1-2*u)+.021*Math.sin(u*19)+.015*Math.sin(u*47)+.037*(rand()-.5))*rows;
-   const end=(.85+.062*(1-2*u)+.022*Math.sin(u*15+2)+.014*Math.cos(u*39)+.04*(rand()-.5))*rows;
-   const a=Math.ceil(top+1),b=Math.floor(end-1);
-   path+='M'+x+' '+a*dy+'h'+(step+.1)+'v'+(b-a)*dy+'h-'+(step+.1)+'Z';
-   for(const side of [-1,1])for(let n=0;n<6;n++){
-    const j=side<0?a-1-n:b+n, depth=side<0?j+.5-top:end-j-.5;
-    const r=step*Math.min(.76,.49+.16*depth+.33*(rand()-.5));
-    if(r<.07*step||rand()<Math.max(0,-depth*.14))continue;
-    const cx=x+step/2,cy=(j+.5)*dy;
-    path+='M'+(cx-r)+' '+cy+'a'+r+' '+r+' 0 1 1 '+2*r+' 0a'+r+' '+r+' 0 1 1 '+(-2*r)+' 0Z';
-   }
-  }
+  // Clockwise outlines. Keep a broad uninterrupted area behind the statement.
+  const outline=compact?[
+   [0,140],[80,140],[80,100],[15,100],[15,20],[111,20],[111,110],
+   [218,110],[218,54],[295,54],[295,0],[360,0],[360,100],[250,100],[250,140],
+   [380,140],[380,360],[318,360],[318,396],[380,396],[380,468],[275,468],[275,400],
+   [218,400],[218,356],[185,356],[185,448],[120,448],[120,500],[54,500],[54,412],
+   [142,412],[142,370],[0,370]
+  ]:[
+   [0,154],[69,154],[69,185],[101,185],[101,59],[240,59],[240,0],
+   [333,0],[333,66],[472,66],[472,143],[634,143],[634,92],[781,92],[781,34],
+   [851,34],[851,165],[954,165],[954,112],[1024,112],[1024,42],[1104,42],[1104,97],
+   [1200,97],[1200,283],[1122,283],[1122,347],[995,347],[995,282],[1070,282],[1070,161],[1019,161],[1019,219],[967,219],[967,390],[1005,390],[1005,456],[865,456],
+   [865,517],[746,517],[746,430],[579,430],[579,527],[640,527],[640,600],[536,600],
+   [536,560],[377,560],[377,489],[307,489],[307,450],[493,450],[493,408],[196,408],[196,337],[109,337],
+   [109,380],[159,380],[159,461],[65,461],[65,405],[30,405],[30,285],[185,285],
+   [185,182],[278,182],[278,109],[156,109],[156,224],[0,224]
+  ];
+  const pts=outline.map(([x,y])=>[x*w/(compact?380:1200),y*h/(compact?500:600)]);
+  const corners=pts.map(([x,y],i)=>{
+   const [px,py]=pts[(i+pts.length-1)%pts.length], [nx,ny]=pts[(i+1)%pts.length];
+   const r=Math.min(compact?42:54,Math.hypot(px-x,py-y)/2,Math.hypot(nx-x,ny-y)/2);
+   return [x+r*Math.sign(px-x),y+r*Math.sign(py-y),r,(x-px)*(ny-y)>(y-py)*(nx-x)?1:0,x+r*Math.sign(nx-x),y+r*Math.sign(ny-y)];
+  });
+  const path=corners.map(([x,y,r,s,a,b],i)=>(i?'L':'M')+x+' '+y+'A'+r+' '+r+' 0 0 '+s+' '+a+' '+b).join('')+'Z';
   edge.setAttribute('d',path);
   const safe=svg.parentNode.querySelector('.statement').offsetHeight/2+14;
   const groups=Array(6).fill(''), pitch=w<700?8:12;
-  for(const [u,v] of [[.08,.38],[.27,.28],[.72,.23],[.88,.32],[.17,.77],[.6,.75],[.91,.65]]){
+  for(const [u,v] of (compact?[[.18,.19],[.62,.24],[.85,.13],[.28,.79],[.78,.82]]:[[.12,.24],[.33,.24],[.72,.22],[.935,.34],[.10,.66],[.43,.79],[.78,.74]])){
    for(let i=-8;i<=8;i++)for(let j=-2;j<=2;j++){
     if(rand()>.74-.006*i*i-.1*j*j)continue;
     const x=u*w+i*pitch,y=v*h-i*pitch*.43+j*pitch*.78;
