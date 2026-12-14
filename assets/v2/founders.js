@@ -5,10 +5,6 @@
   const PAD = (CELL - TILE) / 2;
   const POP_WINDOW = 1400; // shuffled delays spread across ~1.4s
   const CELL_POP = 220;    // quick fade + scale per tile
-  const HEAD_START = 0;
-  const HEAD_DUR = 480;
-  const INTRO_START = 80;
-  const INTRO_DUR = 480;
   const CHIP0_START = 1380;
   const CHIP1_START = 1520;
   const CHIP_DUR = 520;
@@ -19,9 +15,6 @@
 
   const panel = document.getElementById("panel");
   const gridEl = document.getElementById("grid");
-  const copy = document.querySelector(".copy");
-  const heading = copy.querySelector("h1");
-  const intro = copy.querySelector(".intro");
   const chips = Array.from(document.querySelectorAll(".chip"));
   const reduce = document.documentElement.classList.contains("reduce");
 
@@ -148,12 +141,6 @@
       const s = 0.45 + 0.55 * t;
       cellNodes[i].style.transform = t <= 0 ? "scale(0.45)" : t >= 1 ? "none" : "scale(" + s + ")";
     }
-    const ht = EASE_OUT(clamp01((ms - HEAD_START) / HEAD_DUR));
-    heading.style.opacity = ht;
-    heading.style.transform = "translateY(" + ((1 - ht) * 14) + "px)";
-    const it = EASE_OUT(clamp01((ms - INTRO_START) / INTRO_DUR));
-    intro.style.opacity = it;
-    intro.style.transform = "translateY(" + ((1 - it) * 12) + "px)";
     chips.forEach((el, i) => {
       const startAt = i === 0 ? CHIP0_START : CHIP1_START;
       const t = EASE_OUT(clamp01((ms - startAt) / CHIP_DUR));

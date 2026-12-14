@@ -1,25 +1,16 @@
-/* TwinzLab contact map — square pixel world, subtle peach waves, Wroclaw mark. */
+/* TwinzLab contact map — round dot world, staggered accents, Wroclaw mark. */
 (function () {
-  const PEACH = [0xea, 0xab, 0x78];
-  const BLUE = [0xc1, 0xd9, 0xff];
-  const GREY = [0x5a, 0x53, 0x4c]; /* slightly dimmer warm grey */
-  const OCEAN = [0x32, 0x2b, 0x24];
+  const PALETTE = ['#ffbf86','#ffecd5','#fffaf2','#c1d9ff','#de8644'];
+  function circle(ctx,x,y,r) {
+    ctx.beginPath();
+    ctx.arc(x,y,r,0,Math.PI*2);
+    ctx.fill();
+  }
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function lerp(a, b, t) { return a + (b - a) * t; }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
-  function mixC(a, b, t) {
-    return [
-      Math.round(lerp(a[0], b[0], t)),
-      Math.round(lerp(a[1], b[1], t)),
-      Math.round(lerp(a[2], b[2], t)),
-    ];
-  }
-  function rgb(c, a) {
-    return a == null ? `rgb(${c[0]},${c[1]},${c[2]})` : `rgba(${c[0]},${c[1]},${c[2]},${a})`;
-  }
   function hash(c, r, s) {
     let n = (c * 73856093) ^ (r * 19349663) ^ (s * 83492791);
     n = Math.imul(n ^ (n >>> 16), 0x45d9f3b);
@@ -47,29 +38,23 @@
     return easeOut(clamp((t - delay) / 0.38, 0, 1));
   }
 
-  function accentOf(cell) {
-    return hash(cell.c, cell.r, 3) < 0.11 ? BLUE : PEACH;
-  }
-
   function pickLayout(available, data) {
     const cols = data.cols;
     const rows = data.rows;
     if (available >= 1320) {
-      return { col0: 0, col1: cols, cell: 12, tile: 9, gap: 3 };
+      return { col0: 0, col1: cols, cell: 12 };
     }
     /* Mobile / narrow: crop to Europe–Africa–Asia–Australia, integer cells. */
     if (available < 700) {
       const col0 = 50; /* ~16°W, west Africa / Iberia */
       const col1 = 108; /* ~170°E, Japan / Australia / NZ */
       const n = col1 - col0;
-      const cell = Math.max(4, Math.floor(available / n));
-      const tile = Math.max(3, cell - 1);
-      return { col0, col1, cell, tile, gap: cell - tile };
+      const cell = available / n;
+      return { col0, col1, cell };
     }
     /* Mid widths: full world, largest integer cell that fits. */
     const cell = Math.max(6, Math.floor(available / cols));
-    const tile = Math.max(4, cell - Math.round(cell / 4));
-    return { col0: 0, col1: cols, cell, tile, gap: cell - tile };
+    return { col0: 0, col1: cols, cell };
   }
 
   window.TwinzMap = {
@@ -84,36 +69,21 @@
       const chip = root.querySelector(".map-chip");
       const wrap = root.parentElement || root;
 
-      let layout, ocean, cssW, cssH, dpr;
+      let layout, cssW, cssH, dpr;
       let start = performance.now();
       let frozen = null;
 
       function availableWidth() {
         const w = wrap.clientWidth || root.clientWidth || window.innerWidth;
-        return Math.max(200, Math.floor(w));
+        return Math.max(200, Math.floor(w - parseFloat(getComputedStyle(wrap).paddingLeft) - parseFloat(getComputedStyle(wrap).paddingRight)));
       }
 
-      function rebuildOcean() {
-        ocean = document.createElement("canvas");
-        ocean.width = canvas.width;
-        ocean.height = canvas.height;
-        const octx = ocean.getContext("2d");
-        octx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        octx.fillStyle = rgb(OCEAN, 0.7);
-        const landSet = new Set(land.map((c) => c.c + "," + c.r));
-        const { col0, col1, cell } = layout;
-        const dot = cell >= 8 ? 2 : cell >= 6 ? 1.5 : 1;
-        for (let r = 0; r < rows; r++) {
-          for (let c = col0; c < col1; c++) {
-            if (landSet.has(c + "," + r)) continue;
-            if (hash(c, r, 4) < 0.18) continue;
-            const x = (c - col0) * cell + cell / 2;
-            const y = r * cell + cell / 2;
-            octx.fillRect(x - dot / 2, y - dot / 2, dot, dot);
-          }
-        }
-      }
-
+      const base = 'rgba(239,230,220,.38)';
+      const dots = land.map(({c,r}) => ({
+        c,r,accent: PALETTE[Math.floor(hash(c,r,3)*PALETTE.length)],
+        highlighted: hash(c,r,5)<.065 && Math.hypot(c-wroclaw.c,r-wroclaw.r)>2
+      }));
+      let label;
       function placeChip() {
         if (!chip) return;
         const { col0, col1, cell } = layout;
@@ -135,6 +105,7 @@
           if (top < 8) top = 8;
           if (top + ch > cssH - 8) top = cssH - 8 - ch;
         }
+        label={left:Math.round(left),top:Math.round(top),cw,ch};
         chip.style.left = Math.round(left) + "px";
         chip.style.top = Math.round(top) + "px";
       }
@@ -153,7 +124,7 @@
         canvas.height = Math.round(cssH * dpr);
         const ctx = canvas.getContext("2d");
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        rebuildOcean();
+        placeChip();
         requestAnimationFrame(placeChip);
         return ctx;
       }
@@ -163,29 +134,34 @@
       function render(t) {
         const motion = reduced || t < 0;
         const time = motion ? 99 : t;
-        const { col0, col1, cell, tile, gap } = layout;
+        const { col0, col1, cell } = layout;
         const nCols = col1 - col0;
         const markX = (wroclaw.c - col0) * cell + cell / 2;
         const markY = wroclaw.r * cell + cell / 2;
 
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, cssW, cssH);
-        if (ocean) ctx.drawImage(ocean, 0, 0, cssW, cssH);
+        const radius = cell * 5 / 16;
 
-        for (const cellData of land) {
+        for (const cellData of dots) {
           if (cellData.c < col0 || cellData.c >= col1) continue;
           const isWr = cellData.c === wroclaw.c && cellData.r === wroclaw.r;
           const rev = motion ? 1 : revealOf(cellData, time, col0, nCols, rows);
           if (rev <= 0) continue;
           if (isWr) continue;
-          const x = (cellData.c - col0) * cell + gap / 2;
-          const y = cellData.r * cell + gap / 2;
-          const lit = motion ? 0 : lightOf(cellData, time);
-          const grey = mixC([0, 0, 0], GREY, cellData.t);
-          const col = mixC(grey, accentOf(cellData), lit);
-          ctx.globalAlpha = rev;
-          ctx.fillStyle = rgb(col);
-          ctx.fillRect(x, y, tile, tile);
+          const x = (cellData.c-col0+.5)*cell;
+          const y = (cellData.r+.5)*cell;
+          const pad=radius+cell*.4;
+          if(label && x>label.left-pad && x<label.left+label.cw+pad &&
+             y>label.top-pad && y<label.top+label.ch+pad) continue;
+          ctx.fillStyle=cellData.highlighted?cellData.accent:base;
+          ctx.globalAlpha=rev;
+          circle(ctx,x,y,radius*(.45+.55*rev));
+          if(!motion && cellData.highlighted) {
+            ctx.globalAlpha=rev*lightOf(cellData,time)*.8;
+            ctx.fillStyle='#fffaf2';
+            circle(ctx,x,y,radius);
+          }
         }
         ctx.globalAlpha = 1;
 
@@ -193,18 +169,9 @@
           const wrRev = motion ? 1 : revealOf({ c: wroclaw.c, r: wroclaw.r }, time, col0, nCols, rows);
           if (wrRev > 0) {
             const pulse = motion ? 1 : 0.62 + 0.38 * (0.5 + 0.5 * Math.sin((time * Math.PI * 2) / 2.4));
-            const x = (wroclaw.c - col0) * cell + gap / 2;
-            const y = wroclaw.r * cell + gap / 2;
-            const glowR = (cell >= 10 ? 16 : 11) + (cell >= 10 ? 7 : 5) * pulse;
-            const g = ctx.createRadialGradient(markX, markY, 2, markX, markY, glowR);
-            g.addColorStop(0, rgb(PEACH, 0.55 * pulse * wrRev));
-            g.addColorStop(0.45, rgb(PEACH, 0.18 * pulse * wrRev));
-            g.addColorStop(1, rgb(PEACH, 0));
-            ctx.fillStyle = g;
-            ctx.fillRect(markX - glowR, markY - glowR, glowR * 2, glowR * 2);
-            ctx.globalAlpha = wrRev;
-            ctx.fillStyle = rgb(mixC(mixC(GREY, PEACH, 0.55), PEACH, pulse));
-            ctx.fillRect(x, y, tile, tile);
+            ctx.globalAlpha=wrRev;
+            ctx.fillStyle='#eaab78';
+            circle(ctx,markX,markY,cell*(.37+.1*pulse));
             ctx.globalAlpha = 1;
           }
         }
@@ -237,7 +204,7 @@
         if (hiddenAt) start += performance.now() - hiddenAt;
         hiddenAt = 0;
         visible = true;
-        if (!reduced && frozen == null && !looping) requestAnimationFrame(loop);
+        if (!reduced && frozen == null && !looping) { looping=true; requestAnimationFrame(loop); }
       }).observe(root);
 
       window.__mapRender = function (t) {
@@ -266,7 +233,7 @@
       });
 
       if (reduced) render(99);
-      requestAnimationFrame(placeChip);
+      if(document.fonts) document.fonts.ready.then(window.__mapRelayout);
 
       return { render, data };
     },
