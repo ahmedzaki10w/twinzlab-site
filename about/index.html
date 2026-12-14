@@ -153,18 +153,14 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 /* ---- Founders pixel-grid hero (scoped). The following statement supplies the bottom gap. ---- */
 .founders-hero{padding:var(--space-hero) 0 0}
 .founders-hero .panel{
-  --panel:var(--surface);
   --block:var(--cream);
   --ink:var(--cream);
   --muted:var(--dim);
   --role:rgba(var(--cream-rgb),.72);
   position:relative;
-  background:var(--page-grain) repeat var(--panel);
-  border-radius:var(--radius-feature);
   overflow:hidden;
   color:var(--ink);
   aspect-ratio:1280/640;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.10);
 }
 .founders-hero .grid{
   position:absolute;
