@@ -83,7 +83,14 @@
         c,r,accent: PALETTE[Math.floor(hash(c,r,3)*PALETTE.length)],
         highlighted: hash(c,r,5)<.065 && Math.hypot(c-wroclaw.c,r-wroclaw.r)>2
       }));
-      let label;
+      let label, settled=false;
+      const accents=dots.filter(d=>d.highlighted);
+      // Clear only the physical pixels inside this grid cell, including at fractional DPR.
+      function erase(x,y,pitch){
+        const left=Math.round((x-pitch/2)*dpr), top=Math.round((y-pitch/2)*dpr);
+        ctx.clearRect(left/dpr,top/dpr,(Math.round((x+pitch/2)*dpr)-left)/dpr,
+          (Math.round((y+pitch/2)*dpr)-top)/dpr);
+      }
       function placeChip() {
         if (!chip) return;
         const { col0, col1, cell } = layout;
@@ -111,6 +118,7 @@
       }
 
       function applyLayout() {
+        settled=false;
         layout = pickLayout(availableWidth(), data);
         const { col0, col1, cell } = layout;
         cssW = (col1 - col0) * cell;
@@ -125,7 +133,7 @@
         const ctx = canvas.getContext("2d");
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         placeChip();
-        requestAnimationFrame(placeChip);
+
         return ctx;
       }
 
@@ -140,10 +148,13 @@
         const markY = wroclaw.r * cell + cell / 2;
 
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.clearRect(0, 0, cssW, cssH);
+        // Once the last dot has appeared, retain the static map on the canvas.
+        const updateOnly=settled && !motion && time>=1.35;
+        settled=!motion && time>=1.35;
+        if(!updateOnly)ctx.clearRect(0, 0, cssW, cssH);
         const radius = cell * 5 / 16;
 
-        for (const cellData of dots) {
+        for (const cellData of (updateOnly ? accents : dots)) {
           if (cellData.c < col0 || cellData.c >= col1) continue;
           const isWr = cellData.c === wroclaw.c && cellData.r === wroclaw.r;
           const rev = motion ? 1 : revealOf(cellData, time, col0, nCols, rows);
@@ -154,6 +165,7 @@
           const pad=radius+cell*.4;
           if(label && x>label.left-pad && x<label.left+label.cw+pad &&
              y>label.top-pad && y<label.top+label.ch+pad) continue;
+          if(updateOnly)erase(x,y,cell);
           ctx.fillStyle=cellData.highlighted?cellData.accent:base;
           ctx.globalAlpha=rev;
           circle(ctx,x,y,radius*(.45+.55*rev));
@@ -169,6 +181,7 @@
           const wrRev = motion ? 1 : revealOf({ c: wroclaw.c, r: wroclaw.r }, time, col0, nCols, rows);
           if (wrRev > 0) {
             const pulse = motion ? 1 : 0.62 + 0.38 * (0.5 + 0.5 * Math.sin((time * Math.PI * 2) / 2.4));
+            if(updateOnly)erase(markX,markY,cell);
             ctx.globalAlpha=wrRev;
             ctx.fillStyle='#eaab78';
             circle(ctx,markX,markY,cell*(.37+.1*pulse));
@@ -176,19 +189,22 @@
           }
         }
 
-        if (chip) {
+        if (chip && !updateOnly) {
           const chipT = motion ? 1 : easeOut(clamp((time - 0.7) / 0.45, 0, 1));
           chip.style.opacity = String(chipT);
         }
       }
 
-      let visible = true;
+      let visible = false;
       let hiddenAt = 0;
-      let looping = false;
+      let looping = false, lastPaint=-Infinity;
       function loop(now) {
         looping = false;
         if (frozen != null || !visible) return;
-        render((now - start) / 1000);
+        if(!settled || now-lastPaint>=32){
+          render((now-start)/1000);
+          lastPaint=now;
+        }
         if (!reduced) {
           looping = true;
           requestAnimationFrame(loop);
@@ -215,7 +231,7 @@
       window.__mapResume = function () {
         frozen = null;
         start = performance.now();
-        if (!reduced) requestAnimationFrame(loop);
+        if (!reduced && visible && !looping) {looping=true;requestAnimationFrame(loop);}
       };
       window.__mapRelayout = function () {
         ctx = applyLayout();

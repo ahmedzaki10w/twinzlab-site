@@ -171,14 +171,6 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
   z-index:0;
   transform-origin:0 0;
 }
-.founders-hero .cell{
-  position:absolute;
-  width:10px;height:10px;margin:1px;border-radius:50%;
-  background:var(--block);
-  opacity:0;
-  transform-origin:50% 50%;
-  will-change:opacity,transform;
-}
 .founders-hero .copy{
   position:absolute;
   z-index:2;
@@ -256,7 +248,6 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 }
 .founders-hero .grid-clip{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none;}
 @media (prefers-reduced-motion:reduce){.founders-hero .chip-inner{transition:none}.founders-hero .chip-inner:hover{transform:none}}
-html.reduce .founders-hero .cell{opacity:1}
 html.reduce .founders-hero .chip{opacity:1;transform:none}
 html.reduce .founders-hero .chip-inner:hover{transform:none}
 @media (max-width:900px){
@@ -310,8 +301,6 @@ html.reduce .founders-hero .chip-inner:hover{transform:none}
 .founders-hero .portrait[aria-expanded=true] img{transform:scale(var(--zoom))}
 .founders-hero .chip-inner{transition:translate 600ms cubic-bezier(.36,0,.18,1) 45ms}
 .founders-hero .lift .chip:first-child .chip-inner{translate:0 calc(0px - var(--rise))}
-.founders-hero .cell{transition:background-color 280ms ease,scale 320ms cubic-bezier(.2,.7,.25,1);transition-delay:var(--return,0ms)}
-.founders-hero .cell.quiet{background-color:transparent;scale:0;transition-duration:230ms;transition-delay:var(--depart,0ms)}
 @media(max-width:900px){
  .founders-hero .portrait img{transform-origin:bottom left}
  .founders-hero .portrait[aria-expanded=true] img{transform:none}
@@ -322,7 +311,7 @@ html.reduce .founders-hero .chip-inner:hover{transform:none}
  .founders-hero .lift .chip:first-child .chip-inner{translate:none}
 }
 @media(prefers-reduced-motion:reduce){
- .founders-hero :is(.portrait,.portrait img,.chip-inner,.cell){transition:none!important}
+ .founders-hero :is(.portrait,.portrait img,.chip-inner){transition:none!important}
 }
 /* ---- Values, Figma 258:13822: 3 x 400 grid, title-case labels, 116px dot icons, Inter Tight body ---- */
 
@@ -368,7 +357,7 @@ html.reduce .founders-hero .chip-inner:hover{transform:none}
         <p class="intro" data-reveal data-reveal-delay="150">Founded by twin brothers Ahmed Zaki and Elmodather Zaki. We build our own apps and welcome people who want to build with us.</p>
       </div>
       <div class="grid-clip">
-        <div class="grid" id="grid" aria-hidden="true"></div>
+        <canvas class="grid" id="grid" aria-hidden="true"></canvas>
       </div>
       <ul class="chips">
         <li class="chip" data-chip="0">
@@ -740,80 +729,5 @@ resize();
 <script src="/assets/v2/cta-dots.js" defer></script>
 <script src="/assets/v2/text-reveal.js" defer></script>
 <script src="/assets/v2/photo-pixels.js" defer></script>
-<script>
-(()=>{
- const root=document.querySelector('.founders-hero'),grid=root.querySelector('.grid');
- const list=root.querySelector('.chips'),buttons=[...list.querySelectorAll('.portrait')];
- const rows=[...list.children],copy=root.querySelector('.copy');
- let active=null;
- function layout(){
-  const mobile=matchMedia('(max-width:900px)').matches;
-  const range=document.createRange();
-  range.selectNodeContents(copy);
-  const room=rows[0].getBoundingClientRect().left-range.getBoundingClientRect().right-24;
-  const rise=Math.floor(Math.max(0,Math.min(152,grid.parentElement.clientWidth*.13,room)));
-  list.style.setProperty('--rise',rise+'px');
-  list.style.setProperty('--zoom',1+rise/72);
-  const field=grid.getBoundingClientRect(),scale=field.width/1280;
-  const bounds=grid.parentElement.getBoundingClientRect();
-  const clips=[];
-  if(!mobile){
-   const text=copy.getBoundingClientRect();
-   clips.push([text.left,text.top,text.right,text.bottom+20]);
-   rows.forEach((row,i)=>{
-    const b=row.getBoundingClientRect(),grow=active===buttons[i]?rise:0;
-    const shift=i===0&&active===buttons[1]?rise:0;
-    clips.push([b.left-18,b.top-shift-18,b.right+18,b.bottom+18]);
-    if(grow)clips.push([b.left-grow-22,b.top-grow-22,b.left+94,b.bottom+18]);
-   });
-  }
-  const origin=active?.closest('.chip').getBoundingClientRect();
-  const palette=['#ffbf86','#ffecd5','#fffaf2','#c1d9ff','#de8644'];
-  for(const dot of grid.children){
-   const col=parseFloat(dot.style.left),row=parseFloat(dot.style.top);
-   const hash=Math.abs(Math.sin(col*12.9898+row*78.233)*43758.5453)%1;
-   if(hash<.065&&!dot.style.getPropertyValue('--block')){
-    dot.style.setProperty('--block',palette[Math.floor(hash/.013)]);
-   }
-   const x=field.left+(parseFloat(dot.style.left)+6)*scale;
-   const y=field.top+(parseFloat(dot.style.top)+6)*scale;
-   // Suppress a whole circle before any part reaches the crop or copy.
-   const radius=5*scale+.5;
-   const inset=mobile?radius+hash*11:radius;
-   const outside=x<bounds.left+inset||x>bounds.right-inset||
-     y<bounds.top+inset+(mobile?10:0)||y>bounds.bottom-inset;
-   dot.style.visibility=outside?'hidden':'';
-   const quiet=clips.some(([l,t,r,b])=>x>l&&x<r&&y>t&&y<b);
-   if(quiet===dot.classList.contains('quiet'))continue;
-   if(quiet&&origin){
-    // Start near the thumbnail, then ripple toward the photo's new edges.
-    const distance=Math.max(0,origin.left-x,origin.top-y-(x>origin.left+72?100:0));
-    const delay=Math.round(175*Math.min(1,distance/Math.max(1,rise))+hash*48);
-    dot.style.setProperty('--depart',delay+'ms');
-    dot.style.setProperty('--return',(445-delay)+'ms');
-   }
-   dot.classList.toggle('quiet',quiet);
-  }
- }
- function expand(button){
-  active=button;
-  list.classList.toggle('lift',active===buttons[1]);
-  buttons.forEach(b=>b.setAttribute('aria-expanded',String(b===active)));
-  layout();
- }
- buttons.forEach(b=>{
-  b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&innerWidth>900)expand(b)});
-  b.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&active===b&&innerWidth>900)expand(null)});
-  b.addEventListener('click',()=>expand(active===b?null:b));
-  b.addEventListener('blur',()=>{if(active===b)expand(null)});
- });
- document.addEventListener('keydown',e=>{if(active&&e.key==='Escape')expand(null)});
- document.addEventListener('pointerdown',e=>{if(active&&!active.contains(e.target))expand(null)});
- document.fonts.ready.then(layout);
- new MutationObserver(layout).observe(grid,{childList:true});
- const size=new ResizeObserver(layout);
- size.observe(grid.parentElement);size.observe(copy);
-})();
-</script>
-<script src="/assets/v2/founders.js?v=shared-reveal" defer></script>
+<script src="/assets/v2/founders.js?v=canvas2" defer></script>
 <script src="/assets/v2/studio-icons.js" defer></script></body></html>
