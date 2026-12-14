@@ -57,7 +57,7 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 <style>
 
 /* ---- page-only layout kept from live /about/ (minus old founders + old values icon styles) ---- */
-.believe{position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:center;min-height:clamp(490px,46vw,900px);padding:150px 0;margin:64px 0 var(--space-section)}
+.believe{position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:center;min-height:clamp(490px,46vw,900px);padding:150px 0;margin:64px 0 0}
 .believe .statement .g{color:#ffdfc5}
 .dune-art{position:absolute;inset:-13% 0;z-index:-1;pointer-events:none}
 .dune-art img,.dune-art svg{position:absolute;inset:0;width:100%;height:100%}
@@ -75,7 +75,7 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 @media(prefers-reduced-motion:reduce){.dune-art{animation:none;transform:none!important}}
 
 @media(prefers-reduced-motion:reduce){.dune-art .specks{animation:none;opacity:.72}}
-.mv{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-grid);border-top:1px solid var(--line);padding-top:56px}
+.mv{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-grid);border-top:1px solid var(--line);padding-top:calc(var(--space-section) + 56px)}
 .mv .v{margin-top:var(--space-section)}
 /* Mission / Vision, Figma 258:12893 (updated): kicker, then a 116px icon beside the statement. */
 .mv .kicker{font:400 var(--type-small)/1.45 'Inter Tight',sans-serif;letter-spacing:0;text-transform:none;color:var(--dim);margin:0 0 20px}
