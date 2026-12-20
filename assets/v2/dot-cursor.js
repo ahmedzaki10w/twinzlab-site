@@ -7,14 +7,15 @@
  const style=document.createElement('style');
  style.textContent=`
  html.tz-point,html.tz-point *{cursor:none!important}
- #tz-point{position:fixed;top:0;left:0;z-index:2147483647;pointer-events:none;width:10px;height:10px;border-radius:50%;background:#efe6dc;box-shadow:0 0 0 1px #17100b99}
- #tz-point.hot{background:#eaab78}
+ #tz-point{position:fixed;top:0;left:0;z-index:2147483647;pointer-events:none;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:none;outline:none}
+ #tz-point.hot{width:13.5px;height:13.5px}
+ @media(prefers-reduced-motion:no-preference){#tz-point{transition:width 160ms ease-out,height 160ms ease-out}}
  `;
  document.head.append(style);
  const dot=document.createElement('div');
  dot.id='tz-point';
  dot.setAttribute('aria-hidden','true');
- let x,y,tx,ty,frame=0,last=0;
+ let x,y,tx,ty,vx=0,vy=0,frame=0,last=0;
  function hide(){
    if(!dot.isConnected)return;
    root.classList.remove('tz-point');
@@ -23,14 +24,24 @@
    frame=0;
  }
  function draw(now){
-   const f=reduce.matches?1:1-Math.exp(-Math.max(1,now-last)/26);
+   // Critically damped spring, integrated in milliseconds.
+   const dt=Math.max(1,now-last), k=.032, decay=Math.exp(-k*dt);
    last=now;
-   x+=(tx-x)*f;y+=(ty-y)*f;
+   const dx=x-tx, dy=y-ty, ax=vx+k*dx, ay=vy+k*dy;
+   x=tx+(dx+ax*dt)*decay;
+   y=ty+(dy+ay*dt)*decay;
+   vx=(vx-k*ax*dt)*decay;
+   vy=(vy-k*ay*dt)*decay;
    const distance=Math.hypot(tx-x,ty-y);
-   if(distance<.2){x=tx;y=ty}
-   else if(distance>12){x=tx+(x-tx)*12/distance;y=ty+(y-ty)*12/distance}
-   dot.style.transform='translate3d('+(x-5)+'px,'+(y-5)+'px,0) scale('+(dot.classList.contains('hot')?1.35:1)+')';
-   frame=distance<.2?0:requestAnimationFrame(draw);
+   const settled=reduce.matches||(distance<.15&&Math.hypot(vx,vy)<.01);
+   if(settled){x=tx;y=ty;vx=vy=0}
+   else if(distance>48){
+     const ratio=48/distance;
+     x=tx+(x-tx)*ratio;y=ty+(y-ty)*ratio;
+     vx*=ratio;vy*=ratio;
+   }
+   dot.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%)';
+   frame=settled?0:requestAnimationFrame(draw);
  }
  function move(e){
    if(!media.matches||e.pointerType!=='mouse'||e.target.closest('input,textarea,select,iframe,[contenteditable],:disabled,.twin-orbit canvas,dialog:modal'))return hide();
@@ -39,7 +50,7 @@
    if(hot!==dot.classList.contains('hot'))dot.classList.toggle('hot',hot);
    if(!dot.isConnected||e.type==='pointerdown'){
      cancelAnimationFrame(frame);
-     x=tx;y=ty;
+     x=tx;y=ty;vx=vy=0;
      draw(performance.now());
      if(!dot.isConnected){document.body.append(dot);root.classList.add('tz-point')}
    }else if(!frame){last=performance.now()-8;frame=requestAnimationFrame(draw)}
