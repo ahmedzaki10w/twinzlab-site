@@ -1,8 +1,4 @@
-/* PREVIEW: closing CTA, "the colony". Adapted from the reference (koi drawn as a quantised grid of tiles that swim and
-   make room for the UI). Here: scarab beetles and ants are drawn as small vector sprites offscreen, sampled onto the
-   SAME 12px dot grid as the site, and each grid cell becomes a pixel tile (size + alpha follow coverage, so edges
-   break up into loose dots like the reference). They crawl (legs animate), wander, steer around the copy, shy from
-   the cursor, and leave a faint warm trail on the grid. */
+/* Closing CTA: sample scarabs and ants onto the dot grid. */
 (function(){
 var cv=document.querySelector('.close.cdots canvas.cta-cv'); if(!cv) return;
 var G=12, K=4;                        // grid pitch (px), supersample per cell
@@ -55,7 +51,7 @@ function Bug(kind,x,y,th,sz,o){this.k=kind;this.x=x;this.y=y;this.th=th;this.sz=
   this.stride=2.4*(kind==='s'?1.2:1.1)*G*this.scale;      // px walked per leg cycle (so the feet don't slide)
   this.st='go';this.tl=rr(1,3);this.v=0;this.vmax=this.pickV();this.om=0;this.qt=0;this.qr=0;this.nq=rr(1.5,4);this._k=0}
 Bug.prototype.pickV=function(){return MS*(this.k==='s'?rr(30,45):rr(60,90))};
-var bugs=window.__bugs=[], inited=false, simT=0, STEP=1000/60, lastW=0, lastH=0;
+var bugs=[], inited=false, STEP=1000/60, lastW=0, lastH=0;
 function build(W,H){
   bugs.length=0;var narrow=W<800;MS=narrow?.6:1;
   function S(k,fx,fy,th,sz,o){var b=new Bug(k,fx*W,fy*H,th,sz,o);bugs.push(b);return b}
@@ -65,10 +61,10 @@ function build(W,H){
   for(var i=1;i<(narrow?2:3);i++){var f=new Bug('a',lead.x,lead.y,lead.th,1,4+i);f.lead=lead;f.slot=i;f.x=lead.x-Math.cos(lead.th)*i*150*MS;f.y=lead.y-Math.sin(lead.th)*i*150*MS;f.th=lead.th;bugs.push(f)}
   S('a',.88,.20,2.0,1,8);S('a',.55,.92,-1.2,1,9);
   if(narrow){bugs.length=0;S('s',.16,.16,.5,1.0,1);var l2=S('a',.8,.9,-2.5,1,4);var f2=new Bug('a',l2.x,l2.y,l2.th,1,5);f2.lead=l2;f2.slot=1;f2.x=l2.x-Math.cos(l2.th)*150*MS;f2.y=l2.y-Math.sin(l2.th)*150*MS;f2.th=l2.th;bugs.push(f2)}
-  simT=0;bugsTime=0;for(var n=0;n<60*2;n++)step(W,H,0,{a:0,x:-1e4,y:-1e4});
+  for(var n=0;n<60*2;n++)step(W,H,{a:0,x:-1e4,y:-1e4});
 }
 function norm(a){return Math.atan2(Math.sin(a),Math.cos(a))}
-function step(W,H,t,m){ if(window.__freeze)return;
+function step(W,H,m){
   var cx=W/2,cy=H/2+8,rx=Math.min(W*.2,300),ry=H*.32;
   bugs.forEach(function(b){
     if(b.lead)return;
@@ -130,32 +126,28 @@ function step(W,H,t,m){ if(window.__freeze)return;
     var step_=b.v*DT;b.x+=Math.cos(b.th)*step_;b.y+=Math.sin(b.th)*step_;b.sp=b.v;
     b.ph+=step_/b.stride*TAU;
   });
-  bugsTime+=STEP;
 }
-var bugsTime=0;
-window.__sim=function(m){step(lastW,lastH,0,m||{a:0,x:-1e4,y:-1e4})};
 
-var nx,ny,WARM,tw=[],tseed=3;
+var nx,ny,WARM,simClock=0;
 TZ.stage(cv,function(c,W,H,t,m){
   var G0=G;G=W<800?8:12;   // phones: a finer grid so the smaller bugs keep their shape
   var cx=Math.ceil(W/G)+1,cy=Math.ceil(H/G)+1,ox=(W-(cx-1)*G)/2,oy=G/2;
-  if(!inited||lastW!==W||lastH!==H||G0!==G){nx=cx;ny=cy;WARM=new Float32Array(nx*ny);off.width=nx*K;off.height=ny*K;build(W,H);inited=true;lastW=W;lastH=H;simT=0;simAcc=0}
-  // fixed-step sim, driven by the stage clock
-  if(TZ.RM){ /* still frame: one settled pose */ }
-  else{simAcc=(window.simAcc||0);}
-  var target=TZ.RM?0:t;
-  while(simClock+STEP<=target){step(W,H,simClock,m);simClock+=STEP}
+  if(!inited||lastW!==W||lastH!==H||G0!==G){nx=cx;ny=cy;WARM=new Float32Array(nx*ny);off.width=nx*K;off.height=ny*K;build(W,H);inited=true;lastW=W;lastH=H;simClock=t}
+  // Discard time spent off screen. Limit recovery after a stall to four steps.
+  if(!TZ.RM){
+    simClock=Math.max(simClock,t-4*STEP);
+    while(simClock+STEP<=t){step(W,H,m);simClock+=STEP}
+  }
   // ---- draw bugs offscreen onto the grid resolution
   oc.setTransform(1,0,0,1,0,0);oc.clearRect(0,0,off.width,off.height);
   bugs.slice().sort(function(a,b){return a.k<b.k?1:-1}).forEach(function(b){
-    var narrow=W<800;
     oc.setTransform(K,0,0,K,.5*K,.5*K);oc.translate((b.x-ox)/G,(b.y-oy)/G);oc.rotate(b.th);
     oc.scale(b.scale,b.scale);
     (b.k==='s'?scarab:ant)(oc,b.ph);
   });
   var img=oc.getImageData(0,0,off.width,off.height).data,W4=off.width;
-  var ex=W/2,ey=H/2+8,rx=Math.min(W*.2,300),ry=H*.30;
-  var lo=[],COPYX=270,COPYY=165,UNDER=W<800?.42:.72;
+  var ex=W/2,ey=H/2+8;
+  var COPYX=270,COPYY=165,UNDER=W<800?.42:.72;
   if(W<800){ // phones: the copy block fills the width, so take its real box from the DOM
     var cr=cv.getBoundingClientRect(),mk=document.querySelector('.close .mark'),bt=document.querySelector('.close .btn'),hh=document.querySelector('.close h2'),ld=document.querySelector('.close .lead');
     if(mk&&bt&&hh&&ld){var t0=mk.getBoundingClientRect().top-cr.top,t1=bt.getBoundingClientRect().bottom-cr.top;ey=(t0+t1)/2;COPYY=(t1-t0)/2+6;
@@ -165,13 +157,16 @@ TZ.stage(cv,function(c,W,H,t,m){
       // average the K×K block
       var ra=0,ga=0,ba=0,aa=0;
       for(var j=0;j<K;j++){var row=((Y*K+j)*W4+X*K)*4;for(var i=0;i<K;i++){var a=img[row+i*4+3];if(a){ra+=img[row+i*4]*a;ga+=img[row+i*4+1]*a;ba+=img[row+i*4+2]*a;aa+=a}}}
-      var cov=aa/(K*K*255);
-      // keep out of the copy: tiles dissolve before they reach it
-      var dx=(px-ex)/(rx*1.0),dy=(py-ey)/(ry*1.0),nd=Math.sqrt(dx*dx+dy*dy),room=1;
-      var vis=cov*room;
-      var qx=Math.abs(px-ex)-COPYX,qy=Math.abs(py-ey)-COPYY,sdf=Math.hypot(Math.max(qx,0),Math.max(qy,0))+Math.min(Math.max(qx,qy),0),under=1-UNDER*(1-sm(0,90,sdf));
+      var vis=aa/(K*K*255);
       if(vis>.5)WARM[id]=Math.min(1,WARM[id]+.35);
       var wm=WARM[id];WARM[id]*=.975;
+      // Only sprite pixels and warm trails need the distance to the copy.
+      var under=1;
+      if(vis>.02 || wm>.25 || m.a>.01){
+        var qx=Math.abs(px-ex)-COPYX,qy=Math.abs(py-ey)-COPYY;
+        var sdf=Math.hypot(Math.max(qx,0),Math.max(qy,0))+Math.min(Math.max(qx,qy),0);
+        under=1-UNDER*(1-sm(0,90,sdf));
+      }
       if(vis>.1){
         var inv=1/(aa||1),r=ra*inv,g=ga*inv,b=ba*inv, jit=(hash(X,Y)-.5)*.14;     // tile texture
         // mute: pull toward warm grey and darken the brightest tones so copy always reads on top
@@ -188,9 +183,6 @@ TZ.stage(cv,function(c,W,H,t,m){
       if(m.a>.01){var mx=px-m.x,my=py-m.y,d2=mx*mx+my*my;if(d2<170*170){var qq=1-Math.sqrt(d2)/170;warm+=qq*qq*m.a*2;a2+=qq*qq*m.a*.4}}
       a2+=wm*.45*edgeY;
       c.globalAlpha=Math.min(1,a2)*(warm>.2?.8*under:1);c.fillStyle=warm>.2?'#A9795A':'#7A6B5F';var ss=(1.5+Math.min(1,warm)*.9)*(G<12?.85:1);c.fillRect(px-ss/2,py-ss/2,ss,ss)}}
-  // single-dot twinkles (as live)
-  if(!TZ.RM&&Math.random()<0&&0){}
   c.globalAlpha=1;
 },{still:8000,host:cv.closest('.close')});
-var simAcc=0,simClock=0;
 })();

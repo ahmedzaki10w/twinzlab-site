@@ -1,14 +1,15 @@
 /* TwinzLab footer wordmark: the cursor turns the letters into a dot matrix that settles back.
    Original implementation for TwinzLab. Only runs for a real mouse and never under reduced motion. */
 (function(){
- var box=document.querySelector('.wordbox');if(!box||!box.getContext&&!box.querySelector('canvas'))return;
+ var box=document.querySelector('.wordbox');if(!box)return;
  var fine=matchMedia('(hover: hover) and (pointer: fine)'),still=matchMedia('(prefers-reduced-motion: reduce)');
  if(!fine.matches||still.matches)return;
- var cv=box.querySelector('canvas'),ctx=cv.getContext('2d'),word=box.querySelector('.word'),foot=box.closest('footer')||box;
+ var cv=box.querySelector('canvas');if(!cv)return;
+ var ctx=cv.getContext('2d'),word=box.querySelector('.word'),foot=box.closest('footer')||box;
  var C=10,R=70,LIFE=750,cells=[],trail=[],W=0,H=0,raf=0,last=null;
  function build(){
   var b=box.getBoundingClientRect(),r=word.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);
-  W=Math.round(b.width);H=Math.round(b.height);cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  W=Math.round(b.width);H=Math.round(b.height);if(!W||!H)return;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
   var o=document.createElement('canvas');o.width=W;o.height=H;var x=o.getContext('2d'),cs=getComputedStyle(word);
   x.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;if('letterSpacing' in x)x.letterSpacing=cs.letterSpacing;
   x.textAlign='center';x.textBaseline='alphabetic';
@@ -43,9 +44,29 @@
   if(y<-R||y>H+R){last=null;return}
   var vx=last?x-last.x:0,vy=last?y-last.y:0;last={x:x,y:y};trail.push({x:x,y:y,vx:vx,vy:vy,t:performance.now()});
   if(trail.length>80)trail.shift();if(!raf)raf=requestAnimationFrame(frame)}
- (document.fonts?document.fonts.ready:Promise.resolve()).then(function(){build();
-  new ResizeObserver(function(){build()}).observe(box);
-  foot.addEventListener('pointermove',move);foot.addEventListener('pointerleave',function(){last=null});
-  still.addEventListener&&still.addEventListener('change',function(){if(still.matches){foot.removeEventListener('pointermove',move);ctx.clearRect(0,0,W,H)}});
+ var resize=new ResizeObserver(build);
+ function stop(){
+  resize.disconnect();
+  foot.removeEventListener('pointermove',move);
+  cancelAnimationFrame(raf);
+  raf=0;last=null;trail=[];cells=[];
+  ctx.clearRect(0,0,W,H);
+ }
+ function sync(){
+  stop();
+  if(near && fine.matches && !still.matches){
+   resize.observe(box);
+   foot.addEventListener('pointermove',move);
+  }
+ }
+ var near=false;
+ (document.fonts?document.fonts.ready:Promise.resolve()).then(function(){
+  foot.addEventListener('pointerleave',function(){last=null});
+  still.addEventListener('change',sync);
+  fine.addEventListener('change',sync);
+  new IntersectionObserver(function(entries){
+   near=entries[entries.length-1].isIntersecting;
+   sync();
+  },{rootMargin:'250px'}).observe(foot);
  });
 })();

@@ -251,9 +251,14 @@
       document.querySelectorAll(".toc").forEach(function (el) { el.style.top = (header + sbh) + "px"; });
     }
   }
-  var stickyTimer = 0;
+  var stickyTimer = 0, navHidden = null;
+  window.addEventListener("resize", function () {
+    if (navHidden !== null) applySticky(navHidden);
+  });
   function setNavHidden(hide) {
     if (isOpen) hide = false;
+    if (navHidden === hide) return;
+    navHidden = hide;
     if (nav) nav.classList.toggle("is-hidden", !!hide);
     document.documentElement.classList.toggle("nav-is-hidden", !!hide);
     /* WebKit ignores a sticky top change made inside a scroll event until the

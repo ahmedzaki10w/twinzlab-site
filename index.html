@@ -95,8 +95,6 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 .hfield .wrap{position:relative;width:100%}
 #dotwave{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
 .hfield .icon-slot{width:min(78vw,38svh,380px);aspect-ratio:1.36;margin:auto;display:grid;place-items:center}
-.hfield .icon-slot>*{display:none;max-width:100%;max-height:100%}
-.hfield .icon-slot[data-index="0"]>:first-child,.hfield .icon-slot[data-index="1"]>:nth-child(2),.hfield .icon-slot[data-index="2"]>:nth-child(3){display:block}
 .hfield .wave-label{font:400 var(--type-body)/1.5 'Inter Tight',sans-serif;color:#f6e8d9;margin:2px auto clamp(28px,5vh,58px);letter-spacing:-.018em}
 .wave-label span{display:inline-block}
 @supports ((background-clip:text) or (-webkit-background-clip:text)){
@@ -298,33 +296,43 @@ const root=document.querySelector('.hero.hfield'),$=q=>root.querySelector(q),cv=
 if(!ctx)return;
 let visible=true;
 const titles=['Unrepeatable Human Experience','Knowing When Enough','Endless Human Curiosity'];
-const caption=$('.wave-label span'),slot=$('.icon-slot');
+const caption=$('.wave-label span');
 const ease=x=>{x=Math.max(0,Math.min(x,1));return x<.5?2*x*x:1-2*(1-x)**2};
-let t=0,last=0,raf,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,W,H,points=[],dx=0,dy=0,px=0,py=0;
+let t=0,last=0,raf,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,W,H,points=[],columns=[],dx=0,dy=0,px=0,py=0;
 const {sin,cos,exp,PI}=Math;
 function resize(){
  W=cv.clientWidth;H=cv.clientHeight;
  let d=Math.min(devicePixelRatio,1.75);cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
- points=[];let pitch=Math.max(7,Math.min(14,W/115)),seed=71;
+ points=[];columns=[];let pitch=Math.max(7,Math.min(14,W/115)),seed=71;
  let rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
- for(let y=pitch/2;y<H;y+=pitch)for(let x=W/2%pitch;x<W;x+=pitch){
- let u=x/W,v=y/H,edge=Math.abs(2*u-1);
- points.push([x,y,u,v,rnd(),rnd(),rnd(),(.12+.88*ease(edge/.63))*(1-ease((v-.52)/.36))])
+ for(let x=W/2%pitch;x<W;x+=pitch){
+   const u=x/W;
+   columns.push({x,u,edge:.12+.88*ease(Math.abs(2*u-1)/.63)});
+ }
+ for(let y=pitch/2;y<H;y+=pitch){
+   const v=y/H,fade=1-ease((v-.52)/.36);
+   for(const col of columns){
+     const r=rnd(),b=rnd(),q=rnd(),mask=col.edge*fade;
+     if(mask>=.01)points.push({col,y,v,r,b,q,mask});
+   }
  }
  draw(t)
 }
 function draw(time){
  let k=Math.floor(time/5)%3,f=time%5,progress=ease(f/1.2)*(1-ease((f-3.8)/1.2));
  if(caption.textContent!==titles[k])caption.textContent=titles[k];
- slot.dataset.index=k;slot.style.opacity=progress;
  caption.style.backgroundPositionX=(70*(1-progress))+'%';
  let a=2*PI*time/15,cy=.334+.023*sin(a*2)+py*.04;
  ctx.globalAlpha=1;ctx.clearRect(0,0,W,H);
- for(let [x,y,u,v,r,b,q,mask] of points){
- if(mask<.01)continue;
- let D=v-cy-.045*sin(u*6+a*2)-.016*cos(u*16-a*3);
- let column=.5+.5*cos(x*2.35+2*a+px+.9*sin(x*.05+a*2));
- let span=.026+.085*column**2;
+ // The wave profile is identical for every dot in a column.
+ for(const col of columns){
+   const {x,u}=col;
+   col.center=cy+.045*sin(u*6+a*2)+.016*cos(u*16-a*3);
+   col.power=.5+.5*cos(x*2.35+2*a+px+.9*sin(x*.05+a*2));
+   col.span=.026+.085*col.power**2;
+ }
+ for(const {col,y,v,r,b,q,mask} of points){
+ let x=col.x,D=v-col.center,column=col.power,span=col.span;
  let band=exp(-((D/span)**2)),core=exp(-D*D*1800);
  let wave=.5+.19*cos(x*.029+a*2+sin(y*.037))+.18*sin(y*.048-a*3+cos(x*.014))+.13*cos(x*.061+y*.025+a*2);
  let pulse=.5+.5*cos(a*(3+Math.floor(b*6))+q*6.28);
