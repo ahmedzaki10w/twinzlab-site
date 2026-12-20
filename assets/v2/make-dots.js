@@ -6,7 +6,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const tau = 2*Math.PI;
   const palette = ['#fffaf2','#ffecd5','#ffbf86','#c1d9ff','#de8644'];
-  let dots=[], start, frame, visible=false;
+  let ambient=[], lastPaint=-Infinity, dots=[], start, frame, visible=false;
   let mode=0, pinned=0, hover=0, focus=0, w,h;
   const clamp=x=>Math.max(0,Math.min(1,x));
 
@@ -90,26 +90,48 @@
         dot(x+Math.cos(t)*r,y+Math.sin(t)*r,random()*1.65+.55);
       }
     }
+    for(const d of dots)d.phase=random();
+    // Distribute a few independent points across the section, away from copy.
+    ambient=[];
+    const cols=w<700?4:8;
+    for(let i=0;i<cols*4;i++){
+      const x=((i%cols+.1+.8*random())/cols-.5)*w;
+      const y=((Math.floor(i/cols)+.1+.8*random())/4-.5)*h;
+      if(Math.abs(x)<Math.min(390,w*.43) && Math.abs(y)<h*.27)continue;
+      ambient.push({x,y,r:.72+random()*.86,color:palette[i%5],phase:random()});
+    }
+  }
+  // Match the eight-second fade and hold of the crater dots.
+  function shimmer(time,phase){
+    if(reduced.matches)return 1;
+    const t=(time/8000+phase)%1;
+    return .5-.5*Math.cos(Math.PI*clamp(Math.min(t,1-t)/.32));
+  }
+  function draw(d,alpha){
+    ctx.globalAlpha=clamp(alpha);
+    ctx.fillStyle=d.color;
+    ctx.beginPath();
+    ctx.arc(d.x,d.y,d.r,0,tau);
+    ctx.fill();
   }
   const duration=1200;
   let entered=false;
   function paint(now){
     frame=0;
     const ms=reduced.matches?duration:now-start;
+    if(visible && !reduced.matches)frame=requestAnimationFrame(paint);
+    if(!reduced.matches && ms>duration+70 && now-lastPaint<48)return;
+    lastPaint=now;
     ctx.clearRect(-w/2,-h/2,w,h);
+    for(const d of ambient)draw(d,.72*shimmer(now,d.phase)**2);
     for(const d of dots){
       if(!d.from && !d.to)continue;
       const t=clamp((ms-d.delay)/(d.to?560:490));
       const ease=(1-Math.cos(Math.PI*t))/2;
       d.alpha=d.from+(d.to-d.from)*ease;
       if(!d.alpha)continue;
-      ctx.globalAlpha=d.alpha*d.opacity;
-      ctx.fillStyle=d.color;
-      ctx.beginPath();
-      ctx.arc(d.x,d.y,d.r,0,tau);
-      ctx.fill();
+      draw(d,d.alpha*d.opacity*(.10+.90*shimmer(now,d.phase)));
     }
-    if(ms<duration && visible)frame=requestAnimationFrame(paint);
   }
   function update(reset=false){
     const next=hover||focus||pinned;
@@ -164,6 +186,7 @@
   });
   section.onkeydown=e=>{if(e.key==='Escape'){hover=focus=0;pin(0);}};
   section.onpointerdown=e=>{if(!e.target.closest('button')){focus=0;pin(0);}};
+  reduced.addEventListener('change',()=>{if(visible)update(true);});
   new ResizeObserver(resize).observe(section);
   new IntersectionObserver(entries=>{
     visible=entries[entries.length-1].isIntersecting;
