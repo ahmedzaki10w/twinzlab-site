@@ -8,7 +8,10 @@
  style.textContent=`
  html.tz-point,html.tz-point *{cursor:none!important}
  #tz-point{position:fixed;top:0;left:0;z-index:2147483647;pointer-events:none;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:none;outline:none}
- #tz-point.hot{background:rgba(255,255,255,.16)}
+ #tz-point.hot{background:rgba(0,0,0,.24)}
+ html.tz-point :is(.btn,.nav-cta,.tz-btn):not(:disabled):hover{
+   background:#0c0806;color:#fff;
+ }
  @media(prefers-reduced-motion:no-preference){
  #tz-point{transition:width 230ms cubic-bezier(.22,1,.36,1),height 230ms cubic-bezier(.22,1,.36,1),border-radius 230ms ease-out,background-color 85ms 160ms}
  #tz-point.hot{transition-delay:0ms;transition-duration:230ms,230ms,230ms,55ms}
