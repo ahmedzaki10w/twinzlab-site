@@ -8,13 +8,25 @@
  style.textContent=`
  html.tz-point,html.tz-point *{cursor:none!important}
  #tz-point{position:fixed;top:0;left:0;z-index:2147483647;pointer-events:none;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:none;outline:none}
- #tz-point.hot{background:rgba(0,0,0,.24)}
+ /* Paint the hover underneath the foreground. The pointer never becomes a tint. */
+ #tz-point.hot{opacity:0;width:0;height:0}
  html.tz-point :is(.btn,.nav-cta,.tz-btn):not(:disabled):hover{
    background:#0c0806;color:#fff;
+   box-shadow:0 0 0 4px rgba(0,0,0,.24);
  }
+ .scroll-cue::after{
+   content:"";position:absolute;z-index:-1;pointer-events:none;
+   left:50%;bottom:-6px;width:28px;height:28px;border-radius:5px;
+   background:#0c0806;transform:translateX(-50%) scale(0);
+ }
+ html.tz-point .scroll-cue:hover::after{transform:translateX(-50%) scale(1)}
  @media(prefers-reduced-motion:no-preference){
- #tz-point{transition:width 230ms cubic-bezier(.22,1,.36,1),height 230ms cubic-bezier(.22,1,.36,1),border-radius 230ms ease-out,background-color 85ms 160ms}
- #tz-point.hot{transition-delay:0ms;transition-duration:230ms,230ms,230ms,55ms}
+   #tz-point{transition:opacity 90ms,width 170ms ease-out,height 170ms ease-out}
+   .scroll-cue::after{transition:transform 230ms cubic-bezier(.22,1,.36,1)}
+   html.tz-point :is(.btn,.nav-cta,.tz-btn):not(:disabled):hover{
+     animation:tz-cta-fill 230ms cubic-bezier(.22,1,.36,1);
+   }
+   @keyframes tz-cta-fill{from{box-shadow:0 0 0 0 transparent}}
  }
  `;
  document.head.append(style);
@@ -54,24 +66,12 @@
  function move(e){
    if(!media.matches||e.pointerType!=='mouse'||e.target.closest('input,textarea,select,iframe,[contenteditable],:disabled,.twin-orbit canvas,dialog:modal'))return hide();
    mx=tx=e.clientX;my=ty=e.clientY;
-   const control=e.target.closest('a[href],button,[role="button"],[role="link"],summary,label[for],[tabindex="0"]');
-   const arrow=control?.querySelector(":scope.scroll-cue > svg");
-   const target=arrow||control;
-   if(target){
-     const r=target.getBoundingClientRect();
-     tx=r.left+r.width/2;ty=r.top+r.height/2;
-     const w=arrow?'28px':(r.width+8)+'px',h=arrow?w:(r.height+8)+'px';
-     if(active!==target||dot.style.width!==w||dot.style.height!==h){
-       const radius=getComputedStyle(target).borderTopLeftRadius;
-       dot.style.borderRadius=arrow?"5px":radius.includes('%')?radius:(parseFloat(radius)||2)+4+'px';
-       dot.style.width=w;dot.style.height=h;
-       dot.classList.add('hot');
-     }
-   }else if(active){
-     dot.classList.remove('hot');
-     dot.style.width=dot.style.height=dot.style.borderRadius='';
+   const target=e.target.closest('.btn,.nav-cta,.tz-btn,.scroll-cue');
+   if(active!==target){
+     dot.classList.toggle('hot',!!target);
+     vx=vy=0;
+     active=target;
    }
-   if(active!==target){vx=vy=0;active=target}
    if(!dot.isConnected||e.type==='pointerdown'){
      cancelAnimationFrame(frame);
      x=tx;y=ty;vx=vy=0;
@@ -86,11 +86,6 @@
      const target=document.elementFromPoint(mx,my);
      if(target)move({target,clientX:mx,clientY:my,pointerType:'mouse'});
      else hide();
-   });
- }
- for(const type of ['transitionend','animationend']){
-   document.addEventListener(type,e=>{
-     if(active&&e.target.contains(active))sync();
    });
  }
  document.addEventListener('scroll',sync,{capture:true,passive:true});
