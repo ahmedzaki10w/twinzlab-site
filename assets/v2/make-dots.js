@@ -25,7 +25,7 @@
       dots.push({id,x:px,y:py,r:r*scale,
         color:palette[tone<.11?3:tone<.22?4:tone<.39?2:tone<.7?1:0],
         opacity:(.27+.63*light)*(.58+random()*.42),
-        delay:random()*210,alpha:0});
+        delay:0,alpha:0});
     }
     function arc(x,y,r,a=0,b=1,step=.029){
       const n=Math.ceil(Math.abs(b-a)*tau*r/step);
@@ -91,14 +91,17 @@
       }
     }
   }
+  const duration=1200;
+  let entered=false;
   function paint(now){
     frame=0;
-    const ms=reduced.matches?780:now-start;
+    const ms=reduced.matches?duration:now-start;
     ctx.clearRect(-w/2,-h/2,w,h);
     for(const d of dots){
       if(!d.from && !d.to)continue;
-      const t=clamp((ms-d.delay-(d.to?235:0))/325);
-      d.alpha=d.from+(d.to-d.from)*t*t*(3-2*t);
+      const t=clamp((ms-d.delay)/(d.to?560:490));
+      const ease=(1-Math.cos(Math.PI*t))/2;
+      d.alpha=d.from+(d.to-d.from)*ease;
       if(!d.alpha)continue;
       ctx.globalAlpha=d.alpha*d.opacity;
       ctx.fillStyle=d.color;
@@ -106,22 +109,40 @@
       ctx.arc(d.x,d.y,d.r,0,tau);
       ctx.fill();
     }
-    if(ms<780 && visible)frame=requestAnimationFrame(paint);
+    if(ms<duration && visible)frame=requestAnimationFrame(paint);
   }
   function update(reset=false){
     const next=hover||focus||pinned;
     if(!reset && next===mode)return;
     mode=next;
     cancelAnimationFrame(frame);
+    const incoming=[];
     for(const d of dots){
       d.from=d.alpha;
       d.to=Number(d.id===mode);
+      if(d.to)incoming.push(d);
+      else if(d.alpha)d.delay=Math.random()*250;
     }
-    start=performance.now()-(reset?780:0);
+    // A different sparse set leads each reveal. Only opacity changes.
+    for(let i=incoming.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [incoming[i],incoming[j]]=[incoming[j],incoming[i]];
+    }
+    const first=Math.ceil(incoming.length*.085);
+    incoming.forEach((d,i)=>{
+      d.delay=i<first ? 125*i/first : 280+360*(i-first)/(incoming.length-first);
+    });
+    start=performance.now()-(reset && entered?duration:0);
+    if(visible)entered=true;
     if(visible)frame=requestAnimationFrame(paint);
   }
   function resize(){
+    if(!visible)return;
     const b=section.getBoundingClientRect();
+    if(w===b.width && h===b.height && dots.length){
+      if(!frame)frame=requestAnimationFrame(paint);
+      return;
+    }
     const dpr=Math.min(devicePixelRatio,2);
     w=b.width;h=b.height;
     compose();
@@ -147,6 +168,7 @@
   new IntersectionObserver(entries=>{
     visible=entries[entries.length-1].isIntersecting;
     cancelAnimationFrame(frame);
+    frame=0;
     if(visible)resize();
   }).observe(section);
 })();
