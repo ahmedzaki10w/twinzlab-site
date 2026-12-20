@@ -167,7 +167,7 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 #tz-cover .l1{stroke:var(--peach)}
 #tz-cover .l6{stroke:var(--cream)}
 #tz-cover :is(.l3,.l5){fill:var(--cream)}
-#tz-cover svg{max-width:118px;max-height:118px}
+#tz-cover svg{max-width:clamp(72px,10vw,88px);max-height:clamp(72px,10vw,88px)}
 #tz-cover .l1,#tz-cover .l6{stroke-dasharray:1 1;animation:tz-trace 1.66667s linear both}
 #tz-cover .l6{animation:tz-finish 1.185395s .402605s cubic-bezier(.5,0,.5,1) both}
 #tz-cover .l5{animation:tz-eye .251276s .590724s cubic-bezier(.5,0,.5,1) both}
