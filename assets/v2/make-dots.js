@@ -4,90 +4,127 @@
   const canvas = section.querySelector('canvas'), ctx = canvas.getContext('2d');
   const buttons = [...section.querySelectorAll('button.w')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const tau = 2*Math.PI, count = 480;
+  const tau = 2*Math.PI;
   const palette = ['#fffaf2','#ffecd5','#ffbf86','#c1d9ff','#de8644'];
-  let current = [], from, target, start, frame, visible = false;
-  let mode = 0, pinned = 0, hover = 0, focus = 0, w, h, safe;
-  const clamp = x => Math.max(0, Math.min(1,x));
+  let dots=[], start, frame, visible=false;
+  let mode=0, pinned=0, hover=0, focus=0, w,h;
+  const clamp=x=>Math.max(0,Math.min(1,x));
 
-  function pattern(id) {
-    const vertical = w < 1050;
-    const ring = Math.min(w*.465,h*.46);
-    const space = vertical ? safe.y : safe.x;
-    const size = Math.min(space*.45, (vertical?w:h)*.29);
-    const offset = (vertical?h:w)/2-space*.51;
-    return Array.from({length:count}, (_,i) => {
-      const side = i%2 ? 1 : -1;
-      const k = Math.floor(i/2), group = Math.floor(k/40), u = (k%40)/40;
-      const a = tau*u, seed = (i*.618034)%1;
-      let x,y;
-      if (!id) {
-        const t = tau*(i%48)/48;
-        return [ring*Math.cos(t),ring*Math.sin(t),i<48?2.35:0];
+  // Generate fixed positions once per size. Each point has its own fade timing.
+  function compose(){
+    dots=[];
+    let seed=8731;
+    const random=()=> (seed=seed*16807%2147483647)/2147483647;
+    const unit=Math.min(w,h)*.464;
+    const scale=Math.min(1.2,unit/260);
+    let id=0;
+    function dot(x,y,r=1.15){
+      const px=x*unit,py=y*unit;
+      const light=clamp((Math.abs(py)-h*.17)/(h*.18));
+      const tone=random();
+      dots.push({id,x:px,y:py,r:r*scale,
+        color:palette[tone<.11?3:tone<.22?4:tone<.39?2:tone<.7?1:0],
+        opacity:(.27+.63*light)*(.58+random()*.42),
+        delay:random()*210,alpha:0});
+    }
+    function arc(x,y,r,a=0,b=1,step=.029){
+      const n=Math.ceil(Math.abs(b-a)*tau*r/step);
+      for(let j=0;j<n;j++){
+        const t=tau*(a+(b-a)*j/n);
+        dot(x+r*Math.cos(t),y+r*Math.sin(t),j%17===0?2.45:.73+random()*.66);
       }
-      if (id===1) {
-        // Four broken rails and two axes with dots clustering near junctions.
-        const v = Math.sin((u-.5)*Math.PI);
-        const rail = group%3;
-        const p = rail===2 ? 0 : (rail?1:-1)*.52;
-        x = group<3 ? p : v;
-        y = group<3 ? v : p;
-        if (rail===2) { x*=.72; y*=.72; }
-      } else if (id===2) {
-        // Six intersecting petal loops.
-        const t = group*tau/6, r = .54+.47*Math.cos(a);
-        x = r*Math.cos(t)-.32*Math.sin(a)*Math.sin(t);
-        y = r*Math.sin(t)+.32*Math.sin(a)*Math.cos(t);
-      } else {
-        // Two asymmetric vortices with staggered breaks.
-        const sign = group<3 ? 1 : -1;
-        const t = (group%3+u)*5.55, r = .075+.032*t;
-        x = sign*(.31+r*Math.cos(t));
-        y = sign*(.46+r*Math.sin(t));
+    }
+    function ray(x,y,a,r1,r2){
+      const n=Math.ceil((r2-r1)/.034);
+      for(let j=0;j<=n;j++){
+        const r=r1+(r2-r1)*j/n;
+        dot(x+r*Math.cos(tau*a),y+r*Math.sin(tau*a),j===n?2.55:j%6===0?1.8:1);
       }
-      const main = side*(offset+size*x), cross = size*y*1.17;
-      const radius = (k%13===0?2.6:.8+seed*.85)*Math.min(1.15,Math.max(.69,size/86));
-      return vertical?[cross,main,radius]:[main,cross,radius];
-    });
+    }
+    for(let i=0;i<48;i++)dot(.965*Math.cos(tau*i/48),.965*Math.sin(tau*i/48),2.32);
+    id=1;
+    // Apps — nested segmented bands with fine radial graduations.
+    for(let i=0;i<8;i++){
+      const t=i/8;
+      arc(0,0,.91,t+.008,t+.096);
+      arc(0,0,.78,t+.035,t+.118,.022);
+      arc(0,0,.55,t+.005,t+.08);
+      ray(0,0,t,.46,.99);
+      const x=.695*Math.cos(t*tau),y=.695*Math.sin(t*tau);
+      arc(x,y,.103,0,1,.022);
+      dot(x,y,3.8);
+      for(let j=1;j<=4;j++)ray(0,0,t+j*.013,.81,.82+.012*j);
+    }
+    arc(0,0,.375);
+    id=2;
+    // Play — interlocking scallops and a central ornamental spine.
+    arc(0,0,.33);
+    for(const sign of [-1,1]){
+      const flip=sign<0?.5:0;
+      ray(0,0,.25+flip,.36,.97);
+      for(const r of [.13,.235,.32])arc(0,sign*.46,r,flip+.04,flip+.46);
+      arc(0,sign*.83,.067,0,1,.024);
+      for(const side of [-1,1]){
+        const x=side*.39,y=sign*.43;
+        arc(x,y,.244,flip-.09,flip+.59);
+        arc(x,y,.168,flip+.07,flip+.43);
+        arc(side*.69,sign*.205,.206,flip-.035,flip+.535);
+        ray(0,0,Math.atan2(sign,side)/tau,.35,.84);
+        dot(side*.066,sign*.95,3);
+        dot(x,y,3.4);
+        for(let i=0;i<16;i++)dot(side*(.07+random()*.64),sign*(.09+random()*.68),random()*1.9+.7);
+      }
+    }
+    id=3;
+    // AI — one tilted figure with interleaved broken rings and satellites.
+    for(const [x,y,a] of [[-.19,-.32,.68],[.19,.32,.18]]){
+      for(let j=0;j<5;j++){
+        const r=.07+.103*j;
+        arc(x,y,r,a+.04*j,a+.37+.04*j,.023);
+        arc(x,y,r,a+.48+.04*j,a+.85+.04*j,.029);
+      }
+      for(const t of [-.26,-.11,0,.12,.19])ray(x,y,a+t,.12,t===0?.73:.55);
+      arc(x,y,.575,a-.17,a+.18,.042);
+      for(let i=0;i<66;i++){
+        const t=random()*tau,r=.17+random()*.43;
+        dot(x+Math.cos(t)*r,y+Math.sin(t)*r,random()*1.65+.55);
+      }
+    }
   }
-
-  function paint(now) {
-    frame = 0;
+  function paint(now){
+    frame=0;
+    const ms=reduced.matches?780:now-start;
     ctx.clearRect(-w/2,-h/2,w,h);
-    const progress = reduced.matches ? 1 : clamp((now-start)/820);
-    for(let i=0;i<count;i++){
-      const t = clamp((progress-.17*((i*17)%47)/47)/.83);
-      const ease = t*t*(3-2*t);
-      const point=current[i];
-      for(let j=0;j<3;j++) point[j]=from[i][j]+(target[i][j]-from[i][j])*ease;
-      const [x,y,r]=point;
-      if(r<.2) continue;
-      const edge=Math.max(Math.abs(x)-(w/2-safe.x),Math.abs(y)-(h/2-safe.y));
-      ctx.globalAlpha=(.29+.63*clamp((edge+12)/35))*Math.min(1,r);
-      ctx.fillStyle=palette[[0,1,2,0,3,1,4,0,2,1,0][i%11]];
+    for(const d of dots){
+      if(!d.from && !d.to)continue;
+      const t=clamp((ms-d.delay-(d.to?235:0))/325);
+      d.alpha=d.from+(d.to-d.from)*t*t*(3-2*t);
+      if(!d.alpha)continue;
+      ctx.globalAlpha=d.alpha*d.opacity;
+      ctx.fillStyle=d.color;
       ctx.beginPath();
-      ctx.arc(x,y,r,0,tau);
+      ctx.arc(d.x,d.y,d.r,0,tau);
       ctx.fill();
     }
-    if(progress<1 && visible) frame=requestAnimationFrame(paint);
+    if(ms<780 && visible)frame=requestAnimationFrame(paint);
   }
   function update(reset=false){
-    if(!w)return;
     const next=hover||focus||pinned;
     if(!reset && next===mode)return;
     mode=next;
     cancelAnimationFrame(frame);
-    target=pattern(mode);
-    if(reset)current=target.map(p=>p.slice());
-    from=current.map(p=>p.slice());
-    start=performance.now()-(reset?820:0);
+    for(const d of dots){
+      d.from=d.alpha;
+      d.to=Number(d.id===mode);
+    }
+    start=performance.now()-(reset?780:0);
     if(visible)frame=requestAnimationFrame(paint);
   }
   function resize(){
-    const b=section.getBoundingClientRect(), text=section.querySelector('.statement').getBoundingClientRect();
+    const b=section.getBoundingClientRect();
     const dpr=Math.min(devicePixelRatio,2);
     w=b.width;h=b.height;
-    safe={x:text.left-b.left,y:Math.min(b.bottom-text.bottom,section.querySelector('.kicker').getBoundingClientRect().top-b.top)};
+    compose();
     canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
     ctx.setTransform(dpr,0,0,dpr,canvas.width/2,canvas.height/2);
     update(true);
