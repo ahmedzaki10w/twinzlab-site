@@ -8,10 +8,10 @@
  style.textContent=`
  html.tz-point,html.tz-point *{cursor:none!important}
  #tz-point{position:fixed;top:0;left:0;z-index:2147483647;pointer-events:none;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:none;outline:none}
- #tz-point.hot{background:#ffffff17;box-shadow:inset 0 0 0 1px #ffffffaa}
+ #tz-point.hot{background:rgba(255,255,255,.16)}
  @media(prefers-reduced-motion:no-preference){
- #tz-point{transition:width 230ms cubic-bezier(.22,1,.36,1),height 230ms cubic-bezier(.22,1,.36,1),border-radius 230ms ease-out,background-color 85ms 160ms,box-shadow 150ms}
- #tz-point.hot{transition-delay:0ms;transition-duration:230ms,230ms,230ms,55ms,150ms}
+ #tz-point{transition:width 230ms cubic-bezier(.22,1,.36,1),height 230ms cubic-bezier(.22,1,.36,1),border-radius 230ms ease-out,background-color 85ms 160ms}
+ #tz-point.hot{transition-delay:0ms;transition-duration:230ms,230ms,230ms,55ms}
  }
  `;
  document.head.append(style);
@@ -51,14 +51,16 @@
  function move(e){
    if(!media.matches||e.pointerType!=='mouse'||e.target.closest('input,textarea,select,iframe,[contenteditable],:disabled,.twin-orbit canvas,dialog:modal'))return hide();
    mx=tx=e.clientX;my=ty=e.clientY;
-   const target=e.target.closest('a[href],button,[role="button"],[role="link"],summary,label[for],[tabindex="0"]');
+   const control=e.target.closest('a[href],button,[role="button"],[role="link"],summary,label[for],[tabindex="0"]');
+   const arrow=control?.querySelector(":scope.scroll-cue > svg");
+   const target=arrow||control;
    if(target){
      const r=target.getBoundingClientRect();
      tx=r.left+r.width/2;ty=r.top+r.height/2;
-     const w=(r.width+8)+'px',h=(r.height+8)+'px';
+     const w=arrow?'28px':(r.width+8)+'px',h=arrow?w:(r.height+8)+'px';
      if(active!==target||dot.style.width!==w||dot.style.height!==h){
        const radius=getComputedStyle(target).borderTopLeftRadius;
-       dot.style.borderRadius=radius.includes('%')?radius:(parseFloat(radius)||2)+4+'px';
+       dot.style.borderRadius=arrow?"5px":radius.includes('%')?radius:(parseFloat(radius)||2)+4+'px';
        dot.style.width=w;dot.style.height=h;
        dot.classList.add('hot');
      }
