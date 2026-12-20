@@ -219,8 +219,11 @@ html.nav-is-hidden .toc>ol{top:calc(var(--sbh) + 56px);transform:none}
 .rcard:focus-visible{background-color:var(--surface-hover)}
 :is(.sb-toggle,.sb-home,.toc a,a.mv,button.mv):active{color:var(--peach)}
 @media (max-width:700px),(pointer:coarse){
-  .sb-toggle,.toc a,a.mv,button.mv,.ln-form button{min-width:44px;min-height:44px}
-  .toc a,a.mv,button.mv{display:flex;align-items:center}
+  .sb-toggle,.toc a,.ln-form button{min-width:44px;min-height:44px}
+  .toc a{display:flex;align-items:center}
+  .ameta li{column-gap:12px}
+  .ameta :is(a,button).mv{position:relative;min-width:44px}
+  .ameta :is(a,button).mv::after{content:"";position:absolute;inset:50% 0 auto;height:44px;transform:translateY(-50%)}
 }
 @media (prefers-reduced-motion:no-preference){
   .rcard:focus-visible .tl::after{transform:translateX(3px)}
