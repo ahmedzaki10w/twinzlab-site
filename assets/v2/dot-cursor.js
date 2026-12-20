@@ -8,12 +8,8 @@
  style.textContent=`
  html.tz-point,html.tz-point *{cursor:none!important}
  #tz-point{position:fixed;top:0;left:0;z-index:2147483647;pointer-events:none;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:none;outline:none}
- /* Paint the hover underneath the foreground. The pointer never becomes a tint. */
+ /* Let buttons use their own hover styles without a cursor overlay. */
  #tz-point.hot{opacity:0;width:0;height:0}
- html.tz-point :is(.btn,.nav-cta,.tz-btn):not(:disabled):hover{
-   background:#0c0806;color:#fff;
-   box-shadow:0 0 0 4px rgba(0,0,0,.24);
- }
  .scroll-cue::after{
    content:"";position:absolute;z-index:-1;pointer-events:none;
    left:50%;bottom:-6px;width:28px;height:28px;border-radius:5px;
@@ -23,10 +19,6 @@
  @media(prefers-reduced-motion:no-preference){
    #tz-point{transition:opacity 90ms,width 170ms ease-out,height 170ms ease-out}
    .scroll-cue::after{transition:transform 230ms cubic-bezier(.22,1,.36,1)}
-   html.tz-point :is(.btn,.nav-cta,.tz-btn):not(:disabled):hover{
-     animation:tz-cta-fill 230ms cubic-bezier(.22,1,.36,1);
-   }
-   @keyframes tz-cta-fill{from{box-shadow:0 0 0 0 transparent}}
  }
  `;
  document.head.append(style);
