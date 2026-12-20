@@ -382,3 +382,9 @@
     }
   });
 })();
+
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+ const pointerScript=document.createElement('script');
+ pointerScript.src='/assets/v2/dot-cursor.js';
+ document.head.append(pointerScript);
+}
