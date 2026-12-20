@@ -163,7 +163,10 @@ els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(functi
 /* Logo paths and timing from TwinzLab's 120-frame cover. */
 #tz-cover{display:none}
 @media (prefers-reduced-motion:no-preference){
-#tz-cover.play{display:grid;position:fixed;inset:0;place-items:center;z-index:2147483647;background:var(--page-grain,none) repeat #efe6dc;animation:tz-exit .45s 2s ease-in-out forwards}
+#tz-cover.play{display:grid;position:fixed;inset:0;place-items:center;z-index:2147483647;background:var(--page-grain,none) repeat var(--bg,#17100b);animation:tz-exit .45s 2s ease-in-out forwards}
+#tz-cover .l1{stroke:var(--peach)}
+#tz-cover .l6{stroke:var(--cream)}
+#tz-cover :is(.l3,.l5){fill:var(--cream)}
 #tz-cover svg{max-width:118px;max-height:118px}
 #tz-cover .l1,#tz-cover .l6{stroke-dasharray:1 1;animation:tz-trace 1.66667s linear both}
 #tz-cover .l6{animation:tz-finish 1.185395s .402605s cubic-bezier(.5,0,.5,1) both}
