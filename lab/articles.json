@@ -1,5 +1,22 @@
 [
   {
+    "title": "The Irreplaceable Human",
+    "slug": "the-irreplaceable-human",
+    "date": "2026-12-21",
+    "excerpt": "As AI gets better at intellectual, creative and physical work, what makes us unique isn't a skill it can't copy yet. It's a life: experience, taste and curiosity.",
+    "category": "Opinion",
+    "tags": [
+      "From the Lab",
+      "Opinion",
+      "AI",
+      "Human Creativity",
+      "Individuality"
+    ],
+    "card": "/assets/lab/the-irreplaceable-human/card.jpg",
+    "url": "/lab/the-irreplaceable-human/",
+    "reading": "7 min read"
+  },
+  {
     "title": "If Anyone Can Build Anything, Who Still Pays for Software?",
     "slug": "ai-free-software-future-of-saas",
     "date": "2026-10-11",
