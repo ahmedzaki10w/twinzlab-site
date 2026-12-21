@@ -492,11 +492,18 @@ function fillRegion(file, start, end, inner) {
   fs.writeFileSync(file, html.replace(pattern, `${start}\n${inner}\n${end}`));
 }
 
-function injectCards(articles) {
-  const cards = articles.length
+const HOME_CARD_LIMIT = 2;
+
+function cardsHtml(articles) {
+  return articles.length
     ? articles.map(labCard).join("")
     : `<p class="body">More notes when there is something real to share.</p>`;
-  fillRegion(path.join(root, "index.html"), "<!-- tz-home-cards -->", "<!-- /tz-home-cards -->", cards);
+}
+
+function injectCards(articles) {
+  const cards = cardsHtml(articles);
+  const homeCards = cardsHtml(articles.slice(0, HOME_CARD_LIMIT));
+  fillRegion(path.join(root, "index.html"), "<!-- tz-home-cards -->", "<!-- /tz-home-cards -->", homeCards);
   fillRegion(path.join(LAB_DIR, "index.html"), "<!-- tz-lab-feature -->", "<!-- /tz-lab-feature -->", labFeature(articles[0]));
   fillRegion(path.join(LAB_DIR, "index.html"), "<!-- tz-lab-cards -->", "<!-- /tz-lab-cards -->", cards);
 }
