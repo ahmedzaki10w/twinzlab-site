@@ -7,7 +7,7 @@ description: "As AI takes on more of our work, what makes us unique? An essay on
 dek: "On experience, taste, and the curiosity that makes us human."
 cover: /assets/lab/the-irreplaceable-human/hero.jpg
 coverAlt: "Three stacked circular-dot 3D rings rising in warm amber and cream light along a vertical stem into a luminous four-pointed star on a deep warm umber background."
-card: /assets/lab/the-irreplaceable-human/card.jpg
+card: /assets/lab/the-irreplaceable-human/hero.jpg
 og: /assets/lab/the-irreplaceable-human/og.jpg
 category: Opinion
 tags:
